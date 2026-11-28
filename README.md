@@ -38,7 +38,7 @@ Use `toHunterianFromDevanagari()` and `toHunterianFromGujarati()` for simplified
 
 Forward conversion accepts `strictIast`, `iso15919Core`, or `extendedIndic` profiles. The default is `extendedIndic`. Options control normalization, unknown input, digits, punctuation, Vedic accents, whitespace, and exact-source metadata.
 
-Direct Devanagari and Gujarati reading accepts `BrahmicPlainEnglishOptions`. Defaults stay the 1.1 output. `1.2.0` adds an opt-in natural reading. Examples are in the [API reference](https://jayeshmepani.github.io/indic-script-converter/#plain-examples).
+Direct Devanagari and Gujarati reading accepts `BrahmicPlainEnglishOptions`. Defaults stay the 1.1 output. `1.2.0` added an opt-in natural reading (hardened in `1.2.1` for Unicode 18, ISO 15919, Gujarati Khoja, and round-trip parity); for historical or metrical verse (Awadhi, Braj Bhasha, Prakrit), pass `BrahmicLanguage::SANSKRIT` or `BrahmicSchwaDeletionPolicy::NONE`. Examples are in the [API reference](https://jayeshmepani.github.io/indic-script-converter/#plain-examples).
 
 ## Preserve the original input
 

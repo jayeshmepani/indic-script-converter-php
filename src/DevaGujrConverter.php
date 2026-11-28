@@ -89,11 +89,12 @@ function devaToGujrSingleMap(): array
 
     foreach ([
         'ॐ' => 'ૐ',
+        'ऀ' => 'ઁ',
         'ऄ' => 'અ',
         'ऍ' => 'ઍ',
-        'ऎ' => 'ઍ',
+        'ऎ' => 'એ',
         'ऑ' => 'ઑ',
-        'ऒ' => 'ઑ',
+        'ऒ' => 'ઓ',
         'ॲ' => 'ઍ',
         'ॳ' => 'ઓએ',
         'ॴ' => 'ઓએ',
@@ -102,11 +103,18 @@ function devaToGujrSingleMap(): array
         'ॷ' => 'ઊએ',
         'ऺ' => 'ોએ',
         'ऻ' => 'ોએ',
-        'ॆ' => 'ૅ',
-        'ॊ' => 'ૉ',
+        'ॆ' => 'ે',
+        'ॎ' => 'ે',
+        'ॊ' => 'ો',
         'ॏ' => 'ૉ',
+        'ॕ' => 'ે',
         'ॖ' => 'ુએ',
         'ॗ' => 'ૂએ',
+        '॑' => '॑',
+        '॒' => '॒',
+        '॓' => '॒',
+        '॔' => '॑',
+        '।', '॥',
         'ऩ' => 'ન઼',
         'ऱ' => 'ર઼',
         'ऴ' => 'ળ',
@@ -118,7 +126,7 @@ function devaToGujrSingleMap(): array
         'ढ़' => 'ઢ઼',
         'फ़' => 'ફ઼',
         'य़' => 'ય઼',
-        'ॸ' => 'ડ઼',
+        'ॸ' => 'ડ',
         'ॹ' => 'ૹ',
         'ॺ' => 'ય઼',
         'ॻ' => 'ગ઼',
@@ -126,8 +134,16 @@ function devaToGujrSingleMap(): array
         'ॽ' => 'ઽ',
         'ॾ' => 'ડ઼',
         'ॿ' => 'બ઼',
+        'ꣽ' => 'ૐ',
+        'ꣾ' => 'ઐ',
+        'ꣿ' => 'ૈ',
+        "\u{11B0A}" => 'ડ઼',
     ] as $source => $target) {
-        $map[$source] = $target;
+        if (is_int($source)) {
+            $map[$target] = $target;
+        } else {
+            $map[$source] = $target;
+        }
     }
 
     return $map;
@@ -160,11 +176,21 @@ function gujrToDevaSingleMap(): array
 
     foreach ([
         'ૐ' => 'ॐ',
-        'ઍ' => 'ऎ',
-        'ઑ' => 'ऒ',
-        'ૅ' => 'ॆ',
-        'ૉ' => 'ॊ',
+        'ઍ' => 'ऍ',
+        'ઑ' => 'ऑ',
+        'ૅ' => 'ॅ',
+        'ૉ' => 'ॉ',
         'ૹ' => 'ॹ',
+        '॑' => '॑',
+        '॒' => '॒',
+        '।' => '।',
+        '॥' => '॥',
+        'ૺ' => '्',
+        'ૻ' => 'ૻ',
+        'ૼ' => 'ૼ',
+        '૽' => '૽',
+        '૾' => '૾',
+        '૿' => '૿',
     ] as $source => $target) {
         $map[$source] = $target;
     }
@@ -178,6 +204,9 @@ function gujrToDevaSingleMap(): array
 function devaToGujrSequenceMap(): array
 {
     return [
+        'ॎे' => 'ૈ',
+        'ॎा' => 'ો',
+        'ॎो' => 'ૌ',
         'ऩ' => 'ન઼',
         'ऱ' => 'ર઼',
         'ऴ' => 'ળ',
@@ -218,6 +247,16 @@ function gujrToDevaSequenceMap(): array
         'હ઼' => 'ह़',
         'સ઼' => 'स़',
         'બ઼' => 'ॿ',
+        'ક૽' => 'क़',
+        'ખ૽' => 'ख़',
+        'ગ૽' => 'ग़',
+        'ત૽' => 'ट',
+        'સ૽' => 'ष',
+        'ઝ૽' => 'ड',
+        'હ૽' => 'ह',
+        'સ૾' => 'थ',
+        'ઝ૾' => 'ध',
+        'ઝ૿' => 'ज़',
     ];
 }
 
@@ -256,6 +295,22 @@ function scriptSequenceMatchesAt(array $codePoints, int $index, array $key): boo
     }
 
     return true;
+}
+
+function isSharedIndicPassthrough(int $cp): bool
+{
+    return isEncodedVedicMark($cp)
+        || isSamavedaCantillationMark($cp)
+        || isVedicVisargaMark($cp)
+        || isVedicNasalMark($cp)
+        || isVedicSegmentalSign($cp)
+        || isDevanagariNasalizationSign($cp)
+        || isDevanagariEditorialMark($cp)
+        || isCommonIndicNumberForm($cp)
+        || isBrahmicFormatControl($cp)
+        || $cp === 0x0970
+        || $cp === 0x0971
+        || $cp === 0xA8FC;
 }
 
 function handleScriptUnknown(
@@ -339,12 +394,19 @@ function convertCanonicalIndicScript(
             continue;
         }
 
-        $output .= $singleMap[$character] ?? handleScriptUnknown(
-            $character,
-            $options,
-            $sourceName,
-            $index,
-        );
+        if (array_key_exists($character, $singleMap)) {
+            $output .= $singleMap[$character];
+        } elseif (isSharedIndicPassthrough($cp)) {
+            $output .= $character;
+        } else {
+            $output .= handleScriptUnknown(
+                $character,
+                $options,
+                $sourceName,
+                $index,
+            );
+        }
+
         ++$index;
     }
 

@@ -185,6 +185,8 @@ final class PlainEnglishConverter
         if ($options->assimilateAnusvara) {
             $w = self::resolveAnusvara($w);
         } else {
+            $w = (string) preg_replace('/m[\x{0323}\x{0307}]/u', 'm', $w);
+            $w = (string) preg_replace('/M[\x{0323}\x{0307}]/u', 'M', $w);
             $w = (string) preg_replace('/[ṃṁ]/u', 'm', $w);
             $w = (string) preg_replace('/[ṂṀ]/u', 'M', $w);
         }
@@ -245,10 +247,10 @@ final class PlainEnglishConverter
         $word = str_replace(['c' . "\u{0307}", 'C' . "\u{0307}", 'x', 'X', "h\u{032E}", "H\u{032E}"], ['ts', 'Ts', 'kh', 'Kh', 'kh', 'Kh'], $word);
         if ($profile === PlainEnglishRomanizationProfile::STRICT_IAST) { return $word; }
 
-        $word = (string) preg_replace('/ṛh(?=[aāiīuūeêĕoôŏy])/u', 'rh', $word);
-        $word = (string) preg_replace('/Ṛh(?=[aāiīuūeêĕoôŏy])/u', 'Rh', $word);
-        $word = (string) preg_replace('/ṛ(?=[aāiīuūeêĕoôŏy])/u', 'r', $word);
-        $word = (string) preg_replace('/Ṛ(?=[aāiīuūeêĕoôŏy])/u', 'R', $word);
+        $word = (string) preg_replace('/^(?:ṛ|r\x{0323}(?!\x{0304}))h(?=[aāiīuūeêĕoôŏy])/u', 'rh', $word);
+        $word = (string) preg_replace('/^(?:Ṛ|R\x{0323}(?!\x{0304}))h(?=[aāiīuūeêĕoôŏy])/u', 'Rh', $word);
+        $word = (string) preg_replace('/^(?:ṛ|r\x{0323}(?!\x{0304}))(?=[aāiīuūeêĕoôŏy])/u', 'r', $word);
+        $word = (string) preg_replace('/^(?:Ṛ|R\x{0323}(?!\x{0304}))(?=[aāiīuūeêĕoôŏy])/u', 'R', $word);
         if ($profile === PlainEnglishRomanizationProfile::HUNTERIAN) {
             $cls = '[kKgGcCjJtTdDpPbBsSśŚṣṢhH]';
             foreach (['ḥ', 'Ḥ', "h\u{0323}", "H\u{0323}"] as $prefix) {
@@ -417,7 +419,7 @@ final class PlainEnglishConverter
 
     private static function isVedicAccentRune(int $cp): bool
     {
-        return isEncodedVedicMark($cp) || in_array($cp, [0x0301, 0x0300, 0x030D, 0x030E, 0x0302, 0x0329, 0x0331, 0x0320], true);
+        return isEncodedVedicMark($cp) || in_array($cp, [0x0301, 0x0300, 0x030D, 0x030E, 0x030F, 0x0302, 0x0329, 0x0331, 0x0320], true);
     }
 
     private static function foldLetters(string $word, GlottalStopPolicy $glottal, NyaPolicy $nya, bool $preserveVedic): string

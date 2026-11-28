@@ -303,6 +303,20 @@ final class ForwardConverter
                         }
                     }
 
+                    if ($this->isGujaratiConsonantModifierSign($sign)) {
+                        $out[] = $this->getScriptSign($sign, $options);
+                        $i += Unicode::length($sign);
+                        continue;
+                    }
+
+                    if ($this->isGujaratiVowelKillerSign($sign)) {
+                        $out[] = $this->getScriptSign($sign, $options);
+                        $i += Unicode::length($sign);
+                        $pendingConsonant = false;
+                        $afterVowel = false;
+                        continue;
+                    }
+
                     $out[] = $this->getScriptSign($sign, $options);
                     if ($sign === 'ḥ' || $this->isDependentNasalSign($sign)) {
                         if ($deferredAccents !== []) {
@@ -516,6 +530,10 @@ final class ForwardConverter
 
         $lMatch = $this->matchLVariant($chars, $i);
         if ($lMatch !== null) {
+            if ($lMatch === 'ḹ') {
+                return $lMatch;
+            }
+
             if ($profile === 'strictIast') {
                 return $lMatch;
             }
@@ -561,7 +579,6 @@ final class ForwardConverter
         $match = $this->matchKey($chars, $i, $keys);
         if ($match !== null
             && $profile === 'strictIast'
-            && $this->enumValue($options->unknownLatinPolicy) === 'throwError'
             && !isset($this->c->strictIastVowels[$match])) {
             return null;
         }
@@ -625,7 +642,7 @@ final class ForwardConverter
             return null;
         }
 
-        if (($match === 'sh' || $match === 'zh') && !$options->acceptPlainSh) {
+        if ($match === 'sh' && !$options->acceptPlainSh) {
             return null;
         }
 
@@ -831,6 +848,8 @@ final class ForwardConverter
             $take('ṣ', [0x0323]);
         } elseif ($lower === 's' && $hasAcute) {
             $take('ś', [0x0301]);
+        } elseif ($lower === 'c' && in_array(0x0327, $marks, true)) {
+            $take('s', [0x0327]);
         } elseif ($lower === 'c' && $hasDotAbove) {
             $take('ċ', [0x0307]);
         } elseif ($lower === 's' && $hasDotAbove) {
@@ -862,6 +881,8 @@ final class ForwardConverter
             $take('ẓ', [0x0323]);
         } elseif ($lower === 'z' && $hasCaron) {
             $take('ž', [0x030C]);
+        } elseif ($lower === 'z' && $hasAcute) {
+            $take('z', [0x0301]);
         } elseif ($lower === 'z' && $hasDotAbove) {
             $take('ż', [0x0307]);
         } elseif ($lower === 'z' && $hasLineBelow) {
@@ -896,6 +917,10 @@ final class ForwardConverter
         } elseif (in_array(0x0302, $marks, true)) {
             $token = ['e' => 'ê', 'o' => 'ô'][$lower] ?? null;
             if ($token !== null) { $take($token, [0x0302]); }
+        } elseif (in_array($lower, ['a', 'e', 'i', 'o', 'u'], true) && (in_array(0x0308, $marks, true) || in_array(0x030A, $marks, true))) {
+            if (in_array(0x0308, $marks, true)) { $consumed[0x0308] = true; }
+
+            if (in_array(0x030A, $marks, true)) { $consumed[0x030A] = true; }
         }
 
         $outMarks = '';
@@ -911,14 +936,9 @@ final class ForwardConverter
     private function foldPrecomposed(string $ch): string
     {
         static $mapping = [
-            'á' => "a\u{0301}", 'à' => "a\u{0300}", 'â' => 'a', 'ã' => 'a', 'ä' => 'a', 'å' => 'a',
-            'é' => "e\u{0301}", 'è' => "e\u{0300}", 'ë' => 'e',
-            'í' => "i\u{0301}", 'ì' => "i\u{0300}", 'î' => 'i', 'ï' => 'i',
-            'ó' => "o\u{0301}", 'ò' => "o\u{0300}", 'õ' => 'o', 'ö' => 'o', 'ø' => 'o',
-            'ú' => "u\u{0301}", 'ù' => "u\u{0300}", 'û' => 'u', 'ü' => 'u',
-            'ç' => 's', 'Ç' => 'S', 'ł' => 'l', 'Ł' => 'L', 'ß' => 'ss',
+            'ø' => 'o', 'ł' => 'l', 'Ł' => 'L', 'ß' => 'ss',
             'þ' => 'th', 'Þ' => 'Th', 'ð' => 'd', 'Ð' => 'D',
-            'Æ' => 'ae', 'æ' => 'ae', 'Œ' => 'oe', 'œ' => 'oe', 'ź' => 'z', 'Ź' => 'Z',
+            'Œ' => 'oe', 'œ' => 'oe',
         ];
 
         return $mapping[$ch] ?? $ch;
@@ -935,7 +955,17 @@ final class ForwardConverter
 
     private function isVedicAccent(string $sign): bool
     {
-        return in_array($sign, ["\u{0301}", "\u{0300}", "\u{030D}", "\u{030E}", "\u{0302}", "\u{0320}"], true);
+        return in_array($sign, ["\u{0301}", "\u{0300}", "\u{030D}", "\u{030E}", "\u{030F}", "\u{0302}", "\u{0320}"], true);
+    }
+
+    private function isGujaratiConsonantModifierSign(string $sign): bool
+    {
+        return in_array($sign, ["\u{0AFB}", "\u{0AFC}", "\u{0AFD}", "\u{0AFE}", "\u{0AFF}"], true);
+    }
+
+    private function isGujaratiVowelKillerSign(string $sign): bool
+    {
+        return $sign === "\u{0AFA}";
     }
 
     private function isDependentNasalSign(?string $sign): bool
@@ -990,7 +1020,7 @@ final class ForwardConverter
 
     private function protectOmWords(string $text): string
     {
-        $pattern = '/(?<![A-Za-z\x{00C0}-\x{024F}\x{1E00}-\x{1EFF}\x{0300}-\x{036F}])(oṃ|oṁ|oṁ|aum)(?![A-Za-z\x{00C0}-\x{024F}\x{1E00}-\x{1EFF}\x{0300}-\x{036F}])/iu';
+        $pattern = '/(?<![A-Za-z\x{00C0}-\x{024F}\x{1E00}-\x{1EFF}\x{0300}-\x{036F}])(o(?:ṃ|ṁ|m[\x{0323}\x{0307}])|aum)(?![A-Za-z\x{00C0}-\x{024F}\x{1E00}-\x{1EFF}\x{0300}-\x{036F}])/iu';
 
         return (string) preg_replace($pattern, "\u{E100}", $text);
     }

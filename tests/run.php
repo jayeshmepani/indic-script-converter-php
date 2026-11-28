@@ -52,12 +52,14 @@ use function Lipimala\toCanonicalDevanagariFromGujarati;
 use function Lipimala\toCanonicalGujaratiFromDevanagari;
 use function Lipimala\toCanonicalIastFromDevanagari;
 use function Lipimala\toCanonicalIastFromGujarati;
+use function Lipimala\toDevanagari;
 use function Lipimala\toDevanagariFromGujarati;
 use function Lipimala\toDevanagariFromIast;
 use function Lipimala\toExactDevanagariFromGujarati;
 use function Lipimala\toExactGujaratiFromDevanagari;
 use function Lipimala\toExactIastFromDevanagari;
 use function Lipimala\toExactIastFromGujarati;
+use function Lipimala\toGujarati;
 use function Lipimala\toGujaratiFromDevanagari;
 use function Lipimala\toGujaratiFromIast;
 use function Lipimala\toHunterianFromDevanagari;
@@ -730,8 +732,11 @@ test('Unicode 18.0 Brahmic repertoire: Gujarati Arabic-transliteration marks', s
     same(toPlainEnglishFromGujarati('અૺ'), 'a');
     same(toCanonicalIastFromGujarati('કુૺ'), 'ku');
     same(toPlainEnglishFromGujarati('કુૺ'), 'ku');
-    same(toCanonicalIastFromGujarati('નૻ'), 'nn');
-    same(toPlainEnglishFromGujarati('નૻ'), 'nn');
+    same(toCanonicalIastFromGujarati('નૻ'), 'nna');
+    same(toCanonicalIastFromGujarati('ઇનૻ'), 'inna');
+    same(toCanonicalIastFromGujarati('નૻૺ'), 'nn');
+    same(toPlainEnglishFromGujarati('નૻ'), 'nna');
+    same(toPlainEnglishFromGujarati('નૻૺ'), 'nn');
     same(toCanonicalIastFromGujarati('કૼ'), 'kā');
     same(toPlainEnglishFromGujarati('કૼ'), 'kaa');
     same(toHunterianFromGujarati('કૼ'), 'ka');
@@ -742,13 +747,20 @@ test('Unicode 18.0 Brahmic repertoire: Gujarati Arabic-transliteration marks', s
     same(toCanonicalIastFromGujarati('ઝ૾'), 'dha');
     same(toCanonicalIastFromGujarati('ઝ૿'), 'ẓa');
     same(toCanonicalIastFromGujarati('ક૽'), 'qa');
+    same(toCanonicalIastFromGujarati('હ૽ૺ'), 'ħ');
     same(toPlainEnglishFromGujarati('સ૾'), 'tha');
     same(toHunterianFromGujarati('ઝ૿'), 'za');
     same(toCanonicalIastFromGujarati('ક૽ુ'), 'qu');
+    same(toCanonicalIastFromGujarati('કુ૽'), 'qu');
+    same(toCanonicalIastFromGujarati('વએઝા૾'), 'vaedhā');
     same(toCanonicalIastFromGujarati('ક૽ૺ'), 'q');
-    same(toCanonicalIastFromGujarati('સ૾ૻ'), 'thth');
+    same(toCanonicalIastFromGujarati('સ૾ૻ'), 'ththa');
+    same(toCanonicalIastFromGujarati('સ૾ૻૺ'), 'thth');
     same(toCanonicalIastFromGujarati('અ૽'), 'ʿa');
     same(toCanonicalIastFromGujarati('ઇ૽'), 'ʿi');
+    same(toCanonicalIastFromGujarati('ઉ૽'), 'ʿu');
+    same(toCanonicalIastFromGujarati('અ૽ૼ'), 'ʿā');
+    same(toCanonicalIastFromGujarati('અૼ૽'), 'ʿā');
     same(toPlainEnglishFromGujarati('અ૽'), "'a");
     same(toPlainEnglishFromGujarati('અ૽', new BrahmicPlainEnglishOptions(ayn: AynPolicy::DROP)), 'a');
     same(toPlainEnglishFromGujarati('અ૽', new BrahmicPlainEnglishOptions(ayn: AynPolicy::PRESERVE)), 'ʿa');
@@ -1026,6 +1038,66 @@ test('direct visible tampering invalidates exact recovery', static function (): 
     $tagged = toCanonicalGujaratiFromDevanagari('कृष्ण', new IndicScriptConversionOptions(embedExactSourceMetadata: true));
     $tampered = str_replace('કૃષ્ણ', 'રામ', $tagged);
     throws(static fn(): string => toExactDevanagariFromGujarati($tampered));
+});
+
+test('perfection audit regressions', static function (): void {
+    same(toDevanagariFromIast('æ'), 'ॲ');
+    same(toDevanagariFromIast('kæ'), 'कॅ');
+    same(toDevanagariFromIast('kævalya'), 'कॅवल्य');
+    same(toDevanagariFromIast(toCanonicalIastFromDevanagari('ॲ')), 'ॲ');
+    same(toGujaratiFromIast('æ'), 'ઍ');
+    same(toGujaratiFromIast('kæ'), 'કૅ');
+
+    same(toCanonicalIastFromDevanagari('ॹ'), 'zha');
+    same(toDevanagariFromIast(toCanonicalIastFromDevanagari('ॹ')), 'ॹ');
+    same(toCanonicalIastFromGujarati('ૹ'), 'zha');
+    same(toGujaratiFromIast(toCanonicalIastFromGujarati('ૹ')), 'ૹ');
+    same(toDevanagariFromIast('zha', new IastToDevanagariOptions(acceptPlainSh: false)), 'ॹ');
+    same(toGujaratiFromIast('zha', new IastToGujaratiOptions(acceptPlainSh: false)), 'ૹ');
+
+    same(toCanonicalIastFromGujarati('ઍ'), 'ê');
+    same(toCanonicalIastFromGujarati('ઑ'), 'ô');
+    same(toCanonicalDevanagariFromGujarati('ઍઑ'), 'ऍऑ');
+    same(toCanonicalDevanagariFromGujarati('બૅન્ક'), 'बॅन्क');
+    same(toCanonicalDevanagariFromGujarati('ઑફિસ'), 'ऑफिस');
+    same(toGujaratiFromIast('ĕka'), 'એક');
+    same(toGujaratiFromIast('ŏjas'), 'ઓજસ્');
+
+    same(toDevanagari('oṃ', new IastToDevanagariOptions(omPolicy: IastToDevanagariOmPolicy::USE_OM_SIGN))->rendered, 'ॐ');
+    same(toGujarati('oṃ', new IastToGujaratiOptions(omPolicy: IastToGujaratiOmPolicy::USE_OM_SIGN))->rendered, 'ૐ');
+
+    same(toGujaratiFromIast('ɠa'), 'ગ઼');
+    same(toGujaratiFromIast('ʄa'), 'જ઼');
+    same(toGujaratiFromIast("\u{0AF0}"), '૰');
+    same(toGujaratiFromIast("k\u{0AFA}"), 'કૺ');
+    same(toGujaratiFromIast("n\u{0AFB}a"), 'નૻ');
+    same(toGujaratiFromIast("k\u{0AFD}u"), 'ક૽ુ');
+
+    same(toDevanagariFromIast('ē', new IastToDevanagariOptions(profile: DevanagariRomanizationProfile::STRICT_IAST, unknownLatinPolicy: IastToDevanagariUnknownLatinPolicy::PASS_THROUGH)), 'ē');
+    same(toGujaratiFromIast('ē', new IastToGujaratiOptions(profile: GujaratiRomanizationProfile::STRICT_IAST, unknownLatinPolicy: IastToGujaratiUnknownLatinPolicy::BRACKET)), '[ē]');
+    same(toDevanagariFromIast('kḹa', new IastToDevanagariOptions(ambiguousLPolicy: IastToDevanagariAmbiguousLPolicy::PREFER_CONSONANT)), 'कॣअ');
+
+    $strict = new IndicScriptConversionOptions(unknownPolicy: IndicScriptUnknownPolicy::THROW_ERROR);
+    same(toCanonicalGujaratiFromDevanagari("राम।राम॥क॑ख॒कॎकॎेकॎाकॎोॸ\u{0900}ꣾ", $strict), 'રામ।રામ॥ક॑ખ॒કેકૈકોકૌડઁઐ');
+    same(toCanonicalDevanagariFromGujarati('રામ।રામ॥ક॑ખ॒', $strict), 'राम।राम॥क॑ख॒');
+    same(toCanonicalIastFromDevanagari("क\u{FE0F}"), 'ka');
+    same(toCanonicalIastFromGujarati("ક\u{FE0F}"), 'ka');
+
+    same(toPlainEnglishFromDevanagari('गृह'), 'griha');
+    same(toPlainEnglishFromGujarati('ગૃહ'), 'griha');
+    same(toPlainEnglishFromIast('gṛha'), 'griha');
+    same(toPlainEnglishFromIast('bṛhat'), 'brihat');
+
+    same(toDevanagariFromIast('façade-mantra'), 'फ़सदे-मन्त्र');
+    same(toDevanagariFromIast('naïve-vedānta'), 'नैवे-वेदान्त');
+    same(toDevanagariFromIast('Łódź-kṣetra'), 'लो॑द्ज़्-क्षेत्र');
+    same(toDevanagariFromIast("a\u{030F}"), 'अ᳚');
+
+    $res = toDevanagari('Kṛṣṇa');
+    $json = $res->toJson();
+    same($json['schema'], 'indic-script-converter/1');
+    $json['schema'] = 'exact round-trip-indic-transliteration/1';
+    same(TransliterationResult::fromJson($json)->rendered, $res->rendered);
 });
 
 echo PHP_EOL, "Result: $tests tests passed; $assertions assertions passed.", PHP_EOL;

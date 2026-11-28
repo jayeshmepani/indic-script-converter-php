@@ -62,7 +62,7 @@ function gujaratiClusterTransliteration(string $base, string $mark): ?string
 
     if ($mark === '૽') {
         return [
-            'ક' => 'q', 'ખ' => 'x', 'ગ' => 'ġ', 'ત' => 'ṭ', 'સ' => 'ṣ', 'ઝ' => 'ḍ',
+            'ક' => 'q', 'ખ' => 'x', 'ગ' => 'ġ', 'ત' => 'ṭ', 'સ' => 'ṣ', 'ઝ' => 'ḍ', 'હ' => 'ħ',
         ][$base] ?? null;
     }
 
@@ -154,15 +154,17 @@ final class BrahmicToIastConverter
             if ($independent !== null) {
                 $latin = $readableOverrides['independentVowels'][$ch] ?? $independent;
                 ++$i;
-                if ($config === gujaratiScriptConfig() && ($ch === 'અ' || $ch === 'ઇ') && ($chars[$i] ?? null) === '૽') {
-                    $latin = 'ʿ' . $latin;
-                    ++$i;
-                }
-
                 if ($config === gujaratiScriptConfig()) {
+                    $aynApplied = false;
                     while ($i < count($chars)) {
-                        if (($chars[$i] ?? null) === GUJARATI_MADDAH) {
-                            $latin = lengthenCanonicalVowel($latin);
+                        if (!$aynApplied && ($chars[$i] ?? null) === '૽') {
+                            $latin = 'ʿ' . $latin;
+                            $aynApplied = true;
+                            ++$i;
+                        } elseif (($chars[$i] ?? null) === GUJARATI_MADDAH) {
+                            $latin = str_starts_with($latin, 'ʿ')
+                                ? 'ʿ' . lengthenCanonicalVowel(substr($latin, strlen('ʿ')))
+                                : lengthenCanonicalVowel($latin);
                             ++$i;
                         } elseif (($chars[$i] ?? null) === GUJARATI_SUKUN) {
                             // On an independent vowel U+0AFA marks a pause, not vowel deletion.
@@ -194,9 +196,9 @@ final class BrahmicToIastConverter
                 $geminated = false;
                 $sukun = false;
                 $maddah = false;
+                $specialNuktaSeen = false;
 
                 if ($config === gujaratiScriptConfig()) {
-                    $specialNuktaSeen = false;
                     while ($cursor < count($chars)) {
                         $mark = $chars[$cursor];
                         if (!$specialNuktaSeen && isGujaratiConsonantNukta($mark)) {
@@ -240,7 +242,11 @@ final class BrahmicToIastConverter
                 if ($config === gujaratiScriptConfig()) {
                     while ($cursor < count($chars)) {
                         $mark = $chars[$cursor];
-                        if ($mark === GUJARATI_MADDAH) {
+                        if (!$specialNuktaSeen && isGujaratiConsonantNukta($mark)) {
+                            $latin = gujaratiClusterTransliteration($consonantKey, $mark) ?? $latin . $mark;
+                            $specialNuktaSeen = true;
+                            ++$cursor;
+                        } elseif ($mark === GUJARATI_MADDAH) {
                             $maddah = true;
                             ++$cursor;
                         } elseif ($mark === GUJARATI_SUKUN) {
@@ -262,8 +268,6 @@ final class BrahmicToIastConverter
 
                 $i = $cursor;
                 if ($virama || $sukun) { continue; }
-
-                if ($geminated && $explicitVowel === null && !$maddah) { continue; }
 
                 $vowel = $explicitVowel ?? $inherentVowel;
                 if ($maddah) { $vowel = lengthenCanonicalVowel($vowel === $inherentVowel ? 'a' : $vowel); }
@@ -394,7 +398,7 @@ final class BrahmicToIastConverter
 
     private static function isLatinVedicAccent(string $ch): bool
     {
-        return in_array($ch, ["\u{0301}", "\u{0300}", "\u{0302}"], true);
+        return in_array($ch, ["\u{0301}", "\u{0300}", "\u{0302}", "\u{030F}"], true);
     }
 
     private static function isNonAccentCombiningMark(string $ch): bool
@@ -435,7 +439,7 @@ function devanagariScriptConfig(): ScriptConfig
             'ट' => 'ṭ', 'ठ' => 'ṭh', 'ड' => 'ḍ', 'ढ' => 'ḍh', 'ण' => 'ṇ', 'त' => 't', 'थ' => 'th', 'द' => 'd', 'ध' => 'dh', 'न' => 'n',
             'प' => 'p', 'फ' => 'ph', 'ब' => 'b', 'भ' => 'bh', 'म' => 'm', 'य' => 'y', 'र' => 'r', 'ल' => 'l', 'व' => 'v', 'श' => 'ś', 'ष' => 'ṣ', 'स' => 's', 'ह' => 'h',
             'ऴ' => 'ḻ', 'ळ' => 'ḷ', 'ऴ' => 'ḻ', 'क़' => 'q', 'ख़' => 'x', 'ग़' => 'ġ', 'ज़' => 'z', 'ड़' => 'ṛ', 'ढ़' => 'ṛh', 'फ़' => 'f', 'य़' => 'ẏ',
-            'ऩ' => 'ṉ', 'ऱ' => 'ṟ', 'त़' => 'ṯ', 'द़' => 'ḏ', 'ह़' => 'ẖ', 'स़' => 's̱', 'ॸ' => 'ḍḍ', 'ॹ' => 'ž', 'ॺ' => 'yy', 'ॻ' => 'ɠ', 'ॼ' => 'ʄ', 'ॾ' => 'ɗ', 'ॿ' => 'ɓ', 'ॽ' => 'ʔ',
+            'ऩ' => 'ṉ', 'ऱ' => 'ṟ', 'त़' => 'ṯ', 'द़' => 'ḏ', 'ह़' => 'ẖ', 'स़' => 's̱', 'ॸ' => 'ḍḍ', 'ॹ' => 'zh', 'ॺ' => 'yy', 'ॻ' => 'ɠ', 'ॼ' => 'ʄ', 'ॾ' => 'ɗ', 'ॿ' => 'ɓ', 'ॽ' => 'ʔ',
             "\u{0929}" => 'ṉ', "\u{0931}" => 'ṟ', "\u{0958}" => 'q', "\u{0959}" => 'x', "\u{095A}" => 'ġ',
             "\u{095B}" => 'z', "\u{095C}" => 'ṛ', "\u{095D}" => 'ṛh', "\u{095E}" => 'f', "\u{095F}" => 'ẏ',
             "\u{11B0A}" => 'ɗ',
@@ -466,14 +470,14 @@ function gujaratiScriptConfig(): ScriptConfig
         virama: '્', nukta: '઼',
         independentVowels: [
             'અ' => 'a', 'આ' => 'ā', 'ઇ' => 'i', 'ઈ' => 'ī', 'ઉ' => 'u', 'ઊ' => 'ū', 'ઋ' => 'ṛ', 'ૠ' => 'ṝ', 'ઌ' => 'ḷ', 'ૡ' => 'ḹ',
-            'ઍ' => 'ĕ', 'એ' => 'e', 'ઐ' => 'ai', 'ઑ' => 'ŏ', 'ઓ' => 'o', 'ઔ' => 'au',
+            'ઍ' => 'ê', 'એ' => 'e', 'ઐ' => 'ai', 'ઑ' => 'ô', 'ઓ' => 'o', 'ઔ' => 'au',
         ],
-        vowelSigns: ['ા' => 'ā', 'િ' => 'i', 'ી' => 'ī', 'ુ' => 'u', 'ૂ' => 'ū', 'ૃ' => 'ṛ', 'ૄ' => 'ṝ', 'ૢ' => 'ḷ', 'ૣ' => 'ḹ', 'ૅ' => 'ĕ', 'ે' => 'e', 'ૈ' => 'ai', 'ૉ' => 'ŏ', 'ો' => 'o', 'ૌ' => 'au'],
+        vowelSigns: ['ા' => 'ā', 'િ' => 'i', 'ી' => 'ī', 'ુ' => 'u', 'ૂ' => 'ū', 'ૃ' => 'ṛ', 'ૄ' => 'ṝ', 'ૢ' => 'ḷ', 'ૣ' => 'ḹ', 'ૅ' => 'ê', 'ે' => 'e', 'ૈ' => 'ai', 'ૉ' => 'ô', 'ો' => 'o', 'ૌ' => 'au'],
         consonants: [
             'ક' => 'k', 'ખ' => 'kh', 'ગ' => 'g', 'ઘ' => 'gh', 'ઙ' => 'ṅ', 'ચ' => 'c', 'છ' => 'ch', 'જ' => 'j', 'ઝ' => 'jh', 'ઞ' => 'ñ',
             'ટ' => 'ṭ', 'ઠ' => 'ṭh', 'ડ' => 'ḍ', 'ઢ' => 'ḍh', 'ણ' => 'ṇ', 'ત' => 't', 'થ' => 'th', 'દ' => 'd', 'ધ' => 'dh', 'ન' => 'n',
             'પ' => 'p', 'ફ' => 'ph', 'બ઼' => 'ɓ', 'બ' => 'b', 'ભ' => 'bh', 'મ' => 'm', 'ય' => 'y', 'ર' => 'r', 'લ' => 'l', 'વ' => 'v', 'શ' => 'ś', 'ષ' => 'ṣ', 'સ' => 's', 'હ' => 'h',
-            'ળ' => 'ḷ', 'ૹ' => 'ḻ', 'ક઼' => 'q', 'ખ઼' => 'x', 'ગ઼' => 'ġ', 'જ઼' => 'z', 'ડ઼' => 'ṛ', 'ઢ઼' => 'ṛh', 'ફ઼' => 'f', 'ય઼' => 'ẏ', 'ન઼' => 'ṉ', 'ર઼' => 'ṟ', 'ત઼' => 'ṯ', 'દ઼' => 'ḏ', 'હ઼' => 'ẖ', 'સ઼' => 's̱',
+            'ળ' => 'ḷ', 'ૹ' => 'zh', 'ક઼' => 'q', 'ખ઼' => 'x', 'ગ઼' => 'ġ', 'જ઼' => 'z', 'ડ઼' => 'ṛ', 'ઢ઼' => 'ṛh', 'ફ઼' => 'f', 'ય઼' => 'ẏ', 'ન઼' => 'ṉ', 'ર઼' => 'ṟ', 'ત઼' => 'ṯ', 'દ઼' => 'ḏ', 'હ઼' => 'ẖ', 'સ઼' => 's̱',
         ],
         signs: ['ઁ' => "\u{0310}", 'ં' => 'ṃ', 'ઃ' => 'ḥ', 'ઽ' => "'", 'ૐ' => 'oṃ', '॑' => "\u{0301}", '॒' => "\u{0300}", '᳚' => "\u{0302}", 'ᳪ' => "m\u{0310}", '।' => '|', '॥' => '||',
             "\u{0AF0}" => "\u{0AF0}", "\u{0AF1}" => "\u{0AF1}",

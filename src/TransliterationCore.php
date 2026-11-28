@@ -116,7 +116,7 @@ final readonly class TransliterationResult implements JsonSerializable
     public function toJson(): array
     {
         return [
-            'schema' => 'exact round-trip-indic-transliteration/1',
+            'schema' => 'indic-script-converter/1',
             'original' => $this->original,
             'originalCodePoints' => $this->originalCodePoints(),
             'normalizedInput' => $this->normalizedInput,
@@ -137,7 +137,8 @@ final readonly class TransliterationResult implements JsonSerializable
     /** @param array<string,mixed> $value */
     public static function fromJson(array $value): self
     {
-        if (($value['schema'] ?? null) !== 'exact round-trip-indic-transliteration/1') {
+        $schema = $value['schema'] ?? null;
+        if ($schema !== 'indic-script-converter/1' && $schema !== 'exact round-trip-indic-transliteration/1') {
             throw new InvalidArgumentException('Unsupported transliteration envelope.');
         }
 
@@ -320,7 +321,9 @@ function isBrahmicFormatControl(int|string $value): bool
 {
     $cp = is_int($value) ? $value : Unicode::ord($value);
 
-    return in_array($cp, [0x200C, 0x200D, 0x034F], true);
+    return in_array($cp, [0x200C, 0x200D, 0x034F], true)
+        || ($cp >= 0xFE00 && $cp <= 0xFE0F)
+        || ($cp >= 0xE0100 && $cp <= 0xE01EF);
 }
 
 function fnv1a32(string $bytes): int
