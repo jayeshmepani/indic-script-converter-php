@@ -47,6 +47,7 @@ use Lipimala\UnicodeNormalizationForm;
 use function Lipimala\embedExactSourceMetadata;
 use function Lipimala\hasEmbeddedExactSource;
 use function Lipimala\inspectGraphemes;
+use function Lipimala\inspectMovingAverageTtr;
 use function Lipimala\inspectTokenStatistics;
 use function Lipimala\inspectUnicodeScalars;
 use function Lipimala\recoverEmbeddedExactSource;
@@ -1148,6 +1149,15 @@ test('entropy matches cross-runtime binary64 vectors', static function (): void 
     }
 
     same(count($cases), 144);
+});
+
+test('moving average TTR uses exact token windows', static function (): void {
+    $tokens = ['rain', 'rain', 'falls', 'softly'];
+    same(inspectMovingAverageTtr($tokens, 2), ['original' => $tokens, 'windowSize' => 2, 'windowCount' => 3, 'status' => 'observed', 'movingAverageTtr' => 5 / 6]);
+    same(inspectMovingAverageTtr($tokens, 1)['movingAverageTtr'], 1.0);
+    same(inspectMovingAverageTtr($tokens, 4)['movingAverageTtr'], 0.75);
+    same(inspectMovingAverageTtr($tokens, 5)['status'], 'unavailable');
+    throws(static fn(): array => inspectMovingAverageTtr($tokens, 0));
 });
 
 echo PHP_EOL, "Result: $tests tests passed; $assertions assertions passed.", PHP_EOL;

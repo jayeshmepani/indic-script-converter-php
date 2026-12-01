@@ -219,3 +219,55 @@ function inspect_token_statistics(array $tokens): array
 {
     return inspectTokenStatistics($tokens);
 }
+
+/**
+ * @param list<string> $tokens
+ *
+ * @return array{original: list<string>, windowSize: int, windowCount: int, status: string, movingAverageTtr: float|null}
+ */
+function inspectMovingAverageTtr(array $tokens, int $windowSize): array
+{
+    foreach ($tokens as $token) {
+        if (! is_string($token)) { throw new InvalidArgumentException('Expected an array of strings'); }
+    }
+
+    if ($windowSize <= 0 || $windowSize > 9007199254740991) {
+        throw new InvalidArgumentException('Window size must be a positive safe integer');
+    }
+
+    $original = array_values($tokens);
+    $length = count($original);
+    if ($length < $windowSize) {
+        return ['original' => $original, 'windowSize' => $windowSize, 'windowCount' => 0, 'status' => 'unavailable', 'movingAverageTtr' => null];
+    }
+
+    $counts = [];
+    for ($i = 0; $i < $windowSize; ++$i) {
+        $key = base64_encode($original[$i]);
+        $counts[$key] = ($counts[$key] ?? 0) + 1;
+    }
+
+    $total = count($counts) / $windowSize;
+    $windowCount = $length - $windowSize + 1;
+    for ($i = $windowSize; $i < $length; ++$i) {
+        $outgoing = base64_encode($original[$i - $windowSize]);
+        --$counts[$outgoing];
+        if ($counts[$outgoing] === 0) { unset($counts[$outgoing]); }
+
+        $incoming = base64_encode($original[$i]);
+        $counts[$incoming] = ($counts[$incoming] ?? 0) + 1;
+        $total += count($counts) / $windowSize;
+    }
+
+    return ['original' => $original, 'windowSize' => $windowSize, 'windowCount' => $windowCount, 'status' => 'observed', 'movingAverageTtr' => $total / $windowCount];
+}
+
+/**
+ * @param list<string> $tokens
+ *
+ * @return array{original: list<string>, windowSize: int, windowCount: int, status: string, movingAverageTtr: float|null}
+ */
+function inspect_moving_average_ttr(array $tokens, int $windowSize): array
+{
+    return inspectMovingAverageTtr($tokens, $windowSize);
+}

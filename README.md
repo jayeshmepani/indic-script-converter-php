@@ -54,7 +54,10 @@ input. Malformed input is retained with an unavailable status.
 
 `Lipimala\inspectTokenStatistics()` computes type-token ratio and unigram
 Shannon entropy in bits from the supplied tokens. Empty input yields zero counts
-and unavailable measures.
+and unavailable measures. Entropy uses a fixed-order binary64 approximation of
+the base-2 logarithm shared across the four runtimes.
+`Lipimala\inspectMovingAverageTtr()` computes moving-average TTR over a
+caller-selected token window and reports unavailable if the window is too long.
 
 ## Preserve the original input
 
