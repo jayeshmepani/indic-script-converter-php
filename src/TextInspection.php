@@ -10,7 +10,7 @@ require_once __DIR__ . '/Unicode.php';
 require_once __DIR__ . '/GraphemeData.php';
 
 /**
- * @param  list<array{int, int, string}>  $ranges
+ * @param list<array{int, int, string}> $ranges
  */
 function graphemeProperty(int $value, array $ranges): ?string
 {
@@ -29,7 +29,8 @@ function graphemeProperty(int $value, array $ranges): ?string
 }
 
 /**
- * @param  list<int>  $scalars
+ * @param list<int> $scalars
+ *
  * @return list<int>
  */
 function graphemeBoundaries(array $scalars): array
