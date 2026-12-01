@@ -151,6 +151,32 @@ function inspect_graphemes(string $text): array
     return inspectGraphemes($text);
 }
 
+/** Fixed-order binary64 logarithm for probabilities in (0, 1]. */
+function deterministicLog2(float $probability): float
+{
+    if ($probability <= 0 || $probability > 1 || is_nan($probability)) {
+        throw new InvalidArgumentException('Probability must be in (0, 1]');
+    }
+
+    $x = $probability;
+    $exponent = 0;
+    while ($x < 1) {
+        $x *= 2;
+        --$exponent;
+    }
+
+    $y = ($x - 1) / ($x + 1);
+    $square = $y * $y;
+    $term = $y;
+    $series = 0.0;
+    for ($i = 0; $i < 32; ++$i) {
+        $series += $term / (2 * $i + 1);
+        $term *= $square;
+    }
+
+    return $exponent + (2 * $series) * 1.4426950408889634;
+}
+
 /**
  * @param list<string> $tokens
  *
@@ -176,7 +202,7 @@ function inspectTokenStatistics(array $tokens): array
     $entropy = 0.0;
     foreach ($frequencies as $frequency) {
         $probability = $frequency / $tokenCount;
-        $entropy -= $probability * (log($probability) / log(2));
+        $entropy -= $probability * deterministicLog2($probability);
     }
 
     return ['original' => $original, 'tokenCount' => $tokenCount, 'typeCount' => $typeCount, 'status' => 'observed', 'typeTokenRatio' => $typeCount / $tokenCount, 'entropyBits' => $entropy];
