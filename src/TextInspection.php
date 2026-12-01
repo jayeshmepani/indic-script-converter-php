@@ -182,7 +182,7 @@ function deterministicLog2(float $probability): float
 /**
  * @param list<string> $tokens
  *
- * @return array{original: list<string>, tokenCount: int, typeCount: int, status: string, typeTokenRatio: float|null, entropyBits: float|null}
+ * @return array<string, mixed>
  */
 function inspectTokenStatistics(array $tokens): array
 {
@@ -198,22 +198,30 @@ function inspectTokenStatistics(array $tokens): array
     $tokenCount = count($original);
     $typeCount = count($frequencies);
     if ($tokenCount === 0) {
-        return ['original' => $original, 'tokenCount' => 0, 'typeCount' => 0, 'status' => 'unavailable', 'typeTokenRatio' => null, 'entropyBits' => null];
+        return ['original' => $original, 'tokenCount' => 0, 'typeCount' => 0, 'status' => 'unavailable', 'typeTokenRatio' => null, 'entropyBits' => null, 'hapaxCount' => 0, 'dislegomenaCount' => 0, 'hapaxTypeRatio' => null, 'hapaxTokenRatio' => null, 'dislegomenaTypeRatio' => null, 'yuleK' => null, 'simpsonConcentration' => null, 'simpsonDiversity' => null];
     }
 
     $entropy = 0.0;
+    $hapaxCount = 0;
+    $dislegomenaCount = 0;
+    $frequencySquares = 0;
     foreach ($frequencies as $frequency) {
         $probability = $frequency / $tokenCount;
         $entropy -= $probability * deterministicLog2($probability);
+        if ($frequency === 1) { ++$hapaxCount; }
+        if ($frequency === 2) { ++$dislegomenaCount; }
+        $frequencySquares += $frequency * $frequency;
     }
 
-    return ['original' => $original, 'tokenCount' => $tokenCount, 'typeCount' => $typeCount, 'status' => 'observed', 'typeTokenRatio' => (float) ($typeCount / $tokenCount), 'entropyBits' => $entropy];
+    $concentration = $tokenCount > 1 ? (float) (($frequencySquares - $tokenCount) / ($tokenCount * ($tokenCount - 1))) : null;
+
+    return ['original' => $original, 'tokenCount' => $tokenCount, 'typeCount' => $typeCount, 'status' => 'observed', 'typeTokenRatio' => (float) ($typeCount / $tokenCount), 'entropyBits' => $entropy, 'hapaxCount' => $hapaxCount, 'dislegomenaCount' => $dislegomenaCount, 'hapaxTypeRatio' => (float) ($hapaxCount / $typeCount), 'hapaxTokenRatio' => (float) ($hapaxCount / $tokenCount), 'dislegomenaTypeRatio' => (float) ($dislegomenaCount / $typeCount), 'yuleK' => (float) (10000 * ($frequencySquares - $tokenCount) / ($tokenCount * $tokenCount)), 'simpsonConcentration' => $concentration, 'simpsonDiversity' => $concentration === null ? null : 1 - $concentration];
 }
 
 /**
  * @param list<string> $tokens
  *
- * @return array{original: list<string>, tokenCount: int, typeCount: int, status: string, typeTokenRatio: float|null, entropyBits: float|null}
+ * @return array<string, mixed>
  */
 function inspect_token_statistics(array $tokens): array
 {

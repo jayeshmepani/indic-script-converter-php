@@ -52,10 +52,12 @@ with a null count and values.
 and their boundaries in scalar offsets. The clusters reconstruct the original
 input. Malformed input is retained with an unavailable status.
 
-`Lipimala\inspectTokenStatistics()` computes type-token ratio and unigram
-Shannon entropy in bits from the supplied tokens. Empty input yields zero counts
-and unavailable measures. Entropy uses a fixed-order binary64 approximation of
-the base-2 logarithm shared across the four runtimes.
+`Lipimala\inspectTokenStatistics()` computes type-token ratio, unigram Shannon
+entropy in bits, hapax and dislegomena counts and ratios, Yule's K, and Simpson
+concentration and diversity from the supplied tokens. Empty input yields zero
+counts and unavailable measures. Simpson measures are unavailable with fewer
+than two tokens. Entropy uses a fixed-order binary64 approximation of the
+base-2 logarithm shared across the four runtimes.
 `Lipimala\inspectMovingAverageTtr()` computes moving-average TTR over a
 caller-selected token window and reports unavailable if the window is too long.
 
