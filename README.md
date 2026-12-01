@@ -52,6 +52,10 @@ with a null count and values.
 and their boundaries in scalar offsets. The clusters reconstruct the original
 input. Malformed input is retained with an unavailable status.
 
+`Lipimala\inspectTokenStatistics()` computes type-token ratio and unigram
+Shannon entropy in bits from the supplied tokens. Empty input yields zero counts
+and unavailable measures.
+
 ## Preserve the original input
 
 The rendered script may not encode the original Latin spelling, capitalization, or normalization. A result envelope keeps the source beside the rendered value:

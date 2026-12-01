@@ -150,3 +150,39 @@ function inspect_graphemes(string $text): array
 {
     return inspectGraphemes($text);
 }
+
+/**
+ * @param list<string> $tokens
+ * @return array{original: list<string>, tokenCount: int, typeCount: int, status: string, typeTokenRatio: float|null, entropyBits: float|null}
+ */
+function inspectTokenStatistics(array $tokens): array
+{
+    $frequencies = [];
+    foreach ($tokens as $token) {
+        if (! is_string($token)) { throw new InvalidArgumentException('Expected an array of strings'); }
+        $key = base64_encode($token);
+        $frequencies[$key] = ($frequencies[$key] ?? 0) + 1;
+    }
+    $original = array_values($tokens);
+    $tokenCount = count($original);
+    $typeCount = count($frequencies);
+    if ($tokenCount === 0) {
+        return ['original' => $original, 'tokenCount' => 0, 'typeCount' => 0, 'status' => 'unavailable', 'typeTokenRatio' => null, 'entropyBits' => null];
+    }
+    $entropy = 0.0;
+    foreach ($frequencies as $frequency) {
+        $probability = $frequency / $tokenCount;
+        $entropy -= $probability * log($probability, 2);
+    }
+
+    return ['original' => $original, 'tokenCount' => $tokenCount, 'typeCount' => $typeCount, 'status' => 'observed', 'typeTokenRatio' => $typeCount / $tokenCount, 'entropyBits' => $entropy];
+}
+
+/**
+ * @param list<string> $tokens
+ * @return array{original: list<string>, tokenCount: int, typeCount: int, status: string, typeTokenRatio: float|null, entropyBits: float|null}
+ */
+function inspect_token_statistics(array $tokens): array
+{
+    return inspectTokenStatistics($tokens);
+}

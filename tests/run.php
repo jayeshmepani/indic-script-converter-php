@@ -47,6 +47,7 @@ use Lipimala\UnicodeNormalizationForm;
 use function Lipimala\embedExactSourceMetadata;
 use function Lipimala\hasEmbeddedExactSource;
 use function Lipimala\inspectGraphemes;
+use function Lipimala\inspectTokenStatistics;
 use function Lipimala\inspectUnicodeScalars;
 use function Lipimala\recoverEmbeddedExactSource;
 use function Lipimala\stripExactSourceMetadata;
@@ -1128,6 +1129,13 @@ test('Unicode 18 extended grapheme break conformance', static function (): void 
     }
 
     same(count($cases), 853);
+});
+
+test('type-token ratio and entropy retain supplied tokens', static function (): void {
+    $tokens = ['राम', 'राम', 'कृष्ण', 'શિવ'];
+    same(inspectTokenStatistics($tokens), ['original' => $tokens, 'tokenCount' => 4, 'typeCount' => 3, 'status' => 'observed', 'typeTokenRatio' => 0.75, 'entropyBits' => 1.5]);
+    same(inspectTokenStatistics([]), ['original' => [], 'tokenCount' => 0, 'typeCount' => 0, 'status' => 'unavailable', 'typeTokenRatio' => null, 'entropyBits' => null]);
+    throws(static fn(): array => inspectTokenStatistics([1]));
 });
 
 echo PHP_EOL, "Result: $tests tests passed; $assertions assertions passed.", PHP_EOL;
