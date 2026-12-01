@@ -176,7 +176,7 @@ function inspectTokenStatistics(array $tokens): array
     $entropy = 0.0;
     foreach ($frequencies as $frequency) {
         $probability = $frequency / $tokenCount;
-        $entropy -= $probability * log($probability, 2);
+        $entropy -= $probability * (log($probability) / log(2));
     }
 
     return ['original' => $original, 'tokenCount' => $tokenCount, 'typeCount' => $typeCount, 'status' => 'observed', 'typeTokenRatio' => $typeCount / $tokenCount, 'entropyBits' => $entropy];
