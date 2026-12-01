@@ -86,6 +86,7 @@ function graphemeBoundaries(array $scalars): array
         }
 
         if (! $join) { $boundaries[] = $i; }
+
         $regionalRun = $right === 'Regional_Indicator' ? $regionalRun + 1 : 0;
     }
 
@@ -160,15 +161,18 @@ function inspectTokenStatistics(array $tokens): array
     $frequencies = [];
     foreach ($tokens as $token) {
         if (! is_string($token)) { throw new InvalidArgumentException('Expected an array of strings'); }
+
         $key = base64_encode($token);
         $frequencies[$key] = ($frequencies[$key] ?? 0) + 1;
     }
+
     $original = array_values($tokens);
     $tokenCount = count($original);
     $typeCount = count($frequencies);
     if ($tokenCount === 0) {
         return ['original' => $original, 'tokenCount' => 0, 'typeCount' => 0, 'status' => 'unavailable', 'typeTokenRatio' => null, 'entropyBits' => null];
     }
+
     $entropy = 0.0;
     foreach ($frequencies as $frequency) {
         $probability = $frequency / $tokenCount;
