@@ -40,6 +40,17 @@ Forward conversion accepts `strictIast`, `iso15919Core`, or `extendedIndic` prof
 
 Direct Devanagari and Gujarati reading accepts `BrahmicPlainEnglishOptions`. Defaults stay the 1.1 output. `1.2.0` added an opt-in natural reading (hardened in `1.2.1` for Unicode 18, ISO 15919, Gujarati Khoja, and round-trip parity); for historical or metrical verse (Awadhi, Braj Bhasha, Prakrit), pass `BrahmicLanguage::SANSKRIT` or `BrahmicSchwaDeletionPolicy::NONE`. Examples are in the [API reference](https://jayeshmepani.github.io/indic-script-converter/#plain-examples).
 
+## Analysis result states
+
+Functions in `Lipimala\Validation` construct four result states: `observed`,
+`notApplicable` (also `not_applicable`), `unavailable`, and `uncertain`.
+Each returns `kind`, `value`, and `reason` fields. An observed value must be
+non-null; zero, false, and the empty string remain valid. The other states carry
+a null value and an optional textual reason. `N/A` means a measure does not
+apply, `unavailable` means required evidence is missing, and `uncertain` means
+the evidence does not determine an answer. Existing inspection result formats
+are unchanged.
+
 ## Unicode scalar inspection
 
 `Lipimala\inspectUnicodeScalars()` returns the original text, its scalar count,

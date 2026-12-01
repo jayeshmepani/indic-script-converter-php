@@ -51,6 +51,7 @@ use function Lipimala\inspectMovingAverageTtr;
 use function Lipimala\inspectTokenStatistics;
 use function Lipimala\inspectUnicodeScalars;
 use function Lipimala\recoverEmbeddedExactSource;
+use function Lipimala\Validation\observed;
 use function Lipimala\stripExactSourceMetadata;
 use function Lipimala\toCanonicalDevanagariFromGujarati;
 use function Lipimala\toCanonicalGujaratiFromDevanagari;
@@ -1164,9 +1165,10 @@ test('moving average TTR uses exact token windows', static function (): void {
 
 test('four-way result semantics preserves valid falsy observations', static function (): void {
     foreach ([0, false, ''] as $value) {
-        same(\Lipimala\Validation\observed($value), ['kind' => 'observed', 'value' => $value, 'reason' => null]);
+        same(observed($value), ['kind' => 'observed', 'value' => $value, 'reason' => null]);
     }
-    throws(static fn(): array => \Lipimala\Validation\observed(null));
+
+    throws(static fn(): array => observed(null));
     foreach (['notApplicable' => 'N/A', 'not_applicable' => 'N/A', 'unavailable' => 'unavailable', 'uncertain' => 'uncertain'] as $name => $kind) {
         $fn = 'Lipimala\\Validation\\' . $name;
         same($fn(), ['kind' => $kind, 'value' => null, 'reason' => null]);
