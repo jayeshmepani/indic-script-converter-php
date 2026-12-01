@@ -18,6 +18,7 @@ function inspectUnicodeScalars(string $text): array
     } catch (InvalidArgumentException) {
         return ['original' => $text, 'scalarStatus' => 'unavailable', 'scalarCount' => null, 'scalars' => null];
     }
+
     foreach ($scalars as $value) {
         if ($value >= 0xD800 && $value <= 0xDFFF) {
             return ['original' => $text, 'scalarStatus' => 'unavailable', 'scalarCount' => null, 'scalars' => null];
