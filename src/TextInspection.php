@@ -9,7 +9,9 @@ use InvalidArgumentException;
 require_once __DIR__ . '/Unicode.php';
 require_once __DIR__ . '/GraphemeData.php';
 
-/** @param list<array{int, int, string}> $ranges */
+/**
+ * @param  list<array{int, int, string}>  $ranges
+ */
 function graphemeProperty(int $value, array $ranges): ?string
 {
     $low = 0;
@@ -26,7 +28,10 @@ function graphemeProperty(int $value, array $ranges): ?string
     return $low > 0 && $value <= $ranges[$low - 1][1] ? $ranges[$low - 1][2] : null;
 }
 
-/** @param list<int> $scalars @return list<int> */
+/**
+ * @param  list<int>  $scalars
+ * @return list<int>
+ */
 function graphemeBoundaries(array $scalars): array
 {
     if ($scalars === []) { return [0]; }
@@ -108,7 +113,9 @@ function inspect_unicode_scalars(string $text): array
     return inspectUnicodeScalars($text);
 }
 
-/** @return array{original: string, status: string, count: int|null, boundaries: list<int>|null, clusters: list<string>|null} */
+/**
+ * @return array{original: string, status: string, count: int|null, boundaries: list<int>|null, clusters: list<string>|null}
+ */
 function inspectGraphemes(string $text): array
 {
     $scalars = inspectUnicodeScalars($text)['scalars'];
@@ -124,7 +131,9 @@ function inspectGraphemes(string $text): array
     return ['original' => $text, 'status' => 'observed', 'count' => count($clusters), 'boundaries' => $boundaries, 'clusters' => $clusters];
 }
 
-/** @return array{original: string, status: string, count: int|null, boundaries: list<int>|null, clusters: list<string>|null} */
+/**
+ * @return array{original: string, status: string, count: int|null, boundaries: list<int>|null, clusters: list<string>|null}
+ */
 function inspect_graphemes(string $text): array
 {
     return inspectGraphemes($text);
