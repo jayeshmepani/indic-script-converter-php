@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/src/UnicodeData.php';
 require_once __DIR__ . '/src/Unicode.php';
+require_once __DIR__ . '/src/TextInspection.php';
 require_once __DIR__ . '/src/TransliterationCore.php';
 require_once __DIR__ . '/src/Forward.php';
 require_once __DIR__ . '/src/LatnIastToDeva.php';

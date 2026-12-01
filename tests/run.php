@@ -1100,4 +1100,15 @@ test('perfection audit regressions', static function (): void {
     same(TransliterationResult::fromJson($json)->rendered, $res->rendered);
 });
 
+test('Unicode scalar inspection', function (): void {
+    same(\Lipimala\inspectUnicodeScalars('कि𑬀'), [
+        'original' => 'कि𑬀',
+        'scalarCount' => 3,
+        'scalars' => [0x915, 0x93F, 0x11B00],
+    ]);
+    same(\Lipimala\inspectUnicodeScalars(''), ['original' => '', 'scalarCount' => 0, 'scalars' => []]);
+    throws(fn () => \Lipimala\inspectUnicodeScalars("\xED\xA0\x80"));
+    throws(fn () => \Lipimala\inspectUnicodeScalars("\xFF"));
+});
+
 echo PHP_EOL, "Result: $tests tests passed; $assertions assertions passed.", PHP_EOL;
