@@ -1162,4 +1162,16 @@ test('moving average TTR uses exact token windows', static function (): void {
     throws(static fn(): array => inspectMovingAverageTtr($tokens, 0));
 });
 
+test('four-way result semantics preserves valid falsy observations', static function (): void {
+    foreach ([0, false, ''] as $value) {
+        same(\Lipimala\Validation\observed($value), ['kind' => 'observed', 'value' => $value, 'reason' => null]);
+    }
+    throws(static fn(): array => \Lipimala\Validation\observed(null));
+    foreach (['notApplicable' => 'N/A', 'not_applicable' => 'N/A', 'unavailable' => 'unavailable', 'uncertain' => 'uncertain'] as $name => $kind) {
+        $fn = 'Lipimala\\Validation\\' . $name;
+        same($fn(), ['kind' => $kind, 'value' => null, 'reason' => null]);
+        same($fn('needs evidence'), ['kind' => $kind, 'value' => null, 'reason' => 'needs evidence']);
+    }
+});
+
 echo PHP_EOL, "Result: $tests tests passed; $assertions assertions passed.", PHP_EOL;

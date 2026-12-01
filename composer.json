@@ -41,6 +41,7 @@
       "src/UnicodeData.php",
       "src/Unicode.php",
       "src/TextInspection.php",
+      "src/Validation/Semantics.php",
       "src/TransliterationCore.php",
       "src/Forward.php",
       "src/LatnIastToDeva.php",
