@@ -209,7 +209,9 @@ function inspectTokenStatistics(array $tokens): array
         $probability = $frequency / $tokenCount;
         $entropy -= $probability * deterministicLog2($probability);
         if ($frequency === 1) { ++$hapaxCount; }
+
         if ($frequency === 2) { ++$dislegomenaCount; }
+
         $frequencySquares += $frequency * $frequency;
     }
 
