@@ -36,6 +36,7 @@ function graphemeProperty(int $value, array $ranges): ?string
 function graphemeBoundaries(array $scalars): array
 {
     if ($scalars === []) { return [0]; }
+
     static $properties = null;
     $properties ??= json_decode(GRAPHEME_DATA, true, 512, JSON_THROW_ON_ERROR);
     $props = [];
@@ -46,6 +47,7 @@ function graphemeBoundaries(array $scalars): array
         $indic[] = graphemeProperty($value, $properties['incb']);
         $pict[] = graphemeProperty($value, $properties['ep']) !== null;
     }
+
     $boundaries = [0];
     $length = count($scalars);
     for ($i = 1; $i < $length; ++$i) {
@@ -67,20 +69,27 @@ function graphemeBoundaries(array $scalars): array
         } elseif ($indic[$i] === 'Consonant') {
             $j = $i - 1;
             while ($j >= 0 && $indic[$j] === 'Extend') { --$j; }
+
             $join = $j >= 0 && $indic[$j] === 'Linker';
         }
+
         if (! $join && $pict[$i] && $left === 'ZWJ') {
             $j = $i - 2;
             while ($j >= 0 && $props[$j] === 'Extend') { --$j; }
+
             $join = $j >= 0 && $pict[$j];
         }
+
         if (! $join && $left === 'Regional_Indicator' && $right === 'Regional_Indicator') {
             $j = $i - 1;
             while ($j >= 0 && $props[$j] === 'Regional_Indicator') { --$j; }
+
             $join = ($i - 1 - $j) % 2 === 1;
         }
+
         if (! $join) { $boundaries[] = $i; }
     }
+
     $boundaries[] = $length;
 
     return $boundaries;
@@ -123,9 +132,11 @@ function inspectGraphemes(string $text): array
     if ($scalars === null) {
         return ['original' => $text, 'status' => 'unavailable', 'count' => null, 'boundaries' => null, 'clusters' => null];
     }
+
     $boundaries = graphemeBoundaries($scalars);
     $clusters = [];
-    for ($i = 0; $i + 1 < count($boundaries); ++$i) {
+    $counter = count($boundaries);
+    for ($i = 0; $i + 1 < $counter; ++$i) {
         $clusters[] = Unicode::fromCodePoints(array_slice($scalars, $boundaries[$i], $boundaries[$i + 1] - $boundaries[$i]));
     }
 

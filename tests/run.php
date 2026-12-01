@@ -1126,6 +1126,7 @@ test('Unicode 18 extended grapheme break conformance', static function (): void 
         same($result['boundaries'], $expected);
         same(implode('', $result['clusters']), $text);
     }
+
     same(count($cases), 853);
 });
 
