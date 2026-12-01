@@ -1,0 +1,8 @@
+[
+  {"left": [], "right": [], "kind": "unavailable", "value": null, "numerator": 0, "denominator": 0},
+  {"left": ["राम", "राम", "શિવ"], "right": ["શિવ", "कृष्ण"], "kind": "observed", "value": 0.3333333333333333, "numerator": 1, "denominator": 3},
+  {"left": ["a", "b"], "right": ["c"], "kind": "observed", "value": 0.0, "numerator": 0, "denominator": 3},
+  {"left": ["0", "", "00", "0"], "right": ["0", "", "00"], "kind": "observed", "value": 1.0, "numerator": 3, "denominator": 3},
+  {"left": ["ā"], "right": ["ā"], "kind": "observed", "value": 0.0, "numerator": 0, "denominator": 2},
+  {"left": [], "right": ["x"], "kind": "observed", "value": 0.0, "numerator": 0, "denominator": 1}
+]

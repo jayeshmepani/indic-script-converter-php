@@ -91,3 +91,8 @@ For a standalone string, set `embedExactSourceMetadata: true` in the conversion 
 ## License
 
 MIT. See [LICENSE](LICENSE).
+
+Jaccard similarity compares sets of caller-supplied string units without implicit
+normalization. It reports intersection and union counts and marks an empty union
+as unavailable. Use `jaccardSimilarity` (Python: `jaccard_similarity`; PHP:
+`Lipimala\Metrics\jaccardSimilarity`).

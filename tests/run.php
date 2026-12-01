@@ -76,6 +76,7 @@ use function Lipimala\toPlainEnglishFromGujarati;
 use function Lipimala\toPlainEnglishFromGujaratiList;
 use function Lipimala\toPlainEnglishFromGujaratiResult;
 use function Lipimala\toPlainEnglishFromIast;
+use function Lipimala\Metrics\jaccardSimilarity;
 use function Lipimala\Validation\observed;
 
 use const Lipimala\Verification\DEVANAGARI_SMOKE_SAMPLES;
@@ -1173,6 +1174,19 @@ test('four-way result semantics preserves valid falsy observations', static func
         $fn = 'Lipimala\\Validation\\' . $name;
         same($fn(), ['kind' => $kind, 'value' => null, 'reason' => null]);
         same($fn('needs evidence'), ['kind' => $kind, 'value' => null, 'reason' => 'needs evidence']);
+    }
+});
+
+test('Jaccard shared vectors', static function (): void {
+    $cases = json_decode(file_get_contents(__DIR__ . '/jaccard.json'), true, 512, JSON_THROW_ON_ERROR);
+    foreach ($cases as $case) {
+        $result = jaccardSimilarity($case['left'], $case['right']);
+        foreach (['kind', 'numerator', 'denominator'] as $key) {
+            same($result[$key], $case[$key]);
+        }
+
+        same($result['value'], $case['value'] === null ? null : (float) $case['value']);
+        same($result['reason'], $case['kind'] === 'unavailable' ? 'The union is empty' : null);
     }
 });
 
