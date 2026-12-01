@@ -50,6 +50,7 @@ use function Lipimala\inspectGraphemes;
 use function Lipimala\inspectMovingAverageTtr;
 use function Lipimala\inspectTokenStatistics;
 use function Lipimala\inspectUnicodeScalars;
+use function Lipimala\Metrics\jaccardSimilarity;
 use function Lipimala\recoverEmbeddedExactSource;
 use function Lipimala\stripExactSourceMetadata;
 use function Lipimala\toCanonicalDevanagariFromGujarati;
@@ -76,7 +77,6 @@ use function Lipimala\toPlainEnglishFromGujarati;
 use function Lipimala\toPlainEnglishFromGujaratiList;
 use function Lipimala\toPlainEnglishFromGujaratiResult;
 use function Lipimala\toPlainEnglishFromIast;
-use function Lipimala\Metrics\jaccardSimilarity;
 use function Lipimala\Validation\observed;
 
 use const Lipimala\Verification\DEVANAGARI_SMOKE_SAMPLES;

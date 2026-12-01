@@ -36,6 +36,7 @@ function jaccardSimilarity(array $left, array $right): array
 
     $numerator = count(array_intersect_key($a, $b));
     $denominator = count($a + $b);
+
     return ['kind' => $denominator === 0 ? 'unavailable' : 'observed', 'value' => $denominator === 0 ? null : (float) ($numerator / $denominator), 'reason' => $denominator === 0 ? 'The union is empty' : null, 'numerator' => $numerator, 'denominator' => $denominator];
 }
 
