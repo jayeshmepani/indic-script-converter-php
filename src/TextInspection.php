@@ -151,7 +151,9 @@ function inspect_graphemes(string $text): array
     return inspectGraphemes($text);
 }
 
-/** Fixed-order binary64 logarithm for probabilities in (0, 1]. */
+/**
+ * Fixed-order binary64 logarithm for probabilities in (0, 1].
+ */
 function deterministicLog2(float $probability): float
 {
     if ($probability <= 0 || $probability > 1 || is_nan($probability)) {
