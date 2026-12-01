@@ -207,7 +207,7 @@ function inspectTokenStatistics(array $tokens): array
         $entropy -= $probability * deterministicLog2($probability);
     }
 
-    return ['original' => $original, 'tokenCount' => $tokenCount, 'typeCount' => $typeCount, 'status' => 'observed', 'typeTokenRatio' => $typeCount / $tokenCount, 'entropyBits' => $entropy];
+    return ['original' => $original, 'tokenCount' => $tokenCount, 'typeCount' => $typeCount, 'status' => 'observed', 'typeTokenRatio' => (float) ($typeCount / $tokenCount), 'entropyBits' => $entropy];
 }
 
 /**
@@ -259,7 +259,7 @@ function inspectMovingAverageTtr(array $tokens, int $windowSize): array
         $total += count($counts) / $windowSize;
     }
 
-    return ['original' => $original, 'windowSize' => $windowSize, 'windowCount' => $windowCount, 'status' => 'observed', 'movingAverageTtr' => $total / $windowCount];
+    return ['original' => $original, 'windowSize' => $windowSize, 'windowCount' => $windowCount, 'status' => 'observed', 'movingAverageTtr' => (float) ($total / $windowCount)];
 }
 
 /**

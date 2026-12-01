@@ -1138,6 +1138,7 @@ test('type-token ratio and entropy retain supplied tokens', static function (): 
     same(inspectTokenStatistics($tokens), ['original' => $tokens, 'tokenCount' => 4, 'typeCount' => 3, 'status' => 'observed', 'typeTokenRatio' => 0.75, 'entropyBits' => 1.5]);
     same(inspectTokenStatistics([]), ['original' => [], 'tokenCount' => 0, 'typeCount' => 0, 'status' => 'unavailable', 'typeTokenRatio' => null, 'entropyBits' => null]);
     throws(static fn(): array => inspectTokenStatistics([1]));
+    same(inspectTokenStatistics(['a'])['typeTokenRatio'], 1.0);
     same(inspectTokenStatistics(['a', 'b', 'b', 'c', 'c', 'c', 'c'])['entropyBits'], 1.3787834934861753);
 });
 
