@@ -46,6 +46,7 @@ use Lipimala\UnicodeNormalizationForm;
 
 use function Lipimala\embedExactSourceMetadata;
 use function Lipimala\hasEmbeddedExactSource;
+use function Lipimala\inspectGraphemes;
 use function Lipimala\inspectUnicodeScalars;
 use function Lipimala\recoverEmbeddedExactSource;
 use function Lipimala\stripExactSourceMetadata;
@@ -1113,7 +1114,19 @@ test('Unicode scalar inspection', static function (): void {
     same(inspectUnicodeScalars("a\u{0304}॑\u{E0001}")['scalars'], [0x61, 0x304, 0x951, 0xE0001]);
     foreach (["\xED\xA0\x80", "\xED\xBF\xBF", "\xFF"] as $text) {
         same(inspectUnicodeScalars($text), ['original' => $text, 'scalarStatus' => 'unavailable', 'scalarCount' => null, 'scalars' => null]);
+        same(inspectGraphemes($text), ['original' => $text, 'status' => 'unavailable', 'count' => null, 'boundaries' => null, 'clusters' => null]);
     }
+});
+
+test('Unicode 18 extended grapheme break conformance', static function (): void {
+    $cases = json_decode(file_get_contents(__DIR__ . '/grapheme-break-test.txt'), true, 512, JSON_THROW_ON_ERROR);
+    foreach ($cases as [$scalars, $expected]) {
+        $text = Unicode::fromCodePoints($scalars);
+        $result = inspectGraphemes($text);
+        same($result['boundaries'], $expected);
+        same(implode('', $result['clusters']), $text);
+    }
+    same(count($cases), 853);
 });
 
 echo PHP_EOL, "Result: $tests tests passed; $assertions assertions passed.", PHP_EOL;

@@ -7,6 +7,78 @@ namespace Lipimala;
 use InvalidArgumentException;
 
 require_once __DIR__ . '/Unicode.php';
+require_once __DIR__ . '/GraphemeData.php';
+
+/** @param list<array{int, int, string}> $ranges */
+function graphemeProperty(int $value, array $ranges): ?string
+{
+    $low = 0;
+    $high = count($ranges);
+    while ($low < $high) {
+        $middle = intdiv($low + $high, 2);
+        if ($ranges[$middle][0] <= $value) {
+            $low = $middle + 1;
+        } else {
+            $high = $middle;
+        }
+    }
+
+    return $low > 0 && $value <= $ranges[$low - 1][1] ? $ranges[$low - 1][2] : null;
+}
+
+/** @param list<int> $scalars @return list<int> */
+function graphemeBoundaries(array $scalars): array
+{
+    if ($scalars === []) { return [0]; }
+    static $properties = null;
+    $properties ??= json_decode(GRAPHEME_DATA, true, 512, JSON_THROW_ON_ERROR);
+    $props = [];
+    $indic = [];
+    $pict = [];
+    foreach ($scalars as $value) {
+        $props[] = graphemeProperty($value, $properties['gcb']) ?? 'Other';
+        $indic[] = graphemeProperty($value, $properties['incb']);
+        $pict[] = graphemeProperty($value, $properties['ep']) !== null;
+    }
+    $boundaries = [0];
+    $length = count($scalars);
+    for ($i = 1; $i < $length; ++$i) {
+        $left = $props[$i - 1];
+        $right = $props[$i];
+        $join = false;
+        if ($left === 'CR' && $right === 'LF') {
+            $join = true;
+        } elseif (in_array($left, ['Control', 'CR', 'LF'], true) || in_array($right, ['Control', 'CR', 'LF'], true)) {
+            $join = false;
+        } elseif ($left === 'L' && in_array($right, ['L', 'V', 'LV', 'LVT'], true)) {
+            $join = true;
+        } elseif (in_array($left, ['LV', 'V'], true) && in_array($right, ['V', 'T'], true)) {
+            $join = true;
+        } elseif (in_array($left, ['LVT', 'T'], true) && $right === 'T') {
+            $join = true;
+        } elseif (in_array($right, ['Extend', 'ZWJ', 'SpacingMark'], true) || $left === 'Prepend') {
+            $join = true;
+        } elseif ($indic[$i] === 'Consonant') {
+            $j = $i - 1;
+            while ($j >= 0 && $indic[$j] === 'Extend') { --$j; }
+            $join = $j >= 0 && $indic[$j] === 'Linker';
+        }
+        if (! $join && $pict[$i] && $left === 'ZWJ') {
+            $j = $i - 2;
+            while ($j >= 0 && $props[$j] === 'Extend') { --$j; }
+            $join = $j >= 0 && $pict[$j];
+        }
+        if (! $join && $left === 'Regional_Indicator' && $right === 'Regional_Indicator') {
+            $j = $i - 1;
+            while ($j >= 0 && $props[$j] === 'Regional_Indicator') { --$j; }
+            $join = ($i - 1 - $j) % 2 === 1;
+        }
+        if (! $join) { $boundaries[] = $i; }
+    }
+    $boundaries[] = $length;
+
+    return $boundaries;
+}
 
 /**
  * @return array{original: string, scalarStatus: string, scalarCount: int|null, scalars: list<int>|null}
@@ -34,4 +106,26 @@ function inspectUnicodeScalars(string $text): array
 function inspect_unicode_scalars(string $text): array
 {
     return inspectUnicodeScalars($text);
+}
+
+/** @return array{original: string, status: string, count: int|null, boundaries: list<int>|null, clusters: list<string>|null} */
+function inspectGraphemes(string $text): array
+{
+    $scalars = inspectUnicodeScalars($text)['scalars'];
+    if ($scalars === null) {
+        return ['original' => $text, 'status' => 'unavailable', 'count' => null, 'boundaries' => null, 'clusters' => null];
+    }
+    $boundaries = graphemeBoundaries($scalars);
+    $clusters = [];
+    for ($i = 0; $i + 1 < count($boundaries); ++$i) {
+        $clusters[] = Unicode::fromCodePoints(array_slice($scalars, $boundaries[$i], $boundaries[$i + 1] - $boundaries[$i]));
+    }
+
+    return ['original' => $text, 'status' => 'observed', 'count' => count($clusters), 'boundaries' => $boundaries, 'clusters' => $clusters];
+}
+
+/** @return array{original: string, status: string, count: int|null, boundaries: list<int>|null, clusters: list<string>|null} */
+function inspect_graphemes(string $text): array
+{
+    return inspectGraphemes($text);
 }

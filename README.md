@@ -48,6 +48,10 @@ including combining marks and invisible metadata. For invalid UTF-8 or surrogate
 values, the original bytes are retained and the scalar status is `unavailable`,
 with a null count and values.
 
+`Lipimala\inspectGraphemes()` returns Unicode 18.0 extended grapheme clusters
+and their boundaries in scalar offsets. The clusters reconstruct the original
+input. Malformed input is retained with an unavailable status.
+
 ## Preserve the original input
 
 The rendered script may not encode the original Latin spelling, capitalization, or normalization. A result envelope keeps the source beside the rendered value:
