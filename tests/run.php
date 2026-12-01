@@ -1109,7 +1109,9 @@ test('Unicode scalar inspection', static function (): void {
     ]);
 
     same(inspectUnicodeScalars(''), ['original' => '', 'scalarCount' => 0, 'scalars' => []]);
+    same(inspectUnicodeScalars("a\u{0304}॑\u{E0001}")['scalars'], [0x61, 0x304, 0x951, 0xE0001]);
     throws(static fn(): array => inspectUnicodeScalars("\xED\xA0\x80"));
+    throws(static fn(): array => inspectUnicodeScalars("\xED\xBF\xBF"));
     throws(static fn(): array => inspectUnicodeScalars("\xFF"));
 });
 
