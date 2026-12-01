@@ -8,7 +8,9 @@ use InvalidArgumentException;
 
 require_once __DIR__ . '/Unicode.php';
 
-/** @return array{original: string, scalarCount: int, scalars: list<int>} */
+/**
+ * @return array{original: string, scalarCount: int, scalars: list<int>}
+ */
 function inspectUnicodeScalars(string $text): array
 {
     $scalars = Unicode::codePoints($text);
@@ -21,7 +23,9 @@ function inspectUnicodeScalars(string $text): array
     return ['original' => $text, 'scalarCount' => count($scalars), 'scalars' => $scalars];
 }
 
-/** @return array{original: string, scalarCount: int, scalars: list<int>} */
+/**
+ * @return array{original: string, scalarCount: int, scalars: list<int>}
+ */
 function inspect_unicode_scalars(string $text): array
 {
     return inspectUnicodeScalars($text);
