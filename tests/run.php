@@ -1107,9 +1107,10 @@ test('Unicode scalar inspection', static function (): void {
         'scalarCount' => 3,
         'scalars' => [0x915, 0x93F, 0x11B00],
     ]);
+
     same(inspectUnicodeScalars(''), ['original' => '', 'scalarCount' => 0, 'scalars' => []]);
-    throws(static fn () => inspectUnicodeScalars("\xED\xA0\x80"));
-    throws(static fn () => inspectUnicodeScalars("\xFF"));
+    throws(static fn(): array => inspectUnicodeScalars("\xED\xA0\x80"));
+    throws(static fn(): array => inspectUnicodeScalars("\xFF"));
 });
 
 echo PHP_EOL, "Result: $tests tests passed; $assertions assertions passed.", PHP_EOL;
