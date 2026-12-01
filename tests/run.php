@@ -1104,15 +1104,16 @@ test('perfection audit regressions', static function (): void {
 test('Unicode scalar inspection', static function (): void {
     same(inspectUnicodeScalars('कि𑬀'), [
         'original' => 'कि𑬀',
+        'scalarStatus' => 'observed',
         'scalarCount' => 3,
         'scalars' => [0x915, 0x93F, 0x11B00],
     ]);
 
-    same(inspectUnicodeScalars(''), ['original' => '', 'scalarCount' => 0, 'scalars' => []]);
+    same(inspectUnicodeScalars(''), ['original' => '', 'scalarStatus' => 'observed', 'scalarCount' => 0, 'scalars' => []]);
     same(inspectUnicodeScalars("a\u{0304}॑\u{E0001}")['scalars'], [0x61, 0x304, 0x951, 0xE0001]);
-    throws(static fn(): array => inspectUnicodeScalars("\xED\xA0\x80"));
-    throws(static fn(): array => inspectUnicodeScalars("\xED\xBF\xBF"));
-    throws(static fn(): array => inspectUnicodeScalars("\xFF"));
+    foreach (["\xED\xA0\x80", "\xED\xBF\xBF", "\xFF"] as $text) {
+        same(inspectUnicodeScalars($text), ['original' => $text, 'scalarStatus' => 'unavailable', 'scalarCount' => null, 'scalars' => null]);
+    }
 });
 
 echo PHP_EOL, "Result: $tests tests passed; $assertions assertions passed.", PHP_EOL;

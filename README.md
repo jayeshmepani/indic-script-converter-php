@@ -44,8 +44,9 @@ Direct Devanagari and Gujarati reading accepts `BrahmicPlainEnglishOptions`. Def
 
 `Lipimala\inspectUnicodeScalars()` returns the original text, its scalar count,
 and its Unicode scalar values in logical order. Input is inspected as supplied,
-including combining marks and invisible metadata. Invalid UTF-8 and surrogate
-values are rejected.
+including combining marks and invisible metadata. For invalid UTF-8 or surrogate
+values, the original bytes are retained and the scalar status is `unavailable`,
+with a null count and values.
 
 ## Preserve the original input
 

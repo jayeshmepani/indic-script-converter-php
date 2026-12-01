@@ -9,22 +9,26 @@ use InvalidArgumentException;
 require_once __DIR__ . '/Unicode.php';
 
 /**
- * @return array{original: string, scalarCount: int, scalars: list<int>}
+ * @return array{original: string, scalarStatus: string, scalarCount: int|null, scalars: list<int>|null}
  */
 function inspectUnicodeScalars(string $text): array
 {
-    $scalars = Unicode::codePoints($text);
+    try {
+        $scalars = Unicode::codePoints($text);
+    } catch (InvalidArgumentException) {
+        return ['original' => $text, 'scalarStatus' => 'unavailable', 'scalarCount' => null, 'scalars' => null];
+    }
     foreach ($scalars as $value) {
         if ($value >= 0xD800 && $value <= 0xDFFF) {
-            throw new InvalidArgumentException('Text contains an unpaired surrogate');
+            return ['original' => $text, 'scalarStatus' => 'unavailable', 'scalarCount' => null, 'scalars' => null];
         }
     }
 
-    return ['original' => $text, 'scalarCount' => count($scalars), 'scalars' => $scalars];
+    return ['original' => $text, 'scalarStatus' => 'observed', 'scalarCount' => count($scalars), 'scalars' => $scalars];
 }
 
 /**
- * @return array{original: string, scalarCount: int, scalars: list<int>}
+ * @return array{original: string, scalarStatus: string, scalarCount: int|null, scalars: list<int>|null}
  */
 function inspect_unicode_scalars(string $text): array
 {
