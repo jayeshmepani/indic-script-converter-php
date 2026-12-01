@@ -49,6 +49,7 @@ function graphemeBoundaries(array $scalars): array
     }
 
     $boundaries = [0];
+    $regionalRun = $props[0] === 'Regional_Indicator' ? 1 : 0;
     $length = count($scalars);
     for ($i = 1; $i < $length; ++$i) {
         $left = $props[$i - 1];
@@ -81,13 +82,11 @@ function graphemeBoundaries(array $scalars): array
         }
 
         if (! $join && $left === 'Regional_Indicator' && $right === 'Regional_Indicator') {
-            $j = $i - 1;
-            while ($j >= 0 && $props[$j] === 'Regional_Indicator') { --$j; }
-
-            $join = ($i - 1 - $j) % 2 === 1;
+            $join = $regionalRun % 2 === 1;
         }
 
         if (! $join) { $boundaries[] = $i; }
+        $regionalRun = $right === 'Regional_Indicator' ? $regionalRun + 1 : 0;
     }
 
     $boundaries[] = $length;
@@ -153,6 +152,7 @@ function inspect_graphemes(string $text): array
 
 /**
  * @param list<string> $tokens
+ *
  * @return array{original: list<string>, tokenCount: int, typeCount: int, status: string, typeTokenRatio: float|null, entropyBits: float|null}
  */
 function inspectTokenStatistics(array $tokens): array
@@ -180,6 +180,7 @@ function inspectTokenStatistics(array $tokens): array
 
 /**
  * @param list<string> $tokens
+ *
  * @return array{original: list<string>, tokenCount: int, typeCount: int, status: string, typeTokenRatio: float|null, entropyBits: float|null}
  */
 function inspect_token_statistics(array $tokens): array

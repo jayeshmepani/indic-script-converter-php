@@ -1129,6 +1129,7 @@ test('Unicode 18 extended grapheme break conformance', static function (): void 
     }
 
     same(count($cases), 853);
+    same(inspectGraphemes(str_repeat('🇮', 2049))['count'], 1025);
 });
 
 test('type-token ratio and entropy retain supplied tokens', static function (): void {
