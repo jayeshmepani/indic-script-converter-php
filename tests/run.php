@@ -58,6 +58,7 @@ use function Lipimala\Metrics\jaccardSimilarity;
 use function Lipimala\Metrics\lengthDispersion;
 use function Lipimala\Metrics\maasASquared;
 use function Lipimala\Metrics\mtld;
+use function Lipimala\Metrics\ndcgAtK;
 use function Lipimala\Metrics\ngramNovelty;
 use function Lipimala\Metrics\ngramStatistics;
 use function Lipimala\Metrics\precisionAtK;
@@ -1573,6 +1574,25 @@ test('MTLD shared examples', static function (): void {
     }
 
     throws(static fn(): array => mtld(['a', 1]));
+});
+
+test('NDCG shared examples', static function (): void {
+    $cases = json_decode(file_get_contents(__DIR__ . '/ndcg.json'), true, 512, JSON_THROW_ON_ERROR);
+    foreach ($cases as $case) {
+        $result = ndcgAtK($case['judgments'], $case['k']);
+        same($result['kind'], $case['kind']);
+        same($result['reason'], $case['reason']);
+        foreach (['dcg', 'idealDcg', 'value'] as $key) {
+            if ($case[$key] === null) {
+                same($result[$key], null);
+            } elseif (abs($result[$key] - $case[$key]) > 1e-14 * max(1, abs($case[$key]))) {
+                throw new RuntimeException('NDCG differs from fixture');
+            }
+        }
+    }
+
+    throws(static fn(): array => ndcgAtK([1], 0));
+    throws(static fn(): array => ndcgAtK([53], 1));
 });
 
 echo PHP_EOL, "Result: $tests tests passed; $assertions assertions passed.", PHP_EOL;

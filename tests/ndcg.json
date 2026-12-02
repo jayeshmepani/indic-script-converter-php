@@ -1,0 +1,120 @@
+[
+  {
+    "judgments": [],
+    "k": 1,
+    "kind": "unavailable",
+    "reason": "Fewer than k ranked items",
+    "dcg": null,
+    "idealDcg": null,
+    "value": null
+  },
+  {
+    "judgments": [
+      1
+    ],
+    "k": 2,
+    "kind": "unavailable",
+    "reason": "Fewer than k ranked items",
+    "dcg": null,
+    "idealDcg": null,
+    "value": null
+  },
+  {
+    "judgments": [
+      null
+    ],
+    "k": 1,
+    "kind": "unavailable",
+    "reason": "Missing relevance judgments in reference pool",
+    "dcg": null,
+    "idealDcg": null,
+    "value": null
+  },
+  {
+    "judgments": [
+      1,
+      null
+    ],
+    "k": 1,
+    "kind": "unavailable",
+    "reason": "Missing relevance judgments in reference pool",
+    "dcg": null,
+    "idealDcg": null,
+    "value": null
+  },
+  {
+    "judgments": [
+      0,
+      0
+    ],
+    "k": 2,
+    "kind": "unavailable",
+    "reason": "Ideal discounted gain is zero",
+    "dcg": 0.0,
+    "idealDcg": 0.0,
+    "value": null
+  },
+  {
+    "judgments": [
+      3,
+      2,
+      1
+    ],
+    "k": 2,
+    "kind": "observed",
+    "reason": null,
+    "dcg": 8.892789260714373,
+    "idealDcg": 8.892789260714373,
+    "value": 1.0
+  },
+  {
+    "judgments": [
+      1,
+      2,
+      3
+    ],
+    "k": 2,
+    "kind": "observed",
+    "reason": null,
+    "dcg": 2.8927892607143724,
+    "idealDcg": 8.892789260714373,
+    "value": 0.32529605457916694
+  },
+  {
+    "judgments": [
+      0,
+      1,
+      2
+    ],
+    "k": 1,
+    "kind": "observed",
+    "reason": null,
+    "dcg": 0.0,
+    "idealDcg": 3.0,
+    "value": 0.0
+  },
+  {
+    "judgments": [
+      1,
+      1
+    ],
+    "k": 2,
+    "kind": "observed",
+    "reason": null,
+    "dcg": 1.6309297535714575,
+    "idealDcg": 1.6309297535714575,
+    "value": 1.0
+  },
+  {
+    "judgments": [
+      52,
+      0
+    ],
+    "k": 2,
+    "kind": "observed",
+    "reason": null,
+    "dcg": 4503599627370495.0,
+    "idealDcg": 4503599627370495.0,
+    "value": 1.0
+  }
+]

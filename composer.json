@@ -55,6 +55,7 @@
       "src/Metrics/Honore.php",
       "src/Metrics/Hdd.php",
       "src/Metrics/Mtld.php",
+      "src/Metrics/Ndcg.php",
       "src/TransliterationCore.php",
       "src/Forward.php",
       "src/LatnIastToDeva.php",
