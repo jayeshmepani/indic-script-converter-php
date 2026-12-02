@@ -164,7 +164,7 @@ function rougeNScores(array $candidate, array $reference, int $n): array
     $overlap = $base['numerator'];
     $candidateCount = $base['candidateNgramCount'];
     $referenceCount = $base['denominator'];
-    $measure = static fn (int $numerator, int $denominator, string $reason): array => ['kind' => $denominator ? 'observed' : 'unavailable', 'value' => $denominator ? (float) ($numerator / $denominator) : null, 'reason' => $denominator ? null : $reason, 'numerator' => $numerator, 'denominator' => $denominator];
+    $measure = static fn(int $numerator, int $denominator, string $reason): array => ['kind' => $denominator ? 'observed' : 'unavailable', 'value' => $denominator ? (float) ($numerator / $denominator) : null, 'reason' => $denominator ? null : $reason, 'numerator' => $numerator, 'denominator' => $denominator];
     $precision = $measure($overlap, $candidateCount, 'No candidate n-grams available');
     $recall = $measure($overlap, $referenceCount, 'No reference n-grams available');
     $f1 = $measure(2 * $overlap, $candidateCount + $referenceCount, 'No n-grams available');

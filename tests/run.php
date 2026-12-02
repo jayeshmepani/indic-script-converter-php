@@ -50,7 +50,6 @@ use function Lipimala\inspectGraphemes;
 use function Lipimala\inspectMovingAverageTtr;
 use function Lipimala\inspectTokenStatistics;
 use function Lipimala\inspectUnicodeScalars;
-use function Lipimala\Metrics\rougeNScores;
 use function Lipimala\Metrics\constraintSatisfaction;
 use function Lipimala\Metrics\jaccardSimilarity;
 use function Lipimala\Metrics\lengthDispersion;
@@ -58,6 +57,7 @@ use function Lipimala\Metrics\ngramNovelty;
 use function Lipimala\Metrics\ngramStatistics;
 use function Lipimala\Metrics\precisionAtK;
 use function Lipimala\Metrics\rougeN;
+use function Lipimala\Metrics\rougeNScores;
 use function Lipimala\recoverEmbeddedExactSource;
 use function Lipimala\stripExactSourceMetadata;
 use function Lipimala\toCanonicalDevanagariFromGujarati;
@@ -1421,8 +1421,8 @@ test('ROUGE-N scores use shared vectors', static function (): void {
         same(rougeNScores($case['candidate'], $case['reference'], $case['n']), $expected);
     }
 
-    throws(static fn (): array => rougeNScores([], [], 0));
-    throws(static fn (): array => rougeNScores([1], [], 1));
+    throws(static fn(): array => rougeNScores([], [], 0));
+    throws(static fn(): array => rougeNScores([1], [], 1));
 });
 
 echo PHP_EOL, "Result: $tests tests passed; $assertions assertions passed.", PHP_EOL;
