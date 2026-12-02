@@ -27,3 +27,4 @@ require_once __DIR__ . '/src/Metrics/Herdan.php';
 require_once __DIR__ . '/src/Metrics/Maas.php';
 require_once __DIR__ . '/src/Metrics/Honore.php';
 require_once __DIR__ . '/src/Metrics/Hdd.php';
+require_once __DIR__ . '/src/Metrics/Mtld.php';

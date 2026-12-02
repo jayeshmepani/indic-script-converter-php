@@ -57,6 +57,7 @@ use function Lipimala\Metrics\honoreR;
 use function Lipimala\Metrics\jaccardSimilarity;
 use function Lipimala\Metrics\lengthDispersion;
 use function Lipimala\Metrics\maasASquared;
+use function Lipimala\Metrics\mtld;
 use function Lipimala\Metrics\ngramNovelty;
 use function Lipimala\Metrics\ngramStatistics;
 use function Lipimala\Metrics\precisionAtK;
@@ -1553,6 +1554,25 @@ test('HD-D shared examples', static function (): void {
     throws(static fn(): array => hdD(['a'], 0));
     throws(static fn(): array => hdD(['a'], 9007199254740992));
     throws(static fn(): array => hdD(['a', 2], 1));
+});
+
+test('MTLD shared examples', static function (): void {
+    $cases = json_decode(file_get_contents(__DIR__ . '/mtld.json'), true, 512, JSON_THROW_ON_ERROR);
+    foreach ($cases as $case) {
+        $result = mtld($case['tokens']);
+        same($result['kind'], $case['kind']);
+        same($result['forwardCompleteFactors'], $case['fc']);
+        same($result['reverseCompleteFactors'], $case['rc']);
+        foreach (['forwardPartialFactor' => 'fp', 'reversePartialFactor' => 'rp', 'forwardValue' => 'fv', 'reverseValue' => 'rv', 'value' => 'value'] as $key => $expected) {
+            if ($case[$expected] === null) {
+                same($result[$key], null);
+            } elseif (abs($result[$key] - $case[$expected]) > 1e-12) {
+                throw new RuntimeException('MTLD differs from fixture');
+            }
+        }
+    }
+
+    throws(static fn(): array => mtld(['a', 1]));
 });
 
 echo PHP_EOL, "Result: $tests tests passed; $assertions assertions passed.", PHP_EOL;
