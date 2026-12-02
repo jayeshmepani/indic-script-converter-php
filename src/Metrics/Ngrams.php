@@ -256,3 +256,43 @@ function rouge_n_pooled_recall(array $candidate, array $references, int $n): arr
 {
     return rougeNPooledRecall($candidate, $references, $n);
 }
+
+/**
+ * Mean of leave-one-reference-out best pairwise ROUGE-N recalls.
+ *
+ * @param list<string> $candidate
+ * @param list<list<string>> $references
+ *
+ * @return array<string, mixed>
+ */
+function rougeNJackknifeRecall(array $candidate, array $references, int $n): array
+{
+    $base = rougeNBestReference($candidate, $references, $n);
+    $scores = $base['pairwise'];
+    $reason = $base['reason'] ?? (count($scores) < 2 ? 'At least two references required' : null);
+    $leaveOneOut = null;
+    $value = null;
+    if ($reason === null) {
+        $first = -1.0; $second = -1.0; $bestIndex = -1;
+        foreach ($scores as $i => $score) { $x = $score['value']; if ($x >= $first) { $second = $first; $first = $x; $bestIndex = $i; } elseif ($x > $second) { $second = $x; } }
+
+        $leaveOneOut = [];
+        $total = 0.0;
+        foreach ($scores as $i => $score) { $x = $i === $bestIndex ? $second : $first; $leaveOneOut[] = $x; $total += $x; }
+
+        $value = (float) ($total / count($scores));
+    }
+
+    return ['kind' => $reason === null ? 'observed' : 'unavailable', 'value' => $value, 'reason' => $reason, 'n' => $n, 'unit' => 'caller-supplied string', 'policy' => 'jackknife-mean-best-pairwise-recall', 'referenceCount' => $base['referenceCount'], 'evaluatedReferenceCount' => $base['evaluatedReferenceCount'], 'leaveOneOutScores' => $leaveOneOut, 'pairwise' => $scores];
+}
+
+/**
+ * @param list<string> $candidate
+ * @param list<list<string>> $references
+ *
+ * @return array<string, mixed>
+ */
+function rouge_n_jackknife_recall(array $candidate, array $references, int $n): array
+{
+    return rougeNJackknifeRecall($candidate, $references, $n);
+}

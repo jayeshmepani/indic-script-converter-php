@@ -189,3 +189,10 @@ and a declared pooled-reference policy. All references must be evaluable; no
 references or a reference without n-grams makes the aggregate unavailable.
 Tokenization and normalization are caller-supplied. This differs from maximum
 pairwise recall and does not implement jackknifing.
+
+`rougeNJackknifeRecall` (Python: `rouge_n_jackknife_recall`; PHP:
+`Lipimala\Metrics\rougeNJackknifeRecall`) reports the mean of the best
+pairwise ROUGE-N recalls for each leave-one-reference-out set, together with
+each individual omitted-reference score and the pairwise evidence. At least two
+evaluable references are required. Tokenization and normalization are supplied
+by the caller. This score is distinct from the pooled and best-reference APIs.
