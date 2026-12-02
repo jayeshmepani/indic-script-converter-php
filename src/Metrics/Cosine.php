@@ -160,7 +160,8 @@ function adjacentCohesion(array $vectors): array
     }
 
     $comparisons = [];
-    for ($i = 0; $i + 1 < count($vectors); $i++) {
+    $vectorCount = count($vectors);
+    for ($i = 0; $i + 1 < $vectorCount; $i++) {
         $comparisons[] = cosineSimilarity($vectors[$i], $vectors[$i + 1]);
     }
 
