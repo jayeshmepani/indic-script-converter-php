@@ -82,6 +82,7 @@ use function Lipimala\toPlainEnglishFromGujaratiList;
 use function Lipimala\toPlainEnglishFromGujaratiResult;
 use function Lipimala\toPlainEnglishFromIast;
 use function Lipimala\Validation\adjustPValues;
+use function Lipimala\Validation\candidateDecision;
 use function Lipimala\Validation\binaryClassificationMetrics;
 use function Lipimala\Validation\boundaryMetrics;
 use function Lipimala\Validation\brierScore;
@@ -1362,6 +1363,17 @@ test('p-value adjustments use shared vectors', static function (): void {
     }
 
     throws(static fn(): array => adjustPValues([0.5], 'unknown'));
+});
+
+test('candidate decisions use shared vectors', static function (): void {
+    $cases = json_decode(file_get_contents(__DIR__ . '/candidate-decision.json'), true, 512, JSON_THROW_ON_ERROR);
+    foreach ($cases as $case) {
+        same(candidateDecision($case['costs']), $case['result']);
+    }
+
+    foreach ([-0.1, NAN, INF, true, null] as $bad) {
+        throws(static fn (): array => candidateDecision([$bad]));
+    }
 });
 
 echo PHP_EOL, "Result: $tests tests passed; $assertions assertions passed.", PHP_EOL;

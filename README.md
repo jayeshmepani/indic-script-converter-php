@@ -146,3 +146,11 @@ Benjamini-Hochberg adjusted p-values for a declared family, retaining input
 order. Supply every p-value in the family: null and nonfinite values are
 rejected, and an empty family is unavailable. Statistical error control
 depends on valid p-values, the chosen family and method assumptions.
+
+`candidateDecision` (Python: `candidate_decision`; PHP:
+`Lipimala\Validation\candidateDecision`) applies the roadmap's three-valued
+rule to caller-supplied minimum costs for candidate readings. All zero costs
+pass, all positive costs fail, and a mixture is uncertain; no candidates is
+unavailable. Callers are responsible for supplying complete plausible readings
+and their minimum costs against licensed templates. This function does not
+generate pronunciations, templates or edit distances.

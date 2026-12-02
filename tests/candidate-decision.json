@@ -1,0 +1,42 @@
+[
+    {
+        "costs": [],
+        "result": {
+            "kind": "unavailable",
+            "value": null,
+            "reason": "No candidate pronunciations",
+            "candidateCount": 0,
+            "matchingCount": 0
+        }
+    },
+    {
+        "costs": [0, 0.0],
+        "result": {
+            "kind": "observed",
+            "value": "pass",
+            "reason": null,
+            "candidateCount": 2,
+            "matchingCount": 2
+        }
+    },
+    {
+        "costs": [0.1, 1],
+        "result": {
+            "kind": "observed",
+            "value": "fail",
+            "reason": null,
+            "candidateCount": 2,
+            "matchingCount": 0
+        }
+    },
+    {
+        "costs": [0, 0.001],
+        "result": {
+            "kind": "uncertain",
+            "value": null,
+            "reason": "Candidate pronunciations disagree",
+            "candidateCount": 2,
+            "matchingCount": 1
+        }
+    }
+]

@@ -21,3 +21,4 @@ require_once __DIR__ . '/src/Metrics/Constraints.php';
 require_once __DIR__ . '/src/Metrics/Ranking.php';
 require_once __DIR__ . '/src/Validation/Accuracy.php';
 require_once __DIR__ . '/src/Validation/MultipleTesting.php';
+require_once __DIR__ . '/src/Validation/Decision.php';
