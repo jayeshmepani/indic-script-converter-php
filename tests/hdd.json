@@ -1,0 +1,136 @@
+[
+  {
+    "tokens": [],
+    "sampleSize": 1,
+    "n": 0,
+    "v": 0,
+    "expected": null,
+    "value": null
+  },
+  {
+    "tokens": [
+      "a"
+    ],
+    "sampleSize": 2,
+    "n": 1,
+    "v": 1,
+    "expected": null,
+    "value": null
+  },
+  {
+    "tokens": [
+      "a"
+    ],
+    "sampleSize": 1,
+    "n": 1,
+    "v": 1,
+    "expected": 1.0,
+    "value": 1.0
+  },
+  {
+    "tokens": [
+      "a",
+      "b",
+      "a",
+      "c"
+    ],
+    "sampleSize": 2,
+    "n": 4,
+    "v": 3,
+    "expected": 1.8333333333333333,
+    "value": 0.9166666666666666
+  },
+  {
+    "tokens": [
+      "a",
+      "b",
+      "a",
+      "c"
+    ],
+    "sampleSize": 4,
+    "n": 4,
+    "v": 3,
+    "expected": 3.0,
+    "value": 0.75
+  },
+  {
+    "tokens": [
+      "a",
+      "b",
+      "c"
+    ],
+    "sampleSize": 2,
+    "n": 3,
+    "v": 3,
+    "expected": 2.0,
+    "value": 1.0
+  },
+  {
+    "tokens": [
+      "a",
+      "a",
+      "a"
+    ],
+    "sampleSize": 2,
+    "n": 3,
+    "v": 1,
+    "expected": 1.0,
+    "value": 0.5
+  },
+  {
+    "tokens": [
+      "क",
+      "ક",
+      "क",
+      "ṛ"
+    ],
+    "sampleSize": 2,
+    "n": 4,
+    "v": 3,
+    "expected": 1.8333333333333333,
+    "value": 0.9166666666666666
+  },
+  {
+    "tokens": [
+      "é",
+      "é",
+      "é"
+    ],
+    "sampleSize": 2,
+    "n": 3,
+    "v": 2,
+    "expected": 1.6666666666666667,
+    "value": 0.8333333333333334
+  },
+  {
+    "tokens": [
+      "1",
+      "01",
+      "1"
+    ],
+    "sampleSize": 1,
+    "n": 3,
+    "v": 2,
+    "expected": 1.0,
+    "value": 1.0
+  },
+  {
+    "tokens": [
+      "a",
+      "a",
+      "a",
+      "a",
+      "a",
+      "a",
+      "a",
+      "a",
+      "a",
+      "b"
+    ],
+    "sampleSize": 8,
+    "n": 10,
+    "v": 2,
+    "expected": 1.8,
+    "value": 0.225
+  }
+]
