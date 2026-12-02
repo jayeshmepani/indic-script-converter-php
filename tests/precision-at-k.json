@@ -1,0 +1,8 @@
+[
+  {"judgments": [true, false, true, true], "k": 3, "kind": "observed", "value": 0.6666666666666666, "reason": null, "numerator": 2, "denominator": 3, "retrievedCount": 3, "judgedCount": 3},
+  {"judgments": [false, false], "k": 2, "kind": "observed", "value": 0.0, "reason": null, "numerator": 0, "denominator": 2, "retrievedCount": 2, "judgedCount": 2},
+  {"judgments": [true, true, null], "k": 2, "kind": "observed", "value": 1.0, "reason": null, "numerator": 2, "denominator": 2, "retrievedCount": 2, "judgedCount": 2},
+  {"judgments": [true, null, false], "k": 3, "kind": "unavailable", "value": null, "reason": "Missing relevance judgments in top k", "numerator": null, "denominator": 3, "retrievedCount": 3, "judgedCount": 2},
+  {"judgments": [true, null], "k": 3, "kind": "unavailable", "value": null, "reason": "Fewer than k ranked items", "numerator": null, "denominator": 3, "retrievedCount": 2, "judgedCount": 1},
+  {"judgments": [], "k": 1, "kind": "unavailable", "value": null, "reason": "Fewer than k ranked items", "numerator": null, "denominator": 1, "retrievedCount": 0, "judgedCount": 0}
+]

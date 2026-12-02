@@ -111,3 +111,8 @@ n-grams. Units are compared as supplied, with no automatic normalization.
 `Lipimala\Metrics\constraintSatisfaction`) reports the fraction of supplied
 tested constraints that passed, together with counts and violations. It reports
 unavailable if no constraints were tested and does not evaluate the rules itself.
+
+`precisionAtK` (Python: `precision_at_k`; PHP: `Lipimala\Metrics\precisionAtK`)
+computes precision over binary relevance judgments for the first k ranked items.
+It reports unavailable if fewer than k items or any unjudged item appears in the
+top k, and includes the relevant, retrieved and judged counts.

@@ -54,6 +54,7 @@ use function Lipimala\Metrics\constraintSatisfaction;
 use function Lipimala\Metrics\jaccardSimilarity;
 use function Lipimala\Metrics\ngramNovelty;
 use function Lipimala\Metrics\ngramStatistics;
+use function Lipimala\Metrics\precisionAtK;
 use function Lipimala\recoverEmbeddedExactSource;
 use function Lipimala\stripExactSourceMetadata;
 use function Lipimala\toCanonicalDevanagariFromGujarati;
@@ -1245,6 +1246,22 @@ test('constraint satisfaction uses shared vectors', static function (): void {
 
     throws(static fn(): array => constraintSatisfaction(-1, 1));
     throws(static fn(): array => constraintSatisfaction(1, 0));
+});
+
+test('precision at k uses shared vectors', static function (): void {
+    $cases = json_decode(file_get_contents(__DIR__ . '/precision-at-k.json'), true, 512, JSON_THROW_ON_ERROR);
+    foreach ($cases as $case) {
+        $result = precisionAtK($case['judgments'], $case['k']);
+        foreach (['kind', 'reason', 'numerator', 'denominator', 'retrievedCount', 'judgedCount'] as $key) {
+            same($result[$key], $case[$key]);
+        }
+
+        same($result['value'], $case['value'] === null ? null : (float) $case['value']);
+        same($result['unit'], 'ranked item');
+    }
+
+    throws(static fn(): array => precisionAtK([true], 0));
+    throws(static fn(): array => precisionAtK([1], 1));
 });
 
 echo PHP_EOL, "Result: $tests tests passed; $assertions assertions passed.", PHP_EOL;

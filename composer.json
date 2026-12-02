@@ -45,6 +45,7 @@
       "src/Metrics/Jaccard.php",
       "src/Metrics/Ngrams.php",
       "src/Metrics/Constraints.php",
+      "src/Metrics/Ranking.php",
       "src/TransliterationCore.php",
       "src/Forward.php",
       "src/LatnIastToDeva.php",
