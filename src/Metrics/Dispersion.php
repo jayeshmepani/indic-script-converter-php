@@ -25,6 +25,7 @@ function lengthDispersion(array $lengths): array
 
     $total = 0.0;
     foreach ($lengths as $x) { $total += (float) $x; }
+
     $mean = $total / $n;
     $ordered = $lengths;
     sort($ordered, SORT_NUMERIC);
@@ -32,6 +33,7 @@ function lengthDispersion(array $lengths): array
     $median = $n % 2 ? (float) $ordered[$middle] : $ordered[$middle - 1] / 2 + $ordered[$middle] / 2;
     $squares = 0.0;
     foreach ($lengths as $x) { $delta = (float) $x - $mean; $squares += $delta * $delta; }
+
     $variance = $squares / $n;
     $sd = sqrt($variance);
 
