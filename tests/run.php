@@ -1593,6 +1593,7 @@ test('NDCG shared examples', static function (): void {
 
     throws(static fn(): array => ndcgAtK([1], 0));
     throws(static fn(): array => ndcgAtK([53], 1));
+    throws(static fn(): array => ndcgAtK([2 => 1], 1));
 });
 
 echo PHP_EOL, "Result: $tests tests passed; $assertions assertions passed.", PHP_EOL;

@@ -13,6 +13,10 @@ use InvalidArgumentException;
  */
 function ndcgAtK(array $judgments, int $k): array
 {
+    if (! array_is_list($judgments)) {
+        throw new InvalidArgumentException('Expected a list of judgments');
+    }
+
     foreach ($judgments as $x) {
         if ($x !== null && (! is_int($x) || $x < 0 || $x > 52)) {
             throw new InvalidArgumentException('Expected integer grades from 0 to 52 or null');
