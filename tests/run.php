@@ -1478,4 +1478,20 @@ test('jackknife ROUGE-N uses shared vectors', static function (): void {
     throws(static fn(): array => rougeNJackknifeRecall([], [null], 1));
 });
 
+test('Herdan C shared examples', static function (): void {
+    $cases = json_decode(file_get_contents(__DIR__ . '/herdan.json'), true, 512, JSON_THROW_ON_ERROR);
+    foreach ($cases as $case) {
+        $result = \Lipimala\Metrics\herdanC($case['tokens']);
+        same($result['tokenCount'], $case['n']);
+        same($result['typeCount'], $case['v']);
+        same($result['kind'], $case['expected'] === null ? 'unavailable' : 'observed');
+        if ($case['expected'] === null) {
+            same($result['value'], null);
+        } elseif (abs($result['value'] - $case['expected']) > 1e-14) {
+            throw new RuntimeException('Herdan score differs from fixture');
+        }
+    }
+    throws(static fn(): array => \Lipimala\Metrics\herdanC(['a', 1]));
+});
+
 echo PHP_EOL, "Result: $tests tests passed; $assertions assertions passed.", PHP_EOL;

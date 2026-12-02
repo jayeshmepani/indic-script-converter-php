@@ -23,3 +23,4 @@ require_once __DIR__ . '/src/Validation/Accuracy.php';
 require_once __DIR__ . '/src/Validation/MultipleTesting.php';
 require_once __DIR__ . '/src/Validation/Decision.php';
 require_once __DIR__ . '/src/Metrics/Dispersion.php';
+require_once __DIR__ . '/src/Metrics/Herdan.php';

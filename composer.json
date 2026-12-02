@@ -50,6 +50,7 @@
       "src/Metrics/Constraints.php",
       "src/Metrics/Ranking.php",
       "src/Metrics/Dispersion.php",
+      "src/Metrics/Herdan.php",
       "src/TransliterationCore.php",
       "src/Forward.php",
       "src/LatnIastToDeva.php",
