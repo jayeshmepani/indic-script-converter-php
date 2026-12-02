@@ -96,3 +96,8 @@ Jaccard similarity compares sets of caller-supplied string units without implici
 normalization. It reports intersection and union counts and marks an empty union
 as unavailable. Use `jaccardSimilarity` (Python: `jaccard_similarity`; PHP:
 `Lipimala\Metrics\jaccardSimilarity`).
+
+`ngramStatistics` (Python: `ngram_statistics`; PHP: `Lipimala\Metrics\ngramStatistics`)
+calculates distinct-n and repeat rate over overlapping n-grams of caller-supplied
+string units. It reports total and unique counts, compares units exactly without
+normalization, and marks both rates unavailable when no n-gram can be formed.

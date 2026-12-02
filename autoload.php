@@ -16,3 +16,4 @@ require_once __DIR__ . '/src/Transliteration.php';
 require_once __DIR__ . '/src/DevaGujrConverter.php';
 require_once __DIR__ . '/src/ListConverters.php';
 require_once __DIR__ . '/src/Metrics/Jaccard.php';
+require_once __DIR__ . '/src/Metrics/Ngrams.php';

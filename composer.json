@@ -43,6 +43,7 @@
       "src/TextInspection.php",
       "src/Validation/Semantics.php",
       "src/Metrics/Jaccard.php",
+      "src/Metrics/Ngrams.php",
       "src/TransliterationCore.php",
       "src/Forward.php",
       "src/LatnIastToDeva.php",

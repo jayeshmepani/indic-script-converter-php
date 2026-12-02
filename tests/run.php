@@ -51,6 +51,7 @@ use function Lipimala\inspectMovingAverageTtr;
 use function Lipimala\inspectTokenStatistics;
 use function Lipimala\inspectUnicodeScalars;
 use function Lipimala\Metrics\jaccardSimilarity;
+use function Lipimala\Metrics\ngramStatistics;
 use function Lipimala\recoverEmbeddedExactSource;
 use function Lipimala\stripExactSourceMetadata;
 use function Lipimala\toCanonicalDevanagariFromGujarati;
@@ -1188,6 +1189,26 @@ test('Jaccard shared vectors', static function (): void {
         same($result['value'], $case['value'] === null ? null : (float) $case['value']);
         same($result['reason'], $case['kind'] === 'unavailable' ? 'The union is empty' : null);
     }
+});
+
+test('n-gram statistics use shared vectors', static function (): void {
+    $cases = json_decode(file_get_contents(__DIR__ . '/ngrams.json'), true, 512, JSON_THROW_ON_ERROR);
+    foreach ($cases as $case) {
+        $result = ngramStatistics($case['units'], $case['n']);
+        foreach (['n', 'total', 'unique', 'kind'] as $key) {
+            same($result[$key], $case[$key]);
+        }
+
+        foreach (['distinctN', 'repeatRate'] as $key) {
+            same($result[$key], $case[$key] === null ? null : (float) $case[$key]);
+        }
+
+        same($result['unit'], 'caller-supplied string');
+        same($result['reason'], $case['total'] === 0 ? 'No n-grams available' : null);
+    }
+
+    throws(static fn(): array => ngramStatistics(['a'], 0));
+    throws(static fn(): array => ngramStatistics(['a', 1], 1));
 });
 
 echo PHP_EOL, "Result: $tests tests passed; $assertions assertions passed.", PHP_EOL;
