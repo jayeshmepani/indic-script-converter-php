@@ -82,10 +82,10 @@ use function Lipimala\toPlainEnglishFromGujaratiList;
 use function Lipimala\toPlainEnglishFromGujaratiResult;
 use function Lipimala\toPlainEnglishFromIast;
 use function Lipimala\Validation\adjustPValues;
-use function Lipimala\Validation\candidateDecision;
 use function Lipimala\Validation\binaryClassificationMetrics;
 use function Lipimala\Validation\boundaryMetrics;
 use function Lipimala\Validation\brierScore;
+use function Lipimala\Validation\candidateDecision;
 use function Lipimala\Validation\exactPatternMatch;
 use function Lipimala\Validation\observed;
 
@@ -1372,7 +1372,7 @@ test('candidate decisions use shared vectors', static function (): void {
     }
 
     foreach ([-0.1, NAN, INF, true, null] as $bad) {
-        throws(static fn (): array => candidateDecision([$bad]));
+        throws(static fn(): array => candidateDecision([$bad]));
     }
 });
 
