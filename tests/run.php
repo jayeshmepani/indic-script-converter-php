@@ -1431,7 +1431,9 @@ test('best-reference ROUGE-N uses shared vectors', static function (): void {
     foreach ($cases as $case) {
         $expected = $case['result'];
         if ($expected['value'] !== null) { $expected['value'] = (float) $expected['value']; }
+
         foreach ($expected['pairwise'] as &$score) { if ($score['value'] !== null) { $score['value'] = (float) $score['value']; } }
+
         unset($score);
         same(rougeNBestReference($case['candidate'], $case['references'], $case['n']), $expected);
     }
