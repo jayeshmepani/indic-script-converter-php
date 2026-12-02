@@ -50,6 +50,7 @@ use function Lipimala\inspectGraphemes;
 use function Lipimala\inspectMovingAverageTtr;
 use function Lipimala\inspectTokenStatistics;
 use function Lipimala\inspectUnicodeScalars;
+use function Lipimala\Metrics\adjacentCohesion;
 use function Lipimala\Metrics\comparatorNovelty;
 use function Lipimala\Metrics\constraintSatisfaction;
 use function Lipimala\Metrics\cosineSimilarity;
@@ -1637,6 +1638,26 @@ test('comparator novelty shared examples', static function (): void {
 
     throws(static fn(): array => comparatorNovelty([1], [[1, 2]]));
     throws(static fn(): array => comparatorNovelty([1], [null]));
+});
+
+test('adjacent cohesion shared examples', static function (): void {
+    $cases = json_decode(file_get_contents(__DIR__ . '/cohesion.json'), true, 512, JSON_THROW_ON_ERROR);
+    foreach ($cases as $case) {
+        $result = adjacentCohesion($case['vectors']);
+        same($result['kind'], $case['kind']);
+        same($result['reason'], $case['reason']);
+        same($result['denominator'], $case['denominator']);
+        foreach (['value', 'numerator'] as $key) {
+            if ($case[$key] === null) {
+                same($result[$key], null);
+            } elseif (abs($result[$key] - $case[$key]) > 1e-14) {
+                throw new RuntimeException('Cohesion differs from fixture');
+            }
+        }
+    }
+
+    throws(static fn(): array => adjacentCohesion([[1], [1, 2]]));
+    throws(static fn(): array => adjacentCohesion([null]));
 });
 
 echo PHP_EOL, "Result: $tests tests passed; $assertions assertions passed.", PHP_EOL;

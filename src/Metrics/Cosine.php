@@ -139,3 +139,59 @@ function comparator_novelty(array $target, array $comparators): array
 {
     return comparatorNovelty($target, $comparators);
 }
+
+/**
+ * @param list<list<float|int>> $vectors
+ *
+ * @return array<string, mixed>
+ */
+function adjacentCohesion(array $vectors): array
+{
+    if (! array_is_list($vectors)) {
+        throw new InvalidArgumentException('Expected an array of vectors');
+    }
+
+    foreach ($vectors as $vector) {
+        if (! is_array($vector)) {
+            throw new InvalidArgumentException('Expected an array of vectors');
+        }
+
+        cosineSimilarity($vector, $vector);
+    }
+
+    $comparisons = [];
+    for ($i = 0; $i + 1 < count($vectors); $i++) {
+        $comparisons[] = cosineSimilarity($vectors[$i], $vectors[$i + 1]);
+    }
+
+    $reason = count($vectors) < 2 ? 'At least two vectors required' : null;
+    $total = 0.0;
+    foreach ($comparisons as $pair) {
+        if ($pair['kind'] !== 'observed') {
+            $reason = 'A vector has zero norm';
+        } else {
+            $total += $pair['value'];
+        }
+    }
+
+    return [
+        'kind' => $reason === null ? 'observed' : 'unavailable',
+        'value' => $reason === null ? $total / count($comparisons) : null,
+        'reason' => $reason,
+        'numerator' => $reason === null ? $total : null,
+        'denominator' => count($comparisons),
+        'vectorCount' => count($vectors),
+        'comparisons' => $comparisons,
+        'unit' => 'adjacent vector pair',
+    ];
+}
+
+/**
+ * @param list<list<float|int>> $vectors
+ *
+ * @return array<string, mixed>
+ */
+function adjacent_cohesion(array $vectors): array
+{
+    return adjacentCohesion($vectors);
+}
