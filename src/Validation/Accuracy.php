@@ -115,3 +115,56 @@ function boundary_metrics(array $reference, array $predicted): array
 {
     return boundaryMetrics($reference, $predicted);
 }
+
+/**
+ * Mean squared probability error for evaluable binary outcomes.
+ *
+ * @param list<bool|null> $expected
+ * @param list<int|float|null> $probabilities
+ *
+ * @return array<string, mixed>
+ */
+function brierScore(array $expected, array $probabilities): array
+{
+    foreach ($expected as $item) {
+        if ($item !== null && ! is_bool($item)) {
+            throw new InvalidArgumentException('Labels must be booleans or null');
+        }
+    }
+
+    foreach ($probabilities as $value) {
+        if ($value !== null && ((! is_int($value) && ! is_float($value)) || ! is_finite($value) || $value < 0 || $value > 1)) {
+            throw new InvalidArgumentException('Probabilities must be finite numbers in [0, 1] or null');
+        }
+    }
+
+    if (count($expected) !== count($probabilities)) {
+        throw new InvalidArgumentException('Lists must have equal length');
+    }
+
+    $expected = array_values($expected);
+    $probabilities = array_values($probabilities);
+    $squaredError = 0.0;
+    $evaluated = 0;
+    foreach ($expected as $i => $actual) {
+        $probability = $probabilities[$i];
+        if ($actual === null || $probability === null) { continue; }
+
+        $difference = (float) $probability - ($actual ? 1.0 : 0.0);
+        $squaredError += $difference * $difference;
+        ++$evaluated;
+    }
+
+    return ['kind' => $evaluated === 0 ? 'unavailable' : 'observed', 'value' => $evaluated === 0 ? null : (float) ($squaredError / $evaluated), 'reason' => $evaluated === 0 ? 'No evaluable items' : null, 'numerator' => $squaredError, 'denominator' => $evaluated, 'totalItems' => count($expected), 'excludedItems' => count($expected) - $evaluated, 'unit' => 'item'];
+}
+
+/**
+ * @param list<bool|null> $expected
+ * @param list<int|float|null> $probabilities
+ *
+ * @return array<string, mixed>
+ */
+function brier_score(array $expected, array $probabilities): array
+{
+    return brierScore($expected, $probabilities);
+}

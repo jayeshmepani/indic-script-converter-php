@@ -83,6 +83,7 @@ use function Lipimala\toPlainEnglishFromGujaratiResult;
 use function Lipimala\toPlainEnglishFromIast;
 use function Lipimala\Validation\binaryClassificationMetrics;
 use function Lipimala\Validation\boundaryMetrics;
+use function Lipimala\Validation\brierScore;
 use function Lipimala\Validation\observed;
 
 use const Lipimala\Verification\DEVANAGARI_SMOKE_SAMPLES;
@@ -1301,6 +1302,27 @@ test('boundary metrics use shared vectors', static function (): void {
     throws(static fn(): array => boundaryMetrics([1, 1], []));
     throws(static fn(): array => boundaryMetrics([-1], []));
     throws(static fn(): array => boundaryMetrics([true], []));
+});
+
+test('Brier score uses shared vectors', static function (): void {
+    $cases = json_decode(file_get_contents(__DIR__ . '/brier-score.json'), true, 512, JSON_THROW_ON_ERROR);
+    foreach ($cases as $case) {
+        $result = brierScore($case['expected'], $case['probabilities']);
+        foreach (['kind', 'reason', 'denominator', 'totalItems', 'excludedItems'] as $key) {
+            same($result[$key], $case[$key]);
+        }
+
+        same($result['value'], $case['value'] === null ? null : (float) $case['value']);
+        same($result['numerator'], (float) $case['numerator']);
+        same($result['unit'], 'item');
+    }
+
+    foreach ([-0.01, 1.01, NAN, INF, true] as $value) {
+        throws(static fn(): array => brierScore([true], [$value]));
+    }
+
+    throws(static fn(): array => brierScore([1], [0.5]));
+    throws(static fn(): array => brierScore([true], []));
 });
 
 echo PHP_EOL, "Result: $tests tests passed; $assertions assertions passed.", PHP_EOL;

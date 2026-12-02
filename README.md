@@ -128,3 +128,8 @@ compares unique caller-supplied Unicode scalar boundary offsets and returns
 precision, recall, F1 and match counts. The caller must choose endpoint policy
 and verify offsets against the same text. An empty side makes its corresponding
 ratio and F1 unavailable; no text or segmentation is inferred.
+
+`brierScore` (Python: `brier_score`; PHP: `Lipimala\Validation\brierScore`)
+returns the mean squared probability error for supplied binary outcomes and
+probabilities. Null pairs are excluded and counted; no evaluable pairs produces
+an unavailable score. Brier score alone does not establish calibration.
