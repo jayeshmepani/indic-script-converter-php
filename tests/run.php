@@ -81,11 +81,11 @@ use function Lipimala\toPlainEnglishFromGujarati;
 use function Lipimala\toPlainEnglishFromGujaratiList;
 use function Lipimala\toPlainEnglishFromGujaratiResult;
 use function Lipimala\toPlainEnglishFromIast;
+use function Lipimala\Validation\adjustPValues;
 use function Lipimala\Validation\binaryClassificationMetrics;
 use function Lipimala\Validation\boundaryMetrics;
 use function Lipimala\Validation\brierScore;
 use function Lipimala\Validation\exactPatternMatch;
-use function Lipimala\Validation\adjustPValues;
 use function Lipimala\Validation\observed;
 
 use const Lipimala\Verification\DEVANAGARI_SMOKE_SAMPLES;
@@ -1358,10 +1358,10 @@ test('p-value adjustments use shared vectors', static function (): void {
     }
 
     foreach ([-0.1, 1.1, NAN, INF, true, null] as $bad) {
-        throws(static fn (): array => adjustPValues([$bad], 'bonferroni'));
+        throws(static fn(): array => adjustPValues([$bad], 'bonferroni'));
     }
 
-    throws(static fn (): array => adjustPValues([0.5], 'unknown'));
+    throws(static fn(): array => adjustPValues([0.5], 'unknown'));
 });
 
 echo PHP_EOL, "Result: $tests tests passed; $assertions assertions passed.", PHP_EOL;

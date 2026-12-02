@@ -36,7 +36,7 @@ function adjustPValues(array $values, string $method): array
         }
     } else {
         $order = range(0, $n - 1);
-        usort($order, static fn (int $a, int $b): int => ($values[$a] <=> $values[$b]) ?: ($a <=> $b));
+        usort($order, static fn(int $a, int $b): int => ($values[$a] <=> $values[$b]) ?: ($a <=> $b));
         $running = 1.0;
         for ($rank = $n; $rank > 0; --$rank) {
             $i = $order[$rank - 1];
