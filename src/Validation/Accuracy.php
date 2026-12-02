@@ -6,7 +6,9 @@ namespace Lipimala\Validation;
 
 use InvalidArgumentException;
 
-/** @return array<string, mixed> */
+/**
+ * @return array<string, mixed>
+ */
 function binaryMetricRatio(int $numerator, int $denominator, string $reason): array
 {
     return ['kind' => $denominator === 0 ? 'unavailable' : 'observed', 'value' => $denominator === 0 ? null : (float) ($numerator / $denominator), 'reason' => $denominator === 0 ? $reason : null, 'numerator' => $numerator, 'denominator' => $denominator];
@@ -39,10 +41,7 @@ function binaryClassificationMetrics(array $expected, array $predicted): array
         $guess = $predicted[$i];
         if ($actual === null || $guess === null) { continue; }
 
-        if ($actual && $guess) { ++$tp; }
-        elseif ($guess) { ++$fp; }
-        elseif ($actual) { ++$fn; }
-        else { ++$tn; }
+        if ($actual && $guess) { ++$tp; } elseif ($guess) { ++$fp; } elseif ($actual) { ++$fn; } else { ++$tn; }
     }
 
     $total = count($expected);
