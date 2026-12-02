@@ -1,0 +1,77 @@
+[
+    {
+        "candidate": ["a", "a"],
+        "reference": ["a", "a", "a"],
+        "n": 1,
+        "result": {
+            "kind": "observed",
+            "value": 0.6666666666666666,
+            "reason": null,
+            "n": 1,
+            "unit": "caller-supplied string",
+            "numerator": 2,
+            "denominator": 3,
+            "candidateNgramCount": 2
+        }
+    },
+    {
+        "candidate": ["a", "b", "a"],
+        "reference": ["a", "b", "b"],
+        "n": 2,
+        "result": {
+            "kind": "observed",
+            "value": 0.5,
+            "reason": null,
+            "n": 2,
+            "unit": "caller-supplied string",
+            "numerator": 1,
+            "denominator": 2,
+            "candidateNgramCount": 2
+        }
+    },
+    {
+        "candidate": [],
+        "reference": ["x"],
+        "n": 1,
+        "result": {
+            "kind": "observed",
+            "value": 0.0,
+            "reason": null,
+            "n": 1,
+            "unit": "caller-supplied string",
+            "numerator": 0,
+            "denominator": 1,
+            "candidateNgramCount": 0
+        }
+    },
+    {
+        "candidate": ["x"],
+        "reference": [],
+        "n": 1,
+        "result": {
+            "kind": "unavailable",
+            "value": null,
+            "reason": "No reference n-grams available",
+            "n": 1,
+            "unit": "caller-supplied string",
+            "numerator": 0,
+            "denominator": 0,
+            "candidateNgramCount": 1
+        }
+    },
+    {
+        "candidate": ["ab", "c"],
+        "reference": ["a", "bc"],
+        "n": 2,
+        "result": {
+            "kind": "observed",
+            "value": 0.0,
+            "reason": null,
+            "n": 2,
+            "unit": "caller-supplied string",
+            "numerator": 0,
+            "denominator": 1,
+            "candidateNgramCount": 1
+        }
+    }
+]

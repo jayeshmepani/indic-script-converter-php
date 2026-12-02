@@ -161,3 +161,10 @@ standard deviation, coefficient of variation, and length-histogram entropy for
 caller-supplied nonnegative safe integer lengths. The caller defines the unit;
 no tokenization is performed. Empty input is unavailable and CV is unavailable
 when the mean is zero. Entropy uses the existing binary64 approximation.
+
+`rougeN` (Python: `rouge_n`; PHP: `Lipimala\Metrics\rougeN`)
+computes single-reference clipped n-gram recall over caller-supplied string units.
+It returns overlap, reference and candidate n-gram counts; no reference n-grams
+means unavailable. A candidate without n-grams has zero recall when reference
+n-grams exist. The caller supplies tokenization and normalization. This does not
+implement multi-reference aggregation or other ROUGE variants.

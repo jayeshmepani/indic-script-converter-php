@@ -102,3 +102,50 @@ function ngram_novelty(array $generated, array $reference, int $n): array
 {
     return ngramNovelty($generated, $reference, $n);
 }
+
+/**
+ * Single-reference clipped n-gram recall over supplied units.
+ *
+ * @param list<string> $candidate
+ * @param list<string> $reference
+ *
+ * @return array<string, mixed>
+ */
+function rougeN(array $candidate, array $reference, int $n): array
+{
+    foreach ([$candidate, $reference] as $units) {
+        foreach ($units as $unit) {
+            if (! is_string($unit)) { throw new InvalidArgumentException('Expected two arrays of strings'); }
+        }
+    }
+
+    if ($n <= 0 || $n > 9007199254740991) { throw new InvalidArgumentException('n must be a positive safe integer'); }
+
+    $candidate = array_values($candidate);
+    $reference = array_values($reference);
+    $candidateCount = max(0, count($candidate) - $n + 1);
+    $referenceCount = max(0, count($reference) - $n + 1);
+    $counts = static function (array $units, int $total) use ($n): array {
+        $result = [];
+        for ($i = 0; $i < $total; ++$i) { $key = serialize(array_slice($units, $i, $n)); $result[$key] = ($result[$key] ?? 0) + 1; }
+
+        return $result;
+    };
+    $c = $counts($candidate, $candidateCount);
+    $ref = $counts($reference, $referenceCount);
+    $overlap = 0;
+    foreach ($ref as $key => $count) { $overlap += min($count, $c[$key] ?? 0); }
+
+    return ['kind' => $referenceCount ? 'observed' : 'unavailable', 'value' => $referenceCount ? (float) ($overlap / $referenceCount) : null, 'reason' => $referenceCount ? null : 'No reference n-grams available', 'n' => $n, 'unit' => 'caller-supplied string', 'numerator' => $overlap, 'denominator' => $referenceCount, 'candidateNgramCount' => $candidateCount];
+}
+
+/**
+ * @param list<string> $candidate
+ * @param list<string> $reference
+ *
+ * @return array<string, mixed>
+ */
+function rouge_n(array $candidate, array $reference, int $n): array
+{
+    return rougeN($candidate, $reference, $n);
+}

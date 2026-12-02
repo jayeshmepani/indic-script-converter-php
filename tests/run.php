@@ -50,6 +50,7 @@ use function Lipimala\inspectGraphemes;
 use function Lipimala\inspectMovingAverageTtr;
 use function Lipimala\inspectTokenStatistics;
 use function Lipimala\inspectUnicodeScalars;
+use function Lipimala\Metrics\rougeN;
 use function Lipimala\Metrics\constraintSatisfaction;
 use function Lipimala\Metrics\jaccardSimilarity;
 use function Lipimala\Metrics\lengthDispersion;
@@ -1393,6 +1394,19 @@ test('length dispersion uses shared vectors', static function (): void {
     foreach ([-1, 1.5, true, 9007199254740992] as $bad) {
         throws(static fn(): array => lengthDispersion([$bad]));
     }
+});
+
+test('ROUGE-N uses shared vectors', static function (): void {
+    $cases = json_decode(file_get_contents(__DIR__ . '/rouge-n.json'), true, 512, JSON_THROW_ON_ERROR);
+    foreach ($cases as $case) {
+        $expected = $case['result'];
+        if ($expected['value'] !== null) { $expected['value'] = (float) $expected['value']; }
+
+        same(rougeN($case['candidate'], $case['reference'], $case['n']), $expected);
+    }
+
+    throws(static fn (): array => rougeN([], [], 0));
+    throws(static fn (): array => rougeN([1], [], 1));
 });
 
 echo PHP_EOL, "Result: $tests tests passed; $assertions assertions passed.", PHP_EOL;
