@@ -23,16 +23,18 @@ function lengthDispersion(array $lengths): array
     $n = count($lengths);
     if ($n === 0) { return ['kind' => 'unavailable', 'reason' => 'No lengths', 'count' => 0, 'mean' => null, 'median' => null, 'variance' => null, 'standardDeviation' => null, 'coefficientOfVariation' => null, 'histogramEntropyBits' => null, 'cvReason' => 'No lengths']; }
 
+    $origin = (float) $lengths[0];
     $total = 0.0;
-    foreach ($lengths as $x) { $total += (float) $x; }
+    foreach ($lengths as $x) { $total += (float) $x - $origin; }
 
-    $mean = $total / $n;
+    $offset = $total / $n;
+    $mean = $origin + $offset;
     $ordered = $lengths;
     sort($ordered, SORT_NUMERIC);
     $middle = intdiv($n, 2);
     $median = $n % 2 ? (float) $ordered[$middle] : $ordered[$middle - 1] / 2 + $ordered[$middle] / 2;
     $squares = 0.0;
-    foreach ($lengths as $x) { $delta = (float) $x - $mean; $squares += $delta * $delta; }
+    foreach ($lengths as $x) { $delta = (float) $x - $origin - $offset; $squares += $delta * $delta; }
 
     $variance = $squares / $n;
     $sd = sqrt($variance);

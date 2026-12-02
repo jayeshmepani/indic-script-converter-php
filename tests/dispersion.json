@@ -53,5 +53,29 @@
         "coefficientOfVariation": null,
         "histogramEntropyBits": null,
         "cvReason": "No lengths"
+    },
+    {
+        "lengths": [
+            9007199254740991, 9007199254740991, 9007199254740991, 9007199254740991, 9007199254740991
+        ],
+        "kind": "observed",
+        "mean": 9007199254740991,
+        "median": 9007199254740991,
+        "variance": 0,
+        "standardDeviation": 0,
+        "coefficientOfVariation": 0,
+        "histogramEntropyBits": 0,
+        "cvReason": null
+    },
+    {
+        "lengths": [9007199254740990, 9007199254740991],
+        "kind": "observed",
+        "mean": 9007199254740990,
+        "median": 9007199254740990,
+        "variance": 0.25,
+        "standardDeviation": 0.5,
+        "coefficientOfVariation": 5.551115123125784e-17,
+        "histogramEntropyBits": 1,
+        "cvReason": null
     }
 ]
