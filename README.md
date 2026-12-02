@@ -174,3 +174,10 @@ reports single-reference clipped n-gram precision, recall, and F1 with counts.
 Precision or recall is unavailable when its denominator is zero; F1 is
 unavailable when either is unavailable. The existing `rougeN` recall API is
 unchanged. Multi-reference aggregation and other ROUGE variants remain separate.
+
+`rougeNBestReference` (Python: `rouge_n_best_reference`; PHP:
+`Lipimala\Metrics\rougeNBestReference`) takes the maximum single-reference
+ROUGE-N recall, reporting each score and all tied best-reference indices.
+No references, or any reference without n-grams, makes the aggregate
+unavailable; the pairwise results remain visible. This policy does not perform
+jackknife aggregation or pooled-reference scoring.

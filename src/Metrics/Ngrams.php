@@ -183,3 +183,47 @@ function rouge_n_scores(array $candidate, array $reference, int $n): array
 {
     return rougeNScores($candidate, $reference, $n);
 }
+
+/**
+ * Best pairwise ROUGE-N recall; every reference must be evaluable.
+ *
+ * @param list<string> $candidate
+ * @param list<list<string>> $references
+ *
+ * @return array<string, mixed>
+ */
+function rougeNBestReference(array $candidate, array $references, int $n): array
+{
+    rougeN($candidate, [], $n);
+    $scores = [];
+    foreach ($references as $ref) {
+        if (! is_array($ref)) { throw new InvalidArgumentException('Expected an array of reference arrays'); }
+
+        $scores[] = rougeN($candidate, $ref, $n);
+    }
+
+    $evaluated = 0;
+    foreach ($scores as $score) { if ($score['kind'] === 'observed') { ++$evaluated; } }
+
+    $reason = count($scores) === 0 ? 'No references supplied' : ($evaluated < count($scores) ? 'Reference n-grams unavailable' : null);
+    $value = null;
+    $indices = null;
+    if ($reason === null) {
+        $value = max(array_column($scores, 'value'));
+        $indices = [];
+        foreach ($scores as $i => $score) { if ($score['value'] === $value) { $indices[] = $i; } }
+    }
+
+    return ['kind' => $reason === null ? 'observed' : 'unavailable', 'value' => $value, 'reason' => $reason, 'n' => $n, 'unit' => 'caller-supplied string', 'policy' => 'maximum-pairwise-recall', 'referenceCount' => count($scores), 'evaluatedReferenceCount' => $evaluated, 'bestReferenceIndices' => $indices, 'pairwise' => $scores];
+}
+
+/**
+ * @param list<string> $candidate
+ * @param list<list<string>> $references
+ *
+ * @return array<string, mixed>
+ */
+function rouge_n_best_reference(array $candidate, array $references, int $n): array
+{
+    return rougeNBestReference($candidate, $references, $n);
+}
