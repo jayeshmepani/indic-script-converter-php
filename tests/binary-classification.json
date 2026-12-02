@@ -1,0 +1,254 @@
+[
+    {
+        "expected": [true, true, false, false, null, true],
+        "predicted": [true, false, true, false, true, null],
+        "result": {
+            "unit": "item",
+            "totalItems": 6,
+            "evaluatedItems": 4,
+            "excludedItems": 2,
+            "truePositive": 1,
+            "falsePositive": 1,
+            "falseNegative": 1,
+            "trueNegative": 1,
+            "accuracy": {
+                "kind": "observed",
+                "value": 0.5,
+                "reason": null,
+                "numerator": 2,
+                "denominator": 4
+            },
+            "precision": {
+                "kind": "observed",
+                "value": 0.5,
+                "reason": null,
+                "numerator": 1,
+                "denominator": 2
+            },
+            "recall": {
+                "kind": "observed",
+                "value": 0.5,
+                "reason": null,
+                "numerator": 1,
+                "denominator": 2
+            },
+            "f1": {
+                "kind": "observed",
+                "value": 0.5,
+                "reason": null,
+                "numerator": 2,
+                "denominator": 4
+            }
+        }
+    },
+    {
+        "expected": [false, false],
+        "predicted": [false, false],
+        "result": {
+            "unit": "item",
+            "totalItems": 2,
+            "evaluatedItems": 2,
+            "excludedItems": 0,
+            "truePositive": 0,
+            "falsePositive": 0,
+            "falseNegative": 0,
+            "trueNegative": 2,
+            "accuracy": {
+                "kind": "observed",
+                "value": 1.0,
+                "reason": null,
+                "numerator": 2,
+                "denominator": 2
+            },
+            "precision": {
+                "kind": "unavailable",
+                "value": null,
+                "reason": "No predicted positives",
+                "numerator": 0,
+                "denominator": 0
+            },
+            "recall": {
+                "kind": "unavailable",
+                "value": null,
+                "reason": "No positive reference labels",
+                "numerator": 0,
+                "denominator": 0
+            },
+            "f1": {
+                "kind": "unavailable",
+                "value": null,
+                "reason": "Precision or recall is unavailable",
+                "numerator": 0,
+                "denominator": 0
+            }
+        }
+    },
+    {
+        "expected": [true, false],
+        "predicted": [false, true],
+        "result": {
+            "unit": "item",
+            "totalItems": 2,
+            "evaluatedItems": 2,
+            "excludedItems": 0,
+            "truePositive": 0,
+            "falsePositive": 1,
+            "falseNegative": 1,
+            "trueNegative": 0,
+            "accuracy": {
+                "kind": "observed",
+                "value": 0.0,
+                "reason": null,
+                "numerator": 0,
+                "denominator": 2
+            },
+            "precision": {
+                "kind": "observed",
+                "value": 0.0,
+                "reason": null,
+                "numerator": 0,
+                "denominator": 1
+            },
+            "recall": {
+                "kind": "observed",
+                "value": 0.0,
+                "reason": null,
+                "numerator": 0,
+                "denominator": 1
+            },
+            "f1": {
+                "kind": "observed",
+                "value": 0.0,
+                "reason": null,
+                "numerator": 0,
+                "denominator": 2
+            }
+        }
+    },
+    {
+        "expected": [true, false],
+        "predicted": [false, false],
+        "result": {
+            "unit": "item",
+            "totalItems": 2,
+            "evaluatedItems": 2,
+            "excludedItems": 0,
+            "truePositive": 0,
+            "falsePositive": 0,
+            "falseNegative": 1,
+            "trueNegative": 1,
+            "accuracy": {
+                "kind": "observed",
+                "value": 0.5,
+                "reason": null,
+                "numerator": 1,
+                "denominator": 2
+            },
+            "precision": {
+                "kind": "unavailable",
+                "value": null,
+                "reason": "No predicted positives",
+                "numerator": 0,
+                "denominator": 0
+            },
+            "recall": {
+                "kind": "observed",
+                "value": 0.0,
+                "reason": null,
+                "numerator": 0,
+                "denominator": 1
+            },
+            "f1": {
+                "kind": "unavailable",
+                "value": null,
+                "reason": "Precision or recall is unavailable",
+                "numerator": 0,
+                "denominator": 1
+            }
+        }
+    },
+    {
+        "expected": [],
+        "predicted": [],
+        "result": {
+            "unit": "item",
+            "totalItems": 0,
+            "evaluatedItems": 0,
+            "excludedItems": 0,
+            "truePositive": 0,
+            "falsePositive": 0,
+            "falseNegative": 0,
+            "trueNegative": 0,
+            "accuracy": {
+                "kind": "unavailable",
+                "value": null,
+                "reason": "No evaluable items",
+                "numerator": 0,
+                "denominator": 0
+            },
+            "precision": {
+                "kind": "unavailable",
+                "value": null,
+                "reason": "No predicted positives",
+                "numerator": 0,
+                "denominator": 0
+            },
+            "recall": {
+                "kind": "unavailable",
+                "value": null,
+                "reason": "No positive reference labels",
+                "numerator": 0,
+                "denominator": 0
+            },
+            "f1": {
+                "kind": "unavailable",
+                "value": null,
+                "reason": "Precision or recall is unavailable",
+                "numerator": 0,
+                "denominator": 0
+            }
+        }
+    },
+    {
+        "expected": [true, true, false, false, false, false, false],
+        "predicted": [true, false, true, false, false, false, false],
+        "result": {
+            "unit": "item",
+            "totalItems": 7,
+            "evaluatedItems": 7,
+            "excludedItems": 0,
+            "truePositive": 1,
+            "falsePositive": 1,
+            "falseNegative": 1,
+            "trueNegative": 4,
+            "accuracy": {
+                "kind": "observed",
+                "value": 0.7142857142857143,
+                "reason": null,
+                "numerator": 5,
+                "denominator": 7
+            },
+            "precision": {
+                "kind": "observed",
+                "value": 0.5,
+                "reason": null,
+                "numerator": 1,
+                "denominator": 2
+            },
+            "recall": {
+                "kind": "observed",
+                "value": 0.5,
+                "reason": null,
+                "numerator": 1,
+                "denominator": 2
+            },
+            "f1": {
+                "kind": "observed",
+                "value": 0.5,
+                "reason": null,
+                "numerator": 2,
+                "denominator": 4
+            }
+        }
+    }
+]

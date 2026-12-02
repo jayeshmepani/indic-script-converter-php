@@ -116,3 +116,9 @@ unavailable if no constraints were tested and does not evaluate the rules itself
 computes precision over binary relevance judgments for the first k ranked items.
 It reports unavailable if fewer than k items or any unjudged item appears in the
 top k, and includes the relevant, retrieved and judged counts.
+
+`binaryClassificationMetrics` (Python: `binary_classification_metrics`; PHP:
+`Lipimala\Validation\binaryClassificationMetrics`) computes item-level binary
+accuracy and positive-class precision, recall and F1 from supplied labels. Pairs
+containing null are excluded and counted; undefined measures are unavailable.
+F1 is unavailable when precision or recall is undefined.

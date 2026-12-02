@@ -81,6 +81,7 @@ use function Lipimala\toPlainEnglishFromGujarati;
 use function Lipimala\toPlainEnglishFromGujaratiList;
 use function Lipimala\toPlainEnglishFromGujaratiResult;
 use function Lipimala\toPlainEnglishFromIast;
+use function Lipimala\Validation\binaryClassificationMetrics;
 use function Lipimala\Validation\observed;
 
 use const Lipimala\Verification\DEVANAGARI_SMOKE_SAMPLES;
@@ -1262,6 +1263,24 @@ test('precision at k uses shared vectors', static function (): void {
 
     throws(static fn(): array => precisionAtK([true], 0));
     throws(static fn(): array => precisionAtK([1], 1));
+});
+
+test('binary classification uses shared vectors', static function (): void {
+    $cases = json_decode(file_get_contents(__DIR__ . '/binary-classification.json'), true, 512, JSON_THROW_ON_ERROR);
+    foreach ($cases as $case) {
+        $result = binaryClassificationMetrics($case['expected'], $case['predicted']);
+        $expected = $case['result'];
+        foreach (['accuracy', 'precision', 'recall', 'f1'] as $metric) {
+            if ($expected[$metric]['value'] !== null) {
+                $expected[$metric]['value'] = (float) $expected[$metric]['value'];
+            }
+        }
+
+        same($result, $expected);
+    }
+
+    throws(static fn(): array => binaryClassificationMetrics([true], []));
+    throws(static fn(): array => binaryClassificationMetrics([1], [true]));
 });
 
 echo PHP_EOL, "Result: $tests tests passed; $assertions assertions passed.", PHP_EOL;
