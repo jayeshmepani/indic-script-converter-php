@@ -132,5 +132,5417 @@
     "v": 2,
     "expected": 1.8,
     "value": 0.225
+  },
+  {
+    "tokens": [
+      "a"
+    ],
+    "sampleSize": 1,
+    "n": 1,
+    "v": 1,
+    "expected": 1.0,
+    "value": 1.0
+  },
+  {
+    "tokens": [
+      "b"
+    ],
+    "sampleSize": 1,
+    "n": 1,
+    "v": 1,
+    "expected": 1.0,
+    "value": 1.0
+  },
+  {
+    "tokens": [
+      "क"
+    ],
+    "sampleSize": 1,
+    "n": 1,
+    "v": 1,
+    "expected": 1.0,
+    "value": 1.0
+  },
+  {
+    "tokens": [
+      "a",
+      "a"
+    ],
+    "sampleSize": 1,
+    "n": 2,
+    "v": 1,
+    "expected": 1.0,
+    "value": 1.0
+  },
+  {
+    "tokens": [
+      "a",
+      "a"
+    ],
+    "sampleSize": 2,
+    "n": 2,
+    "v": 1,
+    "expected": 1.0,
+    "value": 0.5
+  },
+  {
+    "tokens": [
+      "a",
+      "b"
+    ],
+    "sampleSize": 1,
+    "n": 2,
+    "v": 2,
+    "expected": 1.0,
+    "value": 1.0
+  },
+  {
+    "tokens": [
+      "a",
+      "b"
+    ],
+    "sampleSize": 2,
+    "n": 2,
+    "v": 2,
+    "expected": 2.0,
+    "value": 1.0
+  },
+  {
+    "tokens": [
+      "a",
+      "क"
+    ],
+    "sampleSize": 1,
+    "n": 2,
+    "v": 2,
+    "expected": 1.0,
+    "value": 1.0
+  },
+  {
+    "tokens": [
+      "a",
+      "क"
+    ],
+    "sampleSize": 2,
+    "n": 2,
+    "v": 2,
+    "expected": 2.0,
+    "value": 1.0
+  },
+  {
+    "tokens": [
+      "b",
+      "a"
+    ],
+    "sampleSize": 1,
+    "n": 2,
+    "v": 2,
+    "expected": 1.0,
+    "value": 1.0
+  },
+  {
+    "tokens": [
+      "b",
+      "a"
+    ],
+    "sampleSize": 2,
+    "n": 2,
+    "v": 2,
+    "expected": 2.0,
+    "value": 1.0
+  },
+  {
+    "tokens": [
+      "b",
+      "b"
+    ],
+    "sampleSize": 1,
+    "n": 2,
+    "v": 1,
+    "expected": 1.0,
+    "value": 1.0
+  },
+  {
+    "tokens": [
+      "b",
+      "b"
+    ],
+    "sampleSize": 2,
+    "n": 2,
+    "v": 1,
+    "expected": 1.0,
+    "value": 0.5
+  },
+  {
+    "tokens": [
+      "b",
+      "क"
+    ],
+    "sampleSize": 1,
+    "n": 2,
+    "v": 2,
+    "expected": 1.0,
+    "value": 1.0
+  },
+  {
+    "tokens": [
+      "b",
+      "क"
+    ],
+    "sampleSize": 2,
+    "n": 2,
+    "v": 2,
+    "expected": 2.0,
+    "value": 1.0
+  },
+  {
+    "tokens": [
+      "क",
+      "a"
+    ],
+    "sampleSize": 1,
+    "n": 2,
+    "v": 2,
+    "expected": 1.0,
+    "value": 1.0
+  },
+  {
+    "tokens": [
+      "क",
+      "a"
+    ],
+    "sampleSize": 2,
+    "n": 2,
+    "v": 2,
+    "expected": 2.0,
+    "value": 1.0
+  },
+  {
+    "tokens": [
+      "क",
+      "b"
+    ],
+    "sampleSize": 1,
+    "n": 2,
+    "v": 2,
+    "expected": 1.0,
+    "value": 1.0
+  },
+  {
+    "tokens": [
+      "क",
+      "b"
+    ],
+    "sampleSize": 2,
+    "n": 2,
+    "v": 2,
+    "expected": 2.0,
+    "value": 1.0
+  },
+  {
+    "tokens": [
+      "क",
+      "क"
+    ],
+    "sampleSize": 1,
+    "n": 2,
+    "v": 1,
+    "expected": 1.0,
+    "value": 1.0
+  },
+  {
+    "tokens": [
+      "क",
+      "क"
+    ],
+    "sampleSize": 2,
+    "n": 2,
+    "v": 1,
+    "expected": 1.0,
+    "value": 0.5
+  },
+  {
+    "tokens": [
+      "a",
+      "a",
+      "a"
+    ],
+    "sampleSize": 1,
+    "n": 3,
+    "v": 1,
+    "expected": 1.0,
+    "value": 1.0
+  },
+  {
+    "tokens": [
+      "a",
+      "a",
+      "a"
+    ],
+    "sampleSize": 2,
+    "n": 3,
+    "v": 1,
+    "expected": 1.0,
+    "value": 0.5
+  },
+  {
+    "tokens": [
+      "a",
+      "a",
+      "a"
+    ],
+    "sampleSize": 3,
+    "n": 3,
+    "v": 1,
+    "expected": 1.0,
+    "value": 0.3333333333333333
+  },
+  {
+    "tokens": [
+      "a",
+      "a",
+      "b"
+    ],
+    "sampleSize": 1,
+    "n": 3,
+    "v": 2,
+    "expected": 1.0,
+    "value": 1.0
+  },
+  {
+    "tokens": [
+      "a",
+      "a",
+      "b"
+    ],
+    "sampleSize": 2,
+    "n": 3,
+    "v": 2,
+    "expected": 1.6666666666666667,
+    "value": 0.8333333333333334
+  },
+  {
+    "tokens": [
+      "a",
+      "a",
+      "b"
+    ],
+    "sampleSize": 3,
+    "n": 3,
+    "v": 2,
+    "expected": 2.0,
+    "value": 0.6666666666666666
+  },
+  {
+    "tokens": [
+      "a",
+      "a",
+      "क"
+    ],
+    "sampleSize": 1,
+    "n": 3,
+    "v": 2,
+    "expected": 1.0,
+    "value": 1.0
+  },
+  {
+    "tokens": [
+      "a",
+      "a",
+      "क"
+    ],
+    "sampleSize": 2,
+    "n": 3,
+    "v": 2,
+    "expected": 1.6666666666666667,
+    "value": 0.8333333333333334
+  },
+  {
+    "tokens": [
+      "a",
+      "a",
+      "क"
+    ],
+    "sampleSize": 3,
+    "n": 3,
+    "v": 2,
+    "expected": 2.0,
+    "value": 0.6666666666666666
+  },
+  {
+    "tokens": [
+      "a",
+      "b",
+      "a"
+    ],
+    "sampleSize": 1,
+    "n": 3,
+    "v": 2,
+    "expected": 1.0,
+    "value": 1.0
+  },
+  {
+    "tokens": [
+      "a",
+      "b",
+      "a"
+    ],
+    "sampleSize": 2,
+    "n": 3,
+    "v": 2,
+    "expected": 1.6666666666666667,
+    "value": 0.8333333333333334
+  },
+  {
+    "tokens": [
+      "a",
+      "b",
+      "a"
+    ],
+    "sampleSize": 3,
+    "n": 3,
+    "v": 2,
+    "expected": 2.0,
+    "value": 0.6666666666666666
+  },
+  {
+    "tokens": [
+      "a",
+      "b",
+      "b"
+    ],
+    "sampleSize": 1,
+    "n": 3,
+    "v": 2,
+    "expected": 1.0,
+    "value": 1.0
+  },
+  {
+    "tokens": [
+      "a",
+      "b",
+      "b"
+    ],
+    "sampleSize": 2,
+    "n": 3,
+    "v": 2,
+    "expected": 1.6666666666666667,
+    "value": 0.8333333333333334
+  },
+  {
+    "tokens": [
+      "a",
+      "b",
+      "b"
+    ],
+    "sampleSize": 3,
+    "n": 3,
+    "v": 2,
+    "expected": 2.0,
+    "value": 0.6666666666666666
+  },
+  {
+    "tokens": [
+      "a",
+      "b",
+      "क"
+    ],
+    "sampleSize": 1,
+    "n": 3,
+    "v": 3,
+    "expected": 1.0,
+    "value": 1.0
+  },
+  {
+    "tokens": [
+      "a",
+      "b",
+      "क"
+    ],
+    "sampleSize": 2,
+    "n": 3,
+    "v": 3,
+    "expected": 2.0,
+    "value": 1.0
+  },
+  {
+    "tokens": [
+      "a",
+      "b",
+      "क"
+    ],
+    "sampleSize": 3,
+    "n": 3,
+    "v": 3,
+    "expected": 3.0,
+    "value": 1.0
+  },
+  {
+    "tokens": [
+      "a",
+      "क",
+      "a"
+    ],
+    "sampleSize": 1,
+    "n": 3,
+    "v": 2,
+    "expected": 1.0,
+    "value": 1.0
+  },
+  {
+    "tokens": [
+      "a",
+      "क",
+      "a"
+    ],
+    "sampleSize": 2,
+    "n": 3,
+    "v": 2,
+    "expected": 1.6666666666666667,
+    "value": 0.8333333333333334
+  },
+  {
+    "tokens": [
+      "a",
+      "क",
+      "a"
+    ],
+    "sampleSize": 3,
+    "n": 3,
+    "v": 2,
+    "expected": 2.0,
+    "value": 0.6666666666666666
+  },
+  {
+    "tokens": [
+      "a",
+      "क",
+      "b"
+    ],
+    "sampleSize": 1,
+    "n": 3,
+    "v": 3,
+    "expected": 1.0,
+    "value": 1.0
+  },
+  {
+    "tokens": [
+      "a",
+      "क",
+      "b"
+    ],
+    "sampleSize": 2,
+    "n": 3,
+    "v": 3,
+    "expected": 2.0,
+    "value": 1.0
+  },
+  {
+    "tokens": [
+      "a",
+      "क",
+      "b"
+    ],
+    "sampleSize": 3,
+    "n": 3,
+    "v": 3,
+    "expected": 3.0,
+    "value": 1.0
+  },
+  {
+    "tokens": [
+      "a",
+      "क",
+      "क"
+    ],
+    "sampleSize": 1,
+    "n": 3,
+    "v": 2,
+    "expected": 1.0,
+    "value": 1.0
+  },
+  {
+    "tokens": [
+      "a",
+      "क",
+      "क"
+    ],
+    "sampleSize": 2,
+    "n": 3,
+    "v": 2,
+    "expected": 1.6666666666666667,
+    "value": 0.8333333333333334
+  },
+  {
+    "tokens": [
+      "a",
+      "क",
+      "क"
+    ],
+    "sampleSize": 3,
+    "n": 3,
+    "v": 2,
+    "expected": 2.0,
+    "value": 0.6666666666666666
+  },
+  {
+    "tokens": [
+      "b",
+      "a",
+      "a"
+    ],
+    "sampleSize": 1,
+    "n": 3,
+    "v": 2,
+    "expected": 1.0,
+    "value": 1.0
+  },
+  {
+    "tokens": [
+      "b",
+      "a",
+      "a"
+    ],
+    "sampleSize": 2,
+    "n": 3,
+    "v": 2,
+    "expected": 1.6666666666666667,
+    "value": 0.8333333333333334
+  },
+  {
+    "tokens": [
+      "b",
+      "a",
+      "a"
+    ],
+    "sampleSize": 3,
+    "n": 3,
+    "v": 2,
+    "expected": 2.0,
+    "value": 0.6666666666666666
+  },
+  {
+    "tokens": [
+      "b",
+      "a",
+      "b"
+    ],
+    "sampleSize": 1,
+    "n": 3,
+    "v": 2,
+    "expected": 1.0,
+    "value": 1.0
+  },
+  {
+    "tokens": [
+      "b",
+      "a",
+      "b"
+    ],
+    "sampleSize": 2,
+    "n": 3,
+    "v": 2,
+    "expected": 1.6666666666666667,
+    "value": 0.8333333333333334
+  },
+  {
+    "tokens": [
+      "b",
+      "a",
+      "b"
+    ],
+    "sampleSize": 3,
+    "n": 3,
+    "v": 2,
+    "expected": 2.0,
+    "value": 0.6666666666666666
+  },
+  {
+    "tokens": [
+      "b",
+      "a",
+      "क"
+    ],
+    "sampleSize": 1,
+    "n": 3,
+    "v": 3,
+    "expected": 1.0,
+    "value": 1.0
+  },
+  {
+    "tokens": [
+      "b",
+      "a",
+      "क"
+    ],
+    "sampleSize": 2,
+    "n": 3,
+    "v": 3,
+    "expected": 2.0,
+    "value": 1.0
+  },
+  {
+    "tokens": [
+      "b",
+      "a",
+      "क"
+    ],
+    "sampleSize": 3,
+    "n": 3,
+    "v": 3,
+    "expected": 3.0,
+    "value": 1.0
+  },
+  {
+    "tokens": [
+      "b",
+      "b",
+      "a"
+    ],
+    "sampleSize": 1,
+    "n": 3,
+    "v": 2,
+    "expected": 1.0,
+    "value": 1.0
+  },
+  {
+    "tokens": [
+      "b",
+      "b",
+      "a"
+    ],
+    "sampleSize": 2,
+    "n": 3,
+    "v": 2,
+    "expected": 1.6666666666666667,
+    "value": 0.8333333333333334
+  },
+  {
+    "tokens": [
+      "b",
+      "b",
+      "a"
+    ],
+    "sampleSize": 3,
+    "n": 3,
+    "v": 2,
+    "expected": 2.0,
+    "value": 0.6666666666666666
+  },
+  {
+    "tokens": [
+      "b",
+      "b",
+      "b"
+    ],
+    "sampleSize": 1,
+    "n": 3,
+    "v": 1,
+    "expected": 1.0,
+    "value": 1.0
+  },
+  {
+    "tokens": [
+      "b",
+      "b",
+      "b"
+    ],
+    "sampleSize": 2,
+    "n": 3,
+    "v": 1,
+    "expected": 1.0,
+    "value": 0.5
+  },
+  {
+    "tokens": [
+      "b",
+      "b",
+      "b"
+    ],
+    "sampleSize": 3,
+    "n": 3,
+    "v": 1,
+    "expected": 1.0,
+    "value": 0.3333333333333333
+  },
+  {
+    "tokens": [
+      "b",
+      "b",
+      "क"
+    ],
+    "sampleSize": 1,
+    "n": 3,
+    "v": 2,
+    "expected": 1.0,
+    "value": 1.0
+  },
+  {
+    "tokens": [
+      "b",
+      "b",
+      "क"
+    ],
+    "sampleSize": 2,
+    "n": 3,
+    "v": 2,
+    "expected": 1.6666666666666667,
+    "value": 0.8333333333333334
+  },
+  {
+    "tokens": [
+      "b",
+      "b",
+      "क"
+    ],
+    "sampleSize": 3,
+    "n": 3,
+    "v": 2,
+    "expected": 2.0,
+    "value": 0.6666666666666666
+  },
+  {
+    "tokens": [
+      "b",
+      "क",
+      "a"
+    ],
+    "sampleSize": 1,
+    "n": 3,
+    "v": 3,
+    "expected": 1.0,
+    "value": 1.0
+  },
+  {
+    "tokens": [
+      "b",
+      "क",
+      "a"
+    ],
+    "sampleSize": 2,
+    "n": 3,
+    "v": 3,
+    "expected": 2.0,
+    "value": 1.0
+  },
+  {
+    "tokens": [
+      "b",
+      "क",
+      "a"
+    ],
+    "sampleSize": 3,
+    "n": 3,
+    "v": 3,
+    "expected": 3.0,
+    "value": 1.0
+  },
+  {
+    "tokens": [
+      "b",
+      "क",
+      "b"
+    ],
+    "sampleSize": 1,
+    "n": 3,
+    "v": 2,
+    "expected": 1.0,
+    "value": 1.0
+  },
+  {
+    "tokens": [
+      "b",
+      "क",
+      "b"
+    ],
+    "sampleSize": 2,
+    "n": 3,
+    "v": 2,
+    "expected": 1.6666666666666667,
+    "value": 0.8333333333333334
+  },
+  {
+    "tokens": [
+      "b",
+      "क",
+      "b"
+    ],
+    "sampleSize": 3,
+    "n": 3,
+    "v": 2,
+    "expected": 2.0,
+    "value": 0.6666666666666666
+  },
+  {
+    "tokens": [
+      "b",
+      "क",
+      "क"
+    ],
+    "sampleSize": 1,
+    "n": 3,
+    "v": 2,
+    "expected": 1.0,
+    "value": 1.0
+  },
+  {
+    "tokens": [
+      "b",
+      "क",
+      "क"
+    ],
+    "sampleSize": 2,
+    "n": 3,
+    "v": 2,
+    "expected": 1.6666666666666667,
+    "value": 0.8333333333333334
+  },
+  {
+    "tokens": [
+      "b",
+      "क",
+      "क"
+    ],
+    "sampleSize": 3,
+    "n": 3,
+    "v": 2,
+    "expected": 2.0,
+    "value": 0.6666666666666666
+  },
+  {
+    "tokens": [
+      "क",
+      "a",
+      "a"
+    ],
+    "sampleSize": 1,
+    "n": 3,
+    "v": 2,
+    "expected": 1.0,
+    "value": 1.0
+  },
+  {
+    "tokens": [
+      "क",
+      "a",
+      "a"
+    ],
+    "sampleSize": 2,
+    "n": 3,
+    "v": 2,
+    "expected": 1.6666666666666667,
+    "value": 0.8333333333333334
+  },
+  {
+    "tokens": [
+      "क",
+      "a",
+      "a"
+    ],
+    "sampleSize": 3,
+    "n": 3,
+    "v": 2,
+    "expected": 2.0,
+    "value": 0.6666666666666666
+  },
+  {
+    "tokens": [
+      "क",
+      "a",
+      "b"
+    ],
+    "sampleSize": 1,
+    "n": 3,
+    "v": 3,
+    "expected": 1.0,
+    "value": 1.0
+  },
+  {
+    "tokens": [
+      "क",
+      "a",
+      "b"
+    ],
+    "sampleSize": 2,
+    "n": 3,
+    "v": 3,
+    "expected": 2.0,
+    "value": 1.0
+  },
+  {
+    "tokens": [
+      "क",
+      "a",
+      "b"
+    ],
+    "sampleSize": 3,
+    "n": 3,
+    "v": 3,
+    "expected": 3.0,
+    "value": 1.0
+  },
+  {
+    "tokens": [
+      "क",
+      "a",
+      "क"
+    ],
+    "sampleSize": 1,
+    "n": 3,
+    "v": 2,
+    "expected": 1.0,
+    "value": 1.0
+  },
+  {
+    "tokens": [
+      "क",
+      "a",
+      "क"
+    ],
+    "sampleSize": 2,
+    "n": 3,
+    "v": 2,
+    "expected": 1.6666666666666667,
+    "value": 0.8333333333333334
+  },
+  {
+    "tokens": [
+      "क",
+      "a",
+      "क"
+    ],
+    "sampleSize": 3,
+    "n": 3,
+    "v": 2,
+    "expected": 2.0,
+    "value": 0.6666666666666666
+  },
+  {
+    "tokens": [
+      "क",
+      "b",
+      "a"
+    ],
+    "sampleSize": 1,
+    "n": 3,
+    "v": 3,
+    "expected": 1.0,
+    "value": 1.0
+  },
+  {
+    "tokens": [
+      "क",
+      "b",
+      "a"
+    ],
+    "sampleSize": 2,
+    "n": 3,
+    "v": 3,
+    "expected": 2.0,
+    "value": 1.0
+  },
+  {
+    "tokens": [
+      "क",
+      "b",
+      "a"
+    ],
+    "sampleSize": 3,
+    "n": 3,
+    "v": 3,
+    "expected": 3.0,
+    "value": 1.0
+  },
+  {
+    "tokens": [
+      "क",
+      "b",
+      "b"
+    ],
+    "sampleSize": 1,
+    "n": 3,
+    "v": 2,
+    "expected": 1.0,
+    "value": 1.0
+  },
+  {
+    "tokens": [
+      "क",
+      "b",
+      "b"
+    ],
+    "sampleSize": 2,
+    "n": 3,
+    "v": 2,
+    "expected": 1.6666666666666667,
+    "value": 0.8333333333333334
+  },
+  {
+    "tokens": [
+      "क",
+      "b",
+      "b"
+    ],
+    "sampleSize": 3,
+    "n": 3,
+    "v": 2,
+    "expected": 2.0,
+    "value": 0.6666666666666666
+  },
+  {
+    "tokens": [
+      "क",
+      "b",
+      "क"
+    ],
+    "sampleSize": 1,
+    "n": 3,
+    "v": 2,
+    "expected": 1.0,
+    "value": 1.0
+  },
+  {
+    "tokens": [
+      "क",
+      "b",
+      "क"
+    ],
+    "sampleSize": 2,
+    "n": 3,
+    "v": 2,
+    "expected": 1.6666666666666667,
+    "value": 0.8333333333333334
+  },
+  {
+    "tokens": [
+      "क",
+      "b",
+      "क"
+    ],
+    "sampleSize": 3,
+    "n": 3,
+    "v": 2,
+    "expected": 2.0,
+    "value": 0.6666666666666666
+  },
+  {
+    "tokens": [
+      "क",
+      "क",
+      "a"
+    ],
+    "sampleSize": 1,
+    "n": 3,
+    "v": 2,
+    "expected": 1.0,
+    "value": 1.0
+  },
+  {
+    "tokens": [
+      "क",
+      "क",
+      "a"
+    ],
+    "sampleSize": 2,
+    "n": 3,
+    "v": 2,
+    "expected": 1.6666666666666667,
+    "value": 0.8333333333333334
+  },
+  {
+    "tokens": [
+      "क",
+      "क",
+      "a"
+    ],
+    "sampleSize": 3,
+    "n": 3,
+    "v": 2,
+    "expected": 2.0,
+    "value": 0.6666666666666666
+  },
+  {
+    "tokens": [
+      "क",
+      "क",
+      "b"
+    ],
+    "sampleSize": 1,
+    "n": 3,
+    "v": 2,
+    "expected": 1.0,
+    "value": 1.0
+  },
+  {
+    "tokens": [
+      "क",
+      "क",
+      "b"
+    ],
+    "sampleSize": 2,
+    "n": 3,
+    "v": 2,
+    "expected": 1.6666666666666667,
+    "value": 0.8333333333333334
+  },
+  {
+    "tokens": [
+      "क",
+      "क",
+      "b"
+    ],
+    "sampleSize": 3,
+    "n": 3,
+    "v": 2,
+    "expected": 2.0,
+    "value": 0.6666666666666666
+  },
+  {
+    "tokens": [
+      "क",
+      "क",
+      "क"
+    ],
+    "sampleSize": 1,
+    "n": 3,
+    "v": 1,
+    "expected": 1.0,
+    "value": 1.0
+  },
+  {
+    "tokens": [
+      "क",
+      "क",
+      "क"
+    ],
+    "sampleSize": 2,
+    "n": 3,
+    "v": 1,
+    "expected": 1.0,
+    "value": 0.5
+  },
+  {
+    "tokens": [
+      "क",
+      "क",
+      "क"
+    ],
+    "sampleSize": 3,
+    "n": 3,
+    "v": 1,
+    "expected": 1.0,
+    "value": 0.3333333333333333
+  },
+  {
+    "tokens": [
+      "a",
+      "a",
+      "a",
+      "a"
+    ],
+    "sampleSize": 1,
+    "n": 4,
+    "v": 1,
+    "expected": 1.0,
+    "value": 1.0
+  },
+  {
+    "tokens": [
+      "a",
+      "a",
+      "a",
+      "a"
+    ],
+    "sampleSize": 2,
+    "n": 4,
+    "v": 1,
+    "expected": 1.0,
+    "value": 0.5
+  },
+  {
+    "tokens": [
+      "a",
+      "a",
+      "a",
+      "a"
+    ],
+    "sampleSize": 3,
+    "n": 4,
+    "v": 1,
+    "expected": 1.0,
+    "value": 0.3333333333333333
+  },
+  {
+    "tokens": [
+      "a",
+      "a",
+      "a",
+      "a"
+    ],
+    "sampleSize": 4,
+    "n": 4,
+    "v": 1,
+    "expected": 1.0,
+    "value": 0.25
+  },
+  {
+    "tokens": [
+      "a",
+      "a",
+      "a",
+      "b"
+    ],
+    "sampleSize": 1,
+    "n": 4,
+    "v": 2,
+    "expected": 1.0,
+    "value": 1.0
+  },
+  {
+    "tokens": [
+      "a",
+      "a",
+      "a",
+      "b"
+    ],
+    "sampleSize": 2,
+    "n": 4,
+    "v": 2,
+    "expected": 1.5,
+    "value": 0.75
+  },
+  {
+    "tokens": [
+      "a",
+      "a",
+      "a",
+      "b"
+    ],
+    "sampleSize": 3,
+    "n": 4,
+    "v": 2,
+    "expected": 1.75,
+    "value": 0.5833333333333334
+  },
+  {
+    "tokens": [
+      "a",
+      "a",
+      "a",
+      "b"
+    ],
+    "sampleSize": 4,
+    "n": 4,
+    "v": 2,
+    "expected": 2.0,
+    "value": 0.5
+  },
+  {
+    "tokens": [
+      "a",
+      "a",
+      "a",
+      "क"
+    ],
+    "sampleSize": 1,
+    "n": 4,
+    "v": 2,
+    "expected": 1.0,
+    "value": 1.0
+  },
+  {
+    "tokens": [
+      "a",
+      "a",
+      "a",
+      "क"
+    ],
+    "sampleSize": 2,
+    "n": 4,
+    "v": 2,
+    "expected": 1.5,
+    "value": 0.75
+  },
+  {
+    "tokens": [
+      "a",
+      "a",
+      "a",
+      "क"
+    ],
+    "sampleSize": 3,
+    "n": 4,
+    "v": 2,
+    "expected": 1.75,
+    "value": 0.5833333333333334
+  },
+  {
+    "tokens": [
+      "a",
+      "a",
+      "a",
+      "क"
+    ],
+    "sampleSize": 4,
+    "n": 4,
+    "v": 2,
+    "expected": 2.0,
+    "value": 0.5
+  },
+  {
+    "tokens": [
+      "a",
+      "a",
+      "b",
+      "a"
+    ],
+    "sampleSize": 1,
+    "n": 4,
+    "v": 2,
+    "expected": 1.0,
+    "value": 1.0
+  },
+  {
+    "tokens": [
+      "a",
+      "a",
+      "b",
+      "a"
+    ],
+    "sampleSize": 2,
+    "n": 4,
+    "v": 2,
+    "expected": 1.5,
+    "value": 0.75
+  },
+  {
+    "tokens": [
+      "a",
+      "a",
+      "b",
+      "a"
+    ],
+    "sampleSize": 3,
+    "n": 4,
+    "v": 2,
+    "expected": 1.75,
+    "value": 0.5833333333333334
+  },
+  {
+    "tokens": [
+      "a",
+      "a",
+      "b",
+      "a"
+    ],
+    "sampleSize": 4,
+    "n": 4,
+    "v": 2,
+    "expected": 2.0,
+    "value": 0.5
+  },
+  {
+    "tokens": [
+      "a",
+      "a",
+      "b",
+      "b"
+    ],
+    "sampleSize": 1,
+    "n": 4,
+    "v": 2,
+    "expected": 1.0,
+    "value": 1.0
+  },
+  {
+    "tokens": [
+      "a",
+      "a",
+      "b",
+      "b"
+    ],
+    "sampleSize": 2,
+    "n": 4,
+    "v": 2,
+    "expected": 1.6666666666666667,
+    "value": 0.8333333333333334
+  },
+  {
+    "tokens": [
+      "a",
+      "a",
+      "b",
+      "b"
+    ],
+    "sampleSize": 3,
+    "n": 4,
+    "v": 2,
+    "expected": 2.0,
+    "value": 0.6666666666666666
+  },
+  {
+    "tokens": [
+      "a",
+      "a",
+      "b",
+      "b"
+    ],
+    "sampleSize": 4,
+    "n": 4,
+    "v": 2,
+    "expected": 2.0,
+    "value": 0.5
+  },
+  {
+    "tokens": [
+      "a",
+      "a",
+      "b",
+      "क"
+    ],
+    "sampleSize": 1,
+    "n": 4,
+    "v": 3,
+    "expected": 1.0,
+    "value": 1.0
+  },
+  {
+    "tokens": [
+      "a",
+      "a",
+      "b",
+      "क"
+    ],
+    "sampleSize": 2,
+    "n": 4,
+    "v": 3,
+    "expected": 1.8333333333333333,
+    "value": 0.9166666666666666
+  },
+  {
+    "tokens": [
+      "a",
+      "a",
+      "b",
+      "क"
+    ],
+    "sampleSize": 3,
+    "n": 4,
+    "v": 3,
+    "expected": 2.5,
+    "value": 0.8333333333333334
+  },
+  {
+    "tokens": [
+      "a",
+      "a",
+      "b",
+      "क"
+    ],
+    "sampleSize": 4,
+    "n": 4,
+    "v": 3,
+    "expected": 3.0,
+    "value": 0.75
+  },
+  {
+    "tokens": [
+      "a",
+      "a",
+      "क",
+      "a"
+    ],
+    "sampleSize": 1,
+    "n": 4,
+    "v": 2,
+    "expected": 1.0,
+    "value": 1.0
+  },
+  {
+    "tokens": [
+      "a",
+      "a",
+      "क",
+      "a"
+    ],
+    "sampleSize": 2,
+    "n": 4,
+    "v": 2,
+    "expected": 1.5,
+    "value": 0.75
+  },
+  {
+    "tokens": [
+      "a",
+      "a",
+      "क",
+      "a"
+    ],
+    "sampleSize": 3,
+    "n": 4,
+    "v": 2,
+    "expected": 1.75,
+    "value": 0.5833333333333334
+  },
+  {
+    "tokens": [
+      "a",
+      "a",
+      "क",
+      "a"
+    ],
+    "sampleSize": 4,
+    "n": 4,
+    "v": 2,
+    "expected": 2.0,
+    "value": 0.5
+  },
+  {
+    "tokens": [
+      "a",
+      "a",
+      "क",
+      "b"
+    ],
+    "sampleSize": 1,
+    "n": 4,
+    "v": 3,
+    "expected": 1.0,
+    "value": 1.0
+  },
+  {
+    "tokens": [
+      "a",
+      "a",
+      "क",
+      "b"
+    ],
+    "sampleSize": 2,
+    "n": 4,
+    "v": 3,
+    "expected": 1.8333333333333333,
+    "value": 0.9166666666666666
+  },
+  {
+    "tokens": [
+      "a",
+      "a",
+      "क",
+      "b"
+    ],
+    "sampleSize": 3,
+    "n": 4,
+    "v": 3,
+    "expected": 2.5,
+    "value": 0.8333333333333334
+  },
+  {
+    "tokens": [
+      "a",
+      "a",
+      "क",
+      "b"
+    ],
+    "sampleSize": 4,
+    "n": 4,
+    "v": 3,
+    "expected": 3.0,
+    "value": 0.75
+  },
+  {
+    "tokens": [
+      "a",
+      "a",
+      "क",
+      "क"
+    ],
+    "sampleSize": 1,
+    "n": 4,
+    "v": 2,
+    "expected": 1.0,
+    "value": 1.0
+  },
+  {
+    "tokens": [
+      "a",
+      "a",
+      "क",
+      "क"
+    ],
+    "sampleSize": 2,
+    "n": 4,
+    "v": 2,
+    "expected": 1.6666666666666667,
+    "value": 0.8333333333333334
+  },
+  {
+    "tokens": [
+      "a",
+      "a",
+      "क",
+      "क"
+    ],
+    "sampleSize": 3,
+    "n": 4,
+    "v": 2,
+    "expected": 2.0,
+    "value": 0.6666666666666666
+  },
+  {
+    "tokens": [
+      "a",
+      "a",
+      "क",
+      "क"
+    ],
+    "sampleSize": 4,
+    "n": 4,
+    "v": 2,
+    "expected": 2.0,
+    "value": 0.5
+  },
+  {
+    "tokens": [
+      "a",
+      "b",
+      "a",
+      "a"
+    ],
+    "sampleSize": 1,
+    "n": 4,
+    "v": 2,
+    "expected": 1.0,
+    "value": 1.0
+  },
+  {
+    "tokens": [
+      "a",
+      "b",
+      "a",
+      "a"
+    ],
+    "sampleSize": 2,
+    "n": 4,
+    "v": 2,
+    "expected": 1.5,
+    "value": 0.75
+  },
+  {
+    "tokens": [
+      "a",
+      "b",
+      "a",
+      "a"
+    ],
+    "sampleSize": 3,
+    "n": 4,
+    "v": 2,
+    "expected": 1.75,
+    "value": 0.5833333333333334
+  },
+  {
+    "tokens": [
+      "a",
+      "b",
+      "a",
+      "a"
+    ],
+    "sampleSize": 4,
+    "n": 4,
+    "v": 2,
+    "expected": 2.0,
+    "value": 0.5
+  },
+  {
+    "tokens": [
+      "a",
+      "b",
+      "a",
+      "b"
+    ],
+    "sampleSize": 1,
+    "n": 4,
+    "v": 2,
+    "expected": 1.0,
+    "value": 1.0
+  },
+  {
+    "tokens": [
+      "a",
+      "b",
+      "a",
+      "b"
+    ],
+    "sampleSize": 2,
+    "n": 4,
+    "v": 2,
+    "expected": 1.6666666666666667,
+    "value": 0.8333333333333334
+  },
+  {
+    "tokens": [
+      "a",
+      "b",
+      "a",
+      "b"
+    ],
+    "sampleSize": 3,
+    "n": 4,
+    "v": 2,
+    "expected": 2.0,
+    "value": 0.6666666666666666
+  },
+  {
+    "tokens": [
+      "a",
+      "b",
+      "a",
+      "b"
+    ],
+    "sampleSize": 4,
+    "n": 4,
+    "v": 2,
+    "expected": 2.0,
+    "value": 0.5
+  },
+  {
+    "tokens": [
+      "a",
+      "b",
+      "a",
+      "क"
+    ],
+    "sampleSize": 1,
+    "n": 4,
+    "v": 3,
+    "expected": 1.0,
+    "value": 1.0
+  },
+  {
+    "tokens": [
+      "a",
+      "b",
+      "a",
+      "क"
+    ],
+    "sampleSize": 2,
+    "n": 4,
+    "v": 3,
+    "expected": 1.8333333333333333,
+    "value": 0.9166666666666666
+  },
+  {
+    "tokens": [
+      "a",
+      "b",
+      "a",
+      "क"
+    ],
+    "sampleSize": 3,
+    "n": 4,
+    "v": 3,
+    "expected": 2.5,
+    "value": 0.8333333333333334
+  },
+  {
+    "tokens": [
+      "a",
+      "b",
+      "a",
+      "क"
+    ],
+    "sampleSize": 4,
+    "n": 4,
+    "v": 3,
+    "expected": 3.0,
+    "value": 0.75
+  },
+  {
+    "tokens": [
+      "a",
+      "b",
+      "b",
+      "a"
+    ],
+    "sampleSize": 1,
+    "n": 4,
+    "v": 2,
+    "expected": 1.0,
+    "value": 1.0
+  },
+  {
+    "tokens": [
+      "a",
+      "b",
+      "b",
+      "a"
+    ],
+    "sampleSize": 2,
+    "n": 4,
+    "v": 2,
+    "expected": 1.6666666666666667,
+    "value": 0.8333333333333334
+  },
+  {
+    "tokens": [
+      "a",
+      "b",
+      "b",
+      "a"
+    ],
+    "sampleSize": 3,
+    "n": 4,
+    "v": 2,
+    "expected": 2.0,
+    "value": 0.6666666666666666
+  },
+  {
+    "tokens": [
+      "a",
+      "b",
+      "b",
+      "a"
+    ],
+    "sampleSize": 4,
+    "n": 4,
+    "v": 2,
+    "expected": 2.0,
+    "value": 0.5
+  },
+  {
+    "tokens": [
+      "a",
+      "b",
+      "b",
+      "b"
+    ],
+    "sampleSize": 1,
+    "n": 4,
+    "v": 2,
+    "expected": 1.0,
+    "value": 1.0
+  },
+  {
+    "tokens": [
+      "a",
+      "b",
+      "b",
+      "b"
+    ],
+    "sampleSize": 2,
+    "n": 4,
+    "v": 2,
+    "expected": 1.5,
+    "value": 0.75
+  },
+  {
+    "tokens": [
+      "a",
+      "b",
+      "b",
+      "b"
+    ],
+    "sampleSize": 3,
+    "n": 4,
+    "v": 2,
+    "expected": 1.75,
+    "value": 0.5833333333333334
+  },
+  {
+    "tokens": [
+      "a",
+      "b",
+      "b",
+      "b"
+    ],
+    "sampleSize": 4,
+    "n": 4,
+    "v": 2,
+    "expected": 2.0,
+    "value": 0.5
+  },
+  {
+    "tokens": [
+      "a",
+      "b",
+      "b",
+      "क"
+    ],
+    "sampleSize": 1,
+    "n": 4,
+    "v": 3,
+    "expected": 1.0,
+    "value": 1.0
+  },
+  {
+    "tokens": [
+      "a",
+      "b",
+      "b",
+      "क"
+    ],
+    "sampleSize": 2,
+    "n": 4,
+    "v": 3,
+    "expected": 1.8333333333333333,
+    "value": 0.9166666666666666
+  },
+  {
+    "tokens": [
+      "a",
+      "b",
+      "b",
+      "क"
+    ],
+    "sampleSize": 3,
+    "n": 4,
+    "v": 3,
+    "expected": 2.5,
+    "value": 0.8333333333333334
+  },
+  {
+    "tokens": [
+      "a",
+      "b",
+      "b",
+      "क"
+    ],
+    "sampleSize": 4,
+    "n": 4,
+    "v": 3,
+    "expected": 3.0,
+    "value": 0.75
+  },
+  {
+    "tokens": [
+      "a",
+      "b",
+      "क",
+      "a"
+    ],
+    "sampleSize": 1,
+    "n": 4,
+    "v": 3,
+    "expected": 1.0,
+    "value": 1.0
+  },
+  {
+    "tokens": [
+      "a",
+      "b",
+      "क",
+      "a"
+    ],
+    "sampleSize": 2,
+    "n": 4,
+    "v": 3,
+    "expected": 1.8333333333333333,
+    "value": 0.9166666666666666
+  },
+  {
+    "tokens": [
+      "a",
+      "b",
+      "क",
+      "a"
+    ],
+    "sampleSize": 3,
+    "n": 4,
+    "v": 3,
+    "expected": 2.5,
+    "value": 0.8333333333333334
+  },
+  {
+    "tokens": [
+      "a",
+      "b",
+      "क",
+      "a"
+    ],
+    "sampleSize": 4,
+    "n": 4,
+    "v": 3,
+    "expected": 3.0,
+    "value": 0.75
+  },
+  {
+    "tokens": [
+      "a",
+      "b",
+      "क",
+      "b"
+    ],
+    "sampleSize": 1,
+    "n": 4,
+    "v": 3,
+    "expected": 1.0,
+    "value": 1.0
+  },
+  {
+    "tokens": [
+      "a",
+      "b",
+      "क",
+      "b"
+    ],
+    "sampleSize": 2,
+    "n": 4,
+    "v": 3,
+    "expected": 1.8333333333333333,
+    "value": 0.9166666666666666
+  },
+  {
+    "tokens": [
+      "a",
+      "b",
+      "क",
+      "b"
+    ],
+    "sampleSize": 3,
+    "n": 4,
+    "v": 3,
+    "expected": 2.5,
+    "value": 0.8333333333333334
+  },
+  {
+    "tokens": [
+      "a",
+      "b",
+      "क",
+      "b"
+    ],
+    "sampleSize": 4,
+    "n": 4,
+    "v": 3,
+    "expected": 3.0,
+    "value": 0.75
+  },
+  {
+    "tokens": [
+      "a",
+      "b",
+      "क",
+      "क"
+    ],
+    "sampleSize": 1,
+    "n": 4,
+    "v": 3,
+    "expected": 1.0,
+    "value": 1.0
+  },
+  {
+    "tokens": [
+      "a",
+      "b",
+      "क",
+      "क"
+    ],
+    "sampleSize": 2,
+    "n": 4,
+    "v": 3,
+    "expected": 1.8333333333333333,
+    "value": 0.9166666666666666
+  },
+  {
+    "tokens": [
+      "a",
+      "b",
+      "क",
+      "क"
+    ],
+    "sampleSize": 3,
+    "n": 4,
+    "v": 3,
+    "expected": 2.5,
+    "value": 0.8333333333333334
+  },
+  {
+    "tokens": [
+      "a",
+      "b",
+      "क",
+      "क"
+    ],
+    "sampleSize": 4,
+    "n": 4,
+    "v": 3,
+    "expected": 3.0,
+    "value": 0.75
+  },
+  {
+    "tokens": [
+      "a",
+      "क",
+      "a",
+      "a"
+    ],
+    "sampleSize": 1,
+    "n": 4,
+    "v": 2,
+    "expected": 1.0,
+    "value": 1.0
+  },
+  {
+    "tokens": [
+      "a",
+      "क",
+      "a",
+      "a"
+    ],
+    "sampleSize": 2,
+    "n": 4,
+    "v": 2,
+    "expected": 1.5,
+    "value": 0.75
+  },
+  {
+    "tokens": [
+      "a",
+      "क",
+      "a",
+      "a"
+    ],
+    "sampleSize": 3,
+    "n": 4,
+    "v": 2,
+    "expected": 1.75,
+    "value": 0.5833333333333334
+  },
+  {
+    "tokens": [
+      "a",
+      "क",
+      "a",
+      "a"
+    ],
+    "sampleSize": 4,
+    "n": 4,
+    "v": 2,
+    "expected": 2.0,
+    "value": 0.5
+  },
+  {
+    "tokens": [
+      "a",
+      "क",
+      "a",
+      "b"
+    ],
+    "sampleSize": 1,
+    "n": 4,
+    "v": 3,
+    "expected": 1.0,
+    "value": 1.0
+  },
+  {
+    "tokens": [
+      "a",
+      "क",
+      "a",
+      "b"
+    ],
+    "sampleSize": 2,
+    "n": 4,
+    "v": 3,
+    "expected": 1.8333333333333333,
+    "value": 0.9166666666666666
+  },
+  {
+    "tokens": [
+      "a",
+      "क",
+      "a",
+      "b"
+    ],
+    "sampleSize": 3,
+    "n": 4,
+    "v": 3,
+    "expected": 2.5,
+    "value": 0.8333333333333334
+  },
+  {
+    "tokens": [
+      "a",
+      "क",
+      "a",
+      "b"
+    ],
+    "sampleSize": 4,
+    "n": 4,
+    "v": 3,
+    "expected": 3.0,
+    "value": 0.75
+  },
+  {
+    "tokens": [
+      "a",
+      "क",
+      "a",
+      "क"
+    ],
+    "sampleSize": 1,
+    "n": 4,
+    "v": 2,
+    "expected": 1.0,
+    "value": 1.0
+  },
+  {
+    "tokens": [
+      "a",
+      "क",
+      "a",
+      "क"
+    ],
+    "sampleSize": 2,
+    "n": 4,
+    "v": 2,
+    "expected": 1.6666666666666667,
+    "value": 0.8333333333333334
+  },
+  {
+    "tokens": [
+      "a",
+      "क",
+      "a",
+      "क"
+    ],
+    "sampleSize": 3,
+    "n": 4,
+    "v": 2,
+    "expected": 2.0,
+    "value": 0.6666666666666666
+  },
+  {
+    "tokens": [
+      "a",
+      "क",
+      "a",
+      "क"
+    ],
+    "sampleSize": 4,
+    "n": 4,
+    "v": 2,
+    "expected": 2.0,
+    "value": 0.5
+  },
+  {
+    "tokens": [
+      "a",
+      "क",
+      "b",
+      "a"
+    ],
+    "sampleSize": 1,
+    "n": 4,
+    "v": 3,
+    "expected": 1.0,
+    "value": 1.0
+  },
+  {
+    "tokens": [
+      "a",
+      "क",
+      "b",
+      "a"
+    ],
+    "sampleSize": 2,
+    "n": 4,
+    "v": 3,
+    "expected": 1.8333333333333333,
+    "value": 0.9166666666666666
+  },
+  {
+    "tokens": [
+      "a",
+      "क",
+      "b",
+      "a"
+    ],
+    "sampleSize": 3,
+    "n": 4,
+    "v": 3,
+    "expected": 2.5,
+    "value": 0.8333333333333334
+  },
+  {
+    "tokens": [
+      "a",
+      "क",
+      "b",
+      "a"
+    ],
+    "sampleSize": 4,
+    "n": 4,
+    "v": 3,
+    "expected": 3.0,
+    "value": 0.75
+  },
+  {
+    "tokens": [
+      "a",
+      "क",
+      "b",
+      "b"
+    ],
+    "sampleSize": 1,
+    "n": 4,
+    "v": 3,
+    "expected": 1.0,
+    "value": 1.0
+  },
+  {
+    "tokens": [
+      "a",
+      "क",
+      "b",
+      "b"
+    ],
+    "sampleSize": 2,
+    "n": 4,
+    "v": 3,
+    "expected": 1.8333333333333333,
+    "value": 0.9166666666666666
+  },
+  {
+    "tokens": [
+      "a",
+      "क",
+      "b",
+      "b"
+    ],
+    "sampleSize": 3,
+    "n": 4,
+    "v": 3,
+    "expected": 2.5,
+    "value": 0.8333333333333334
+  },
+  {
+    "tokens": [
+      "a",
+      "क",
+      "b",
+      "b"
+    ],
+    "sampleSize": 4,
+    "n": 4,
+    "v": 3,
+    "expected": 3.0,
+    "value": 0.75
+  },
+  {
+    "tokens": [
+      "a",
+      "क",
+      "b",
+      "क"
+    ],
+    "sampleSize": 1,
+    "n": 4,
+    "v": 3,
+    "expected": 1.0,
+    "value": 1.0
+  },
+  {
+    "tokens": [
+      "a",
+      "क",
+      "b",
+      "क"
+    ],
+    "sampleSize": 2,
+    "n": 4,
+    "v": 3,
+    "expected": 1.8333333333333333,
+    "value": 0.9166666666666666
+  },
+  {
+    "tokens": [
+      "a",
+      "क",
+      "b",
+      "क"
+    ],
+    "sampleSize": 3,
+    "n": 4,
+    "v": 3,
+    "expected": 2.5,
+    "value": 0.8333333333333334
+  },
+  {
+    "tokens": [
+      "a",
+      "क",
+      "b",
+      "क"
+    ],
+    "sampleSize": 4,
+    "n": 4,
+    "v": 3,
+    "expected": 3.0,
+    "value": 0.75
+  },
+  {
+    "tokens": [
+      "a",
+      "क",
+      "क",
+      "a"
+    ],
+    "sampleSize": 1,
+    "n": 4,
+    "v": 2,
+    "expected": 1.0,
+    "value": 1.0
+  },
+  {
+    "tokens": [
+      "a",
+      "क",
+      "क",
+      "a"
+    ],
+    "sampleSize": 2,
+    "n": 4,
+    "v": 2,
+    "expected": 1.6666666666666667,
+    "value": 0.8333333333333334
+  },
+  {
+    "tokens": [
+      "a",
+      "क",
+      "क",
+      "a"
+    ],
+    "sampleSize": 3,
+    "n": 4,
+    "v": 2,
+    "expected": 2.0,
+    "value": 0.6666666666666666
+  },
+  {
+    "tokens": [
+      "a",
+      "क",
+      "क",
+      "a"
+    ],
+    "sampleSize": 4,
+    "n": 4,
+    "v": 2,
+    "expected": 2.0,
+    "value": 0.5
+  },
+  {
+    "tokens": [
+      "a",
+      "क",
+      "क",
+      "b"
+    ],
+    "sampleSize": 1,
+    "n": 4,
+    "v": 3,
+    "expected": 1.0,
+    "value": 1.0
+  },
+  {
+    "tokens": [
+      "a",
+      "क",
+      "क",
+      "b"
+    ],
+    "sampleSize": 2,
+    "n": 4,
+    "v": 3,
+    "expected": 1.8333333333333333,
+    "value": 0.9166666666666666
+  },
+  {
+    "tokens": [
+      "a",
+      "क",
+      "क",
+      "b"
+    ],
+    "sampleSize": 3,
+    "n": 4,
+    "v": 3,
+    "expected": 2.5,
+    "value": 0.8333333333333334
+  },
+  {
+    "tokens": [
+      "a",
+      "क",
+      "क",
+      "b"
+    ],
+    "sampleSize": 4,
+    "n": 4,
+    "v": 3,
+    "expected": 3.0,
+    "value": 0.75
+  },
+  {
+    "tokens": [
+      "a",
+      "क",
+      "क",
+      "क"
+    ],
+    "sampleSize": 1,
+    "n": 4,
+    "v": 2,
+    "expected": 1.0,
+    "value": 1.0
+  },
+  {
+    "tokens": [
+      "a",
+      "क",
+      "क",
+      "क"
+    ],
+    "sampleSize": 2,
+    "n": 4,
+    "v": 2,
+    "expected": 1.5,
+    "value": 0.75
+  },
+  {
+    "tokens": [
+      "a",
+      "क",
+      "क",
+      "क"
+    ],
+    "sampleSize": 3,
+    "n": 4,
+    "v": 2,
+    "expected": 1.75,
+    "value": 0.5833333333333334
+  },
+  {
+    "tokens": [
+      "a",
+      "क",
+      "क",
+      "क"
+    ],
+    "sampleSize": 4,
+    "n": 4,
+    "v": 2,
+    "expected": 2.0,
+    "value": 0.5
+  },
+  {
+    "tokens": [
+      "b",
+      "a",
+      "a",
+      "a"
+    ],
+    "sampleSize": 1,
+    "n": 4,
+    "v": 2,
+    "expected": 1.0,
+    "value": 1.0
+  },
+  {
+    "tokens": [
+      "b",
+      "a",
+      "a",
+      "a"
+    ],
+    "sampleSize": 2,
+    "n": 4,
+    "v": 2,
+    "expected": 1.5,
+    "value": 0.75
+  },
+  {
+    "tokens": [
+      "b",
+      "a",
+      "a",
+      "a"
+    ],
+    "sampleSize": 3,
+    "n": 4,
+    "v": 2,
+    "expected": 1.75,
+    "value": 0.5833333333333334
+  },
+  {
+    "tokens": [
+      "b",
+      "a",
+      "a",
+      "a"
+    ],
+    "sampleSize": 4,
+    "n": 4,
+    "v": 2,
+    "expected": 2.0,
+    "value": 0.5
+  },
+  {
+    "tokens": [
+      "b",
+      "a",
+      "a",
+      "b"
+    ],
+    "sampleSize": 1,
+    "n": 4,
+    "v": 2,
+    "expected": 1.0,
+    "value": 1.0
+  },
+  {
+    "tokens": [
+      "b",
+      "a",
+      "a",
+      "b"
+    ],
+    "sampleSize": 2,
+    "n": 4,
+    "v": 2,
+    "expected": 1.6666666666666667,
+    "value": 0.8333333333333334
+  },
+  {
+    "tokens": [
+      "b",
+      "a",
+      "a",
+      "b"
+    ],
+    "sampleSize": 3,
+    "n": 4,
+    "v": 2,
+    "expected": 2.0,
+    "value": 0.6666666666666666
+  },
+  {
+    "tokens": [
+      "b",
+      "a",
+      "a",
+      "b"
+    ],
+    "sampleSize": 4,
+    "n": 4,
+    "v": 2,
+    "expected": 2.0,
+    "value": 0.5
+  },
+  {
+    "tokens": [
+      "b",
+      "a",
+      "a",
+      "क"
+    ],
+    "sampleSize": 1,
+    "n": 4,
+    "v": 3,
+    "expected": 1.0,
+    "value": 1.0
+  },
+  {
+    "tokens": [
+      "b",
+      "a",
+      "a",
+      "क"
+    ],
+    "sampleSize": 2,
+    "n": 4,
+    "v": 3,
+    "expected": 1.8333333333333333,
+    "value": 0.9166666666666666
+  },
+  {
+    "tokens": [
+      "b",
+      "a",
+      "a",
+      "क"
+    ],
+    "sampleSize": 3,
+    "n": 4,
+    "v": 3,
+    "expected": 2.5,
+    "value": 0.8333333333333334
+  },
+  {
+    "tokens": [
+      "b",
+      "a",
+      "a",
+      "क"
+    ],
+    "sampleSize": 4,
+    "n": 4,
+    "v": 3,
+    "expected": 3.0,
+    "value": 0.75
+  },
+  {
+    "tokens": [
+      "b",
+      "a",
+      "b",
+      "a"
+    ],
+    "sampleSize": 1,
+    "n": 4,
+    "v": 2,
+    "expected": 1.0,
+    "value": 1.0
+  },
+  {
+    "tokens": [
+      "b",
+      "a",
+      "b",
+      "a"
+    ],
+    "sampleSize": 2,
+    "n": 4,
+    "v": 2,
+    "expected": 1.6666666666666667,
+    "value": 0.8333333333333334
+  },
+  {
+    "tokens": [
+      "b",
+      "a",
+      "b",
+      "a"
+    ],
+    "sampleSize": 3,
+    "n": 4,
+    "v": 2,
+    "expected": 2.0,
+    "value": 0.6666666666666666
+  },
+  {
+    "tokens": [
+      "b",
+      "a",
+      "b",
+      "a"
+    ],
+    "sampleSize": 4,
+    "n": 4,
+    "v": 2,
+    "expected": 2.0,
+    "value": 0.5
+  },
+  {
+    "tokens": [
+      "b",
+      "a",
+      "b",
+      "b"
+    ],
+    "sampleSize": 1,
+    "n": 4,
+    "v": 2,
+    "expected": 1.0,
+    "value": 1.0
+  },
+  {
+    "tokens": [
+      "b",
+      "a",
+      "b",
+      "b"
+    ],
+    "sampleSize": 2,
+    "n": 4,
+    "v": 2,
+    "expected": 1.5,
+    "value": 0.75
+  },
+  {
+    "tokens": [
+      "b",
+      "a",
+      "b",
+      "b"
+    ],
+    "sampleSize": 3,
+    "n": 4,
+    "v": 2,
+    "expected": 1.75,
+    "value": 0.5833333333333334
+  },
+  {
+    "tokens": [
+      "b",
+      "a",
+      "b",
+      "b"
+    ],
+    "sampleSize": 4,
+    "n": 4,
+    "v": 2,
+    "expected": 2.0,
+    "value": 0.5
+  },
+  {
+    "tokens": [
+      "b",
+      "a",
+      "b",
+      "क"
+    ],
+    "sampleSize": 1,
+    "n": 4,
+    "v": 3,
+    "expected": 1.0,
+    "value": 1.0
+  },
+  {
+    "tokens": [
+      "b",
+      "a",
+      "b",
+      "क"
+    ],
+    "sampleSize": 2,
+    "n": 4,
+    "v": 3,
+    "expected": 1.8333333333333333,
+    "value": 0.9166666666666666
+  },
+  {
+    "tokens": [
+      "b",
+      "a",
+      "b",
+      "क"
+    ],
+    "sampleSize": 3,
+    "n": 4,
+    "v": 3,
+    "expected": 2.5,
+    "value": 0.8333333333333334
+  },
+  {
+    "tokens": [
+      "b",
+      "a",
+      "b",
+      "क"
+    ],
+    "sampleSize": 4,
+    "n": 4,
+    "v": 3,
+    "expected": 3.0,
+    "value": 0.75
+  },
+  {
+    "tokens": [
+      "b",
+      "a",
+      "क",
+      "a"
+    ],
+    "sampleSize": 1,
+    "n": 4,
+    "v": 3,
+    "expected": 1.0,
+    "value": 1.0
+  },
+  {
+    "tokens": [
+      "b",
+      "a",
+      "क",
+      "a"
+    ],
+    "sampleSize": 2,
+    "n": 4,
+    "v": 3,
+    "expected": 1.8333333333333333,
+    "value": 0.9166666666666666
+  },
+  {
+    "tokens": [
+      "b",
+      "a",
+      "क",
+      "a"
+    ],
+    "sampleSize": 3,
+    "n": 4,
+    "v": 3,
+    "expected": 2.5,
+    "value": 0.8333333333333334
+  },
+  {
+    "tokens": [
+      "b",
+      "a",
+      "क",
+      "a"
+    ],
+    "sampleSize": 4,
+    "n": 4,
+    "v": 3,
+    "expected": 3.0,
+    "value": 0.75
+  },
+  {
+    "tokens": [
+      "b",
+      "a",
+      "क",
+      "b"
+    ],
+    "sampleSize": 1,
+    "n": 4,
+    "v": 3,
+    "expected": 1.0,
+    "value": 1.0
+  },
+  {
+    "tokens": [
+      "b",
+      "a",
+      "क",
+      "b"
+    ],
+    "sampleSize": 2,
+    "n": 4,
+    "v": 3,
+    "expected": 1.8333333333333333,
+    "value": 0.9166666666666666
+  },
+  {
+    "tokens": [
+      "b",
+      "a",
+      "क",
+      "b"
+    ],
+    "sampleSize": 3,
+    "n": 4,
+    "v": 3,
+    "expected": 2.5,
+    "value": 0.8333333333333334
+  },
+  {
+    "tokens": [
+      "b",
+      "a",
+      "क",
+      "b"
+    ],
+    "sampleSize": 4,
+    "n": 4,
+    "v": 3,
+    "expected": 3.0,
+    "value": 0.75
+  },
+  {
+    "tokens": [
+      "b",
+      "a",
+      "क",
+      "क"
+    ],
+    "sampleSize": 1,
+    "n": 4,
+    "v": 3,
+    "expected": 1.0,
+    "value": 1.0
+  },
+  {
+    "tokens": [
+      "b",
+      "a",
+      "क",
+      "क"
+    ],
+    "sampleSize": 2,
+    "n": 4,
+    "v": 3,
+    "expected": 1.8333333333333333,
+    "value": 0.9166666666666666
+  },
+  {
+    "tokens": [
+      "b",
+      "a",
+      "क",
+      "क"
+    ],
+    "sampleSize": 3,
+    "n": 4,
+    "v": 3,
+    "expected": 2.5,
+    "value": 0.8333333333333334
+  },
+  {
+    "tokens": [
+      "b",
+      "a",
+      "क",
+      "क"
+    ],
+    "sampleSize": 4,
+    "n": 4,
+    "v": 3,
+    "expected": 3.0,
+    "value": 0.75
+  },
+  {
+    "tokens": [
+      "b",
+      "b",
+      "a",
+      "a"
+    ],
+    "sampleSize": 1,
+    "n": 4,
+    "v": 2,
+    "expected": 1.0,
+    "value": 1.0
+  },
+  {
+    "tokens": [
+      "b",
+      "b",
+      "a",
+      "a"
+    ],
+    "sampleSize": 2,
+    "n": 4,
+    "v": 2,
+    "expected": 1.6666666666666667,
+    "value": 0.8333333333333334
+  },
+  {
+    "tokens": [
+      "b",
+      "b",
+      "a",
+      "a"
+    ],
+    "sampleSize": 3,
+    "n": 4,
+    "v": 2,
+    "expected": 2.0,
+    "value": 0.6666666666666666
+  },
+  {
+    "tokens": [
+      "b",
+      "b",
+      "a",
+      "a"
+    ],
+    "sampleSize": 4,
+    "n": 4,
+    "v": 2,
+    "expected": 2.0,
+    "value": 0.5
+  },
+  {
+    "tokens": [
+      "b",
+      "b",
+      "a",
+      "b"
+    ],
+    "sampleSize": 1,
+    "n": 4,
+    "v": 2,
+    "expected": 1.0,
+    "value": 1.0
+  },
+  {
+    "tokens": [
+      "b",
+      "b",
+      "a",
+      "b"
+    ],
+    "sampleSize": 2,
+    "n": 4,
+    "v": 2,
+    "expected": 1.5,
+    "value": 0.75
+  },
+  {
+    "tokens": [
+      "b",
+      "b",
+      "a",
+      "b"
+    ],
+    "sampleSize": 3,
+    "n": 4,
+    "v": 2,
+    "expected": 1.75,
+    "value": 0.5833333333333334
+  },
+  {
+    "tokens": [
+      "b",
+      "b",
+      "a",
+      "b"
+    ],
+    "sampleSize": 4,
+    "n": 4,
+    "v": 2,
+    "expected": 2.0,
+    "value": 0.5
+  },
+  {
+    "tokens": [
+      "b",
+      "b",
+      "a",
+      "क"
+    ],
+    "sampleSize": 1,
+    "n": 4,
+    "v": 3,
+    "expected": 1.0,
+    "value": 1.0
+  },
+  {
+    "tokens": [
+      "b",
+      "b",
+      "a",
+      "क"
+    ],
+    "sampleSize": 2,
+    "n": 4,
+    "v": 3,
+    "expected": 1.8333333333333333,
+    "value": 0.9166666666666666
+  },
+  {
+    "tokens": [
+      "b",
+      "b",
+      "a",
+      "क"
+    ],
+    "sampleSize": 3,
+    "n": 4,
+    "v": 3,
+    "expected": 2.5,
+    "value": 0.8333333333333334
+  },
+  {
+    "tokens": [
+      "b",
+      "b",
+      "a",
+      "क"
+    ],
+    "sampleSize": 4,
+    "n": 4,
+    "v": 3,
+    "expected": 3.0,
+    "value": 0.75
+  },
+  {
+    "tokens": [
+      "b",
+      "b",
+      "b",
+      "a"
+    ],
+    "sampleSize": 1,
+    "n": 4,
+    "v": 2,
+    "expected": 1.0,
+    "value": 1.0
+  },
+  {
+    "tokens": [
+      "b",
+      "b",
+      "b",
+      "a"
+    ],
+    "sampleSize": 2,
+    "n": 4,
+    "v": 2,
+    "expected": 1.5,
+    "value": 0.75
+  },
+  {
+    "tokens": [
+      "b",
+      "b",
+      "b",
+      "a"
+    ],
+    "sampleSize": 3,
+    "n": 4,
+    "v": 2,
+    "expected": 1.75,
+    "value": 0.5833333333333334
+  },
+  {
+    "tokens": [
+      "b",
+      "b",
+      "b",
+      "a"
+    ],
+    "sampleSize": 4,
+    "n": 4,
+    "v": 2,
+    "expected": 2.0,
+    "value": 0.5
+  },
+  {
+    "tokens": [
+      "b",
+      "b",
+      "b",
+      "b"
+    ],
+    "sampleSize": 1,
+    "n": 4,
+    "v": 1,
+    "expected": 1.0,
+    "value": 1.0
+  },
+  {
+    "tokens": [
+      "b",
+      "b",
+      "b",
+      "b"
+    ],
+    "sampleSize": 2,
+    "n": 4,
+    "v": 1,
+    "expected": 1.0,
+    "value": 0.5
+  },
+  {
+    "tokens": [
+      "b",
+      "b",
+      "b",
+      "b"
+    ],
+    "sampleSize": 3,
+    "n": 4,
+    "v": 1,
+    "expected": 1.0,
+    "value": 0.3333333333333333
+  },
+  {
+    "tokens": [
+      "b",
+      "b",
+      "b",
+      "b"
+    ],
+    "sampleSize": 4,
+    "n": 4,
+    "v": 1,
+    "expected": 1.0,
+    "value": 0.25
+  },
+  {
+    "tokens": [
+      "b",
+      "b",
+      "b",
+      "क"
+    ],
+    "sampleSize": 1,
+    "n": 4,
+    "v": 2,
+    "expected": 1.0,
+    "value": 1.0
+  },
+  {
+    "tokens": [
+      "b",
+      "b",
+      "b",
+      "क"
+    ],
+    "sampleSize": 2,
+    "n": 4,
+    "v": 2,
+    "expected": 1.5,
+    "value": 0.75
+  },
+  {
+    "tokens": [
+      "b",
+      "b",
+      "b",
+      "क"
+    ],
+    "sampleSize": 3,
+    "n": 4,
+    "v": 2,
+    "expected": 1.75,
+    "value": 0.5833333333333334
+  },
+  {
+    "tokens": [
+      "b",
+      "b",
+      "b",
+      "क"
+    ],
+    "sampleSize": 4,
+    "n": 4,
+    "v": 2,
+    "expected": 2.0,
+    "value": 0.5
+  },
+  {
+    "tokens": [
+      "b",
+      "b",
+      "क",
+      "a"
+    ],
+    "sampleSize": 1,
+    "n": 4,
+    "v": 3,
+    "expected": 1.0,
+    "value": 1.0
+  },
+  {
+    "tokens": [
+      "b",
+      "b",
+      "क",
+      "a"
+    ],
+    "sampleSize": 2,
+    "n": 4,
+    "v": 3,
+    "expected": 1.8333333333333333,
+    "value": 0.9166666666666666
+  },
+  {
+    "tokens": [
+      "b",
+      "b",
+      "क",
+      "a"
+    ],
+    "sampleSize": 3,
+    "n": 4,
+    "v": 3,
+    "expected": 2.5,
+    "value": 0.8333333333333334
+  },
+  {
+    "tokens": [
+      "b",
+      "b",
+      "क",
+      "a"
+    ],
+    "sampleSize": 4,
+    "n": 4,
+    "v": 3,
+    "expected": 3.0,
+    "value": 0.75
+  },
+  {
+    "tokens": [
+      "b",
+      "b",
+      "क",
+      "b"
+    ],
+    "sampleSize": 1,
+    "n": 4,
+    "v": 2,
+    "expected": 1.0,
+    "value": 1.0
+  },
+  {
+    "tokens": [
+      "b",
+      "b",
+      "क",
+      "b"
+    ],
+    "sampleSize": 2,
+    "n": 4,
+    "v": 2,
+    "expected": 1.5,
+    "value": 0.75
+  },
+  {
+    "tokens": [
+      "b",
+      "b",
+      "क",
+      "b"
+    ],
+    "sampleSize": 3,
+    "n": 4,
+    "v": 2,
+    "expected": 1.75,
+    "value": 0.5833333333333334
+  },
+  {
+    "tokens": [
+      "b",
+      "b",
+      "क",
+      "b"
+    ],
+    "sampleSize": 4,
+    "n": 4,
+    "v": 2,
+    "expected": 2.0,
+    "value": 0.5
+  },
+  {
+    "tokens": [
+      "b",
+      "b",
+      "क",
+      "क"
+    ],
+    "sampleSize": 1,
+    "n": 4,
+    "v": 2,
+    "expected": 1.0,
+    "value": 1.0
+  },
+  {
+    "tokens": [
+      "b",
+      "b",
+      "क",
+      "क"
+    ],
+    "sampleSize": 2,
+    "n": 4,
+    "v": 2,
+    "expected": 1.6666666666666667,
+    "value": 0.8333333333333334
+  },
+  {
+    "tokens": [
+      "b",
+      "b",
+      "क",
+      "क"
+    ],
+    "sampleSize": 3,
+    "n": 4,
+    "v": 2,
+    "expected": 2.0,
+    "value": 0.6666666666666666
+  },
+  {
+    "tokens": [
+      "b",
+      "b",
+      "क",
+      "क"
+    ],
+    "sampleSize": 4,
+    "n": 4,
+    "v": 2,
+    "expected": 2.0,
+    "value": 0.5
+  },
+  {
+    "tokens": [
+      "b",
+      "क",
+      "a",
+      "a"
+    ],
+    "sampleSize": 1,
+    "n": 4,
+    "v": 3,
+    "expected": 1.0,
+    "value": 1.0
+  },
+  {
+    "tokens": [
+      "b",
+      "क",
+      "a",
+      "a"
+    ],
+    "sampleSize": 2,
+    "n": 4,
+    "v": 3,
+    "expected": 1.8333333333333333,
+    "value": 0.9166666666666666
+  },
+  {
+    "tokens": [
+      "b",
+      "क",
+      "a",
+      "a"
+    ],
+    "sampleSize": 3,
+    "n": 4,
+    "v": 3,
+    "expected": 2.5,
+    "value": 0.8333333333333334
+  },
+  {
+    "tokens": [
+      "b",
+      "क",
+      "a",
+      "a"
+    ],
+    "sampleSize": 4,
+    "n": 4,
+    "v": 3,
+    "expected": 3.0,
+    "value": 0.75
+  },
+  {
+    "tokens": [
+      "b",
+      "क",
+      "a",
+      "b"
+    ],
+    "sampleSize": 1,
+    "n": 4,
+    "v": 3,
+    "expected": 1.0,
+    "value": 1.0
+  },
+  {
+    "tokens": [
+      "b",
+      "क",
+      "a",
+      "b"
+    ],
+    "sampleSize": 2,
+    "n": 4,
+    "v": 3,
+    "expected": 1.8333333333333333,
+    "value": 0.9166666666666666
+  },
+  {
+    "tokens": [
+      "b",
+      "क",
+      "a",
+      "b"
+    ],
+    "sampleSize": 3,
+    "n": 4,
+    "v": 3,
+    "expected": 2.5,
+    "value": 0.8333333333333334
+  },
+  {
+    "tokens": [
+      "b",
+      "क",
+      "a",
+      "b"
+    ],
+    "sampleSize": 4,
+    "n": 4,
+    "v": 3,
+    "expected": 3.0,
+    "value": 0.75
+  },
+  {
+    "tokens": [
+      "b",
+      "क",
+      "a",
+      "क"
+    ],
+    "sampleSize": 1,
+    "n": 4,
+    "v": 3,
+    "expected": 1.0,
+    "value": 1.0
+  },
+  {
+    "tokens": [
+      "b",
+      "क",
+      "a",
+      "क"
+    ],
+    "sampleSize": 2,
+    "n": 4,
+    "v": 3,
+    "expected": 1.8333333333333333,
+    "value": 0.9166666666666666
+  },
+  {
+    "tokens": [
+      "b",
+      "क",
+      "a",
+      "क"
+    ],
+    "sampleSize": 3,
+    "n": 4,
+    "v": 3,
+    "expected": 2.5,
+    "value": 0.8333333333333334
+  },
+  {
+    "tokens": [
+      "b",
+      "क",
+      "a",
+      "क"
+    ],
+    "sampleSize": 4,
+    "n": 4,
+    "v": 3,
+    "expected": 3.0,
+    "value": 0.75
+  },
+  {
+    "tokens": [
+      "b",
+      "क",
+      "b",
+      "a"
+    ],
+    "sampleSize": 1,
+    "n": 4,
+    "v": 3,
+    "expected": 1.0,
+    "value": 1.0
+  },
+  {
+    "tokens": [
+      "b",
+      "क",
+      "b",
+      "a"
+    ],
+    "sampleSize": 2,
+    "n": 4,
+    "v": 3,
+    "expected": 1.8333333333333333,
+    "value": 0.9166666666666666
+  },
+  {
+    "tokens": [
+      "b",
+      "क",
+      "b",
+      "a"
+    ],
+    "sampleSize": 3,
+    "n": 4,
+    "v": 3,
+    "expected": 2.5,
+    "value": 0.8333333333333334
+  },
+  {
+    "tokens": [
+      "b",
+      "क",
+      "b",
+      "a"
+    ],
+    "sampleSize": 4,
+    "n": 4,
+    "v": 3,
+    "expected": 3.0,
+    "value": 0.75
+  },
+  {
+    "tokens": [
+      "b",
+      "क",
+      "b",
+      "b"
+    ],
+    "sampleSize": 1,
+    "n": 4,
+    "v": 2,
+    "expected": 1.0,
+    "value": 1.0
+  },
+  {
+    "tokens": [
+      "b",
+      "क",
+      "b",
+      "b"
+    ],
+    "sampleSize": 2,
+    "n": 4,
+    "v": 2,
+    "expected": 1.5,
+    "value": 0.75
+  },
+  {
+    "tokens": [
+      "b",
+      "क",
+      "b",
+      "b"
+    ],
+    "sampleSize": 3,
+    "n": 4,
+    "v": 2,
+    "expected": 1.75,
+    "value": 0.5833333333333334
+  },
+  {
+    "tokens": [
+      "b",
+      "क",
+      "b",
+      "b"
+    ],
+    "sampleSize": 4,
+    "n": 4,
+    "v": 2,
+    "expected": 2.0,
+    "value": 0.5
+  },
+  {
+    "tokens": [
+      "b",
+      "क",
+      "b",
+      "क"
+    ],
+    "sampleSize": 1,
+    "n": 4,
+    "v": 2,
+    "expected": 1.0,
+    "value": 1.0
+  },
+  {
+    "tokens": [
+      "b",
+      "क",
+      "b",
+      "क"
+    ],
+    "sampleSize": 2,
+    "n": 4,
+    "v": 2,
+    "expected": 1.6666666666666667,
+    "value": 0.8333333333333334
+  },
+  {
+    "tokens": [
+      "b",
+      "क",
+      "b",
+      "क"
+    ],
+    "sampleSize": 3,
+    "n": 4,
+    "v": 2,
+    "expected": 2.0,
+    "value": 0.6666666666666666
+  },
+  {
+    "tokens": [
+      "b",
+      "क",
+      "b",
+      "क"
+    ],
+    "sampleSize": 4,
+    "n": 4,
+    "v": 2,
+    "expected": 2.0,
+    "value": 0.5
+  },
+  {
+    "tokens": [
+      "b",
+      "क",
+      "क",
+      "a"
+    ],
+    "sampleSize": 1,
+    "n": 4,
+    "v": 3,
+    "expected": 1.0,
+    "value": 1.0
+  },
+  {
+    "tokens": [
+      "b",
+      "क",
+      "क",
+      "a"
+    ],
+    "sampleSize": 2,
+    "n": 4,
+    "v": 3,
+    "expected": 1.8333333333333333,
+    "value": 0.9166666666666666
+  },
+  {
+    "tokens": [
+      "b",
+      "क",
+      "क",
+      "a"
+    ],
+    "sampleSize": 3,
+    "n": 4,
+    "v": 3,
+    "expected": 2.5,
+    "value": 0.8333333333333334
+  },
+  {
+    "tokens": [
+      "b",
+      "क",
+      "क",
+      "a"
+    ],
+    "sampleSize": 4,
+    "n": 4,
+    "v": 3,
+    "expected": 3.0,
+    "value": 0.75
+  },
+  {
+    "tokens": [
+      "b",
+      "क",
+      "क",
+      "b"
+    ],
+    "sampleSize": 1,
+    "n": 4,
+    "v": 2,
+    "expected": 1.0,
+    "value": 1.0
+  },
+  {
+    "tokens": [
+      "b",
+      "क",
+      "क",
+      "b"
+    ],
+    "sampleSize": 2,
+    "n": 4,
+    "v": 2,
+    "expected": 1.6666666666666667,
+    "value": 0.8333333333333334
+  },
+  {
+    "tokens": [
+      "b",
+      "क",
+      "क",
+      "b"
+    ],
+    "sampleSize": 3,
+    "n": 4,
+    "v": 2,
+    "expected": 2.0,
+    "value": 0.6666666666666666
+  },
+  {
+    "tokens": [
+      "b",
+      "क",
+      "क",
+      "b"
+    ],
+    "sampleSize": 4,
+    "n": 4,
+    "v": 2,
+    "expected": 2.0,
+    "value": 0.5
+  },
+  {
+    "tokens": [
+      "b",
+      "क",
+      "क",
+      "क"
+    ],
+    "sampleSize": 1,
+    "n": 4,
+    "v": 2,
+    "expected": 1.0,
+    "value": 1.0
+  },
+  {
+    "tokens": [
+      "b",
+      "क",
+      "क",
+      "क"
+    ],
+    "sampleSize": 2,
+    "n": 4,
+    "v": 2,
+    "expected": 1.5,
+    "value": 0.75
+  },
+  {
+    "tokens": [
+      "b",
+      "क",
+      "क",
+      "क"
+    ],
+    "sampleSize": 3,
+    "n": 4,
+    "v": 2,
+    "expected": 1.75,
+    "value": 0.5833333333333334
+  },
+  {
+    "tokens": [
+      "b",
+      "क",
+      "क",
+      "क"
+    ],
+    "sampleSize": 4,
+    "n": 4,
+    "v": 2,
+    "expected": 2.0,
+    "value": 0.5
+  },
+  {
+    "tokens": [
+      "क",
+      "a",
+      "a",
+      "a"
+    ],
+    "sampleSize": 1,
+    "n": 4,
+    "v": 2,
+    "expected": 1.0,
+    "value": 1.0
+  },
+  {
+    "tokens": [
+      "क",
+      "a",
+      "a",
+      "a"
+    ],
+    "sampleSize": 2,
+    "n": 4,
+    "v": 2,
+    "expected": 1.5,
+    "value": 0.75
+  },
+  {
+    "tokens": [
+      "क",
+      "a",
+      "a",
+      "a"
+    ],
+    "sampleSize": 3,
+    "n": 4,
+    "v": 2,
+    "expected": 1.75,
+    "value": 0.5833333333333334
+  },
+  {
+    "tokens": [
+      "क",
+      "a",
+      "a",
+      "a"
+    ],
+    "sampleSize": 4,
+    "n": 4,
+    "v": 2,
+    "expected": 2.0,
+    "value": 0.5
+  },
+  {
+    "tokens": [
+      "क",
+      "a",
+      "a",
+      "b"
+    ],
+    "sampleSize": 1,
+    "n": 4,
+    "v": 3,
+    "expected": 1.0,
+    "value": 1.0
+  },
+  {
+    "tokens": [
+      "क",
+      "a",
+      "a",
+      "b"
+    ],
+    "sampleSize": 2,
+    "n": 4,
+    "v": 3,
+    "expected": 1.8333333333333333,
+    "value": 0.9166666666666666
+  },
+  {
+    "tokens": [
+      "क",
+      "a",
+      "a",
+      "b"
+    ],
+    "sampleSize": 3,
+    "n": 4,
+    "v": 3,
+    "expected": 2.5,
+    "value": 0.8333333333333334
+  },
+  {
+    "tokens": [
+      "क",
+      "a",
+      "a",
+      "b"
+    ],
+    "sampleSize": 4,
+    "n": 4,
+    "v": 3,
+    "expected": 3.0,
+    "value": 0.75
+  },
+  {
+    "tokens": [
+      "क",
+      "a",
+      "a",
+      "क"
+    ],
+    "sampleSize": 1,
+    "n": 4,
+    "v": 2,
+    "expected": 1.0,
+    "value": 1.0
+  },
+  {
+    "tokens": [
+      "क",
+      "a",
+      "a",
+      "क"
+    ],
+    "sampleSize": 2,
+    "n": 4,
+    "v": 2,
+    "expected": 1.6666666666666667,
+    "value": 0.8333333333333334
+  },
+  {
+    "tokens": [
+      "क",
+      "a",
+      "a",
+      "क"
+    ],
+    "sampleSize": 3,
+    "n": 4,
+    "v": 2,
+    "expected": 2.0,
+    "value": 0.6666666666666666
+  },
+  {
+    "tokens": [
+      "क",
+      "a",
+      "a",
+      "क"
+    ],
+    "sampleSize": 4,
+    "n": 4,
+    "v": 2,
+    "expected": 2.0,
+    "value": 0.5
+  },
+  {
+    "tokens": [
+      "क",
+      "a",
+      "b",
+      "a"
+    ],
+    "sampleSize": 1,
+    "n": 4,
+    "v": 3,
+    "expected": 1.0,
+    "value": 1.0
+  },
+  {
+    "tokens": [
+      "क",
+      "a",
+      "b",
+      "a"
+    ],
+    "sampleSize": 2,
+    "n": 4,
+    "v": 3,
+    "expected": 1.8333333333333333,
+    "value": 0.9166666666666666
+  },
+  {
+    "tokens": [
+      "क",
+      "a",
+      "b",
+      "a"
+    ],
+    "sampleSize": 3,
+    "n": 4,
+    "v": 3,
+    "expected": 2.5,
+    "value": 0.8333333333333334
+  },
+  {
+    "tokens": [
+      "क",
+      "a",
+      "b",
+      "a"
+    ],
+    "sampleSize": 4,
+    "n": 4,
+    "v": 3,
+    "expected": 3.0,
+    "value": 0.75
+  },
+  {
+    "tokens": [
+      "क",
+      "a",
+      "b",
+      "b"
+    ],
+    "sampleSize": 1,
+    "n": 4,
+    "v": 3,
+    "expected": 1.0,
+    "value": 1.0
+  },
+  {
+    "tokens": [
+      "क",
+      "a",
+      "b",
+      "b"
+    ],
+    "sampleSize": 2,
+    "n": 4,
+    "v": 3,
+    "expected": 1.8333333333333333,
+    "value": 0.9166666666666666
+  },
+  {
+    "tokens": [
+      "क",
+      "a",
+      "b",
+      "b"
+    ],
+    "sampleSize": 3,
+    "n": 4,
+    "v": 3,
+    "expected": 2.5,
+    "value": 0.8333333333333334
+  },
+  {
+    "tokens": [
+      "क",
+      "a",
+      "b",
+      "b"
+    ],
+    "sampleSize": 4,
+    "n": 4,
+    "v": 3,
+    "expected": 3.0,
+    "value": 0.75
+  },
+  {
+    "tokens": [
+      "क",
+      "a",
+      "b",
+      "क"
+    ],
+    "sampleSize": 1,
+    "n": 4,
+    "v": 3,
+    "expected": 1.0,
+    "value": 1.0
+  },
+  {
+    "tokens": [
+      "क",
+      "a",
+      "b",
+      "क"
+    ],
+    "sampleSize": 2,
+    "n": 4,
+    "v": 3,
+    "expected": 1.8333333333333333,
+    "value": 0.9166666666666666
+  },
+  {
+    "tokens": [
+      "क",
+      "a",
+      "b",
+      "क"
+    ],
+    "sampleSize": 3,
+    "n": 4,
+    "v": 3,
+    "expected": 2.5,
+    "value": 0.8333333333333334
+  },
+  {
+    "tokens": [
+      "क",
+      "a",
+      "b",
+      "क"
+    ],
+    "sampleSize": 4,
+    "n": 4,
+    "v": 3,
+    "expected": 3.0,
+    "value": 0.75
+  },
+  {
+    "tokens": [
+      "क",
+      "a",
+      "क",
+      "a"
+    ],
+    "sampleSize": 1,
+    "n": 4,
+    "v": 2,
+    "expected": 1.0,
+    "value": 1.0
+  },
+  {
+    "tokens": [
+      "क",
+      "a",
+      "क",
+      "a"
+    ],
+    "sampleSize": 2,
+    "n": 4,
+    "v": 2,
+    "expected": 1.6666666666666667,
+    "value": 0.8333333333333334
+  },
+  {
+    "tokens": [
+      "क",
+      "a",
+      "क",
+      "a"
+    ],
+    "sampleSize": 3,
+    "n": 4,
+    "v": 2,
+    "expected": 2.0,
+    "value": 0.6666666666666666
+  },
+  {
+    "tokens": [
+      "क",
+      "a",
+      "क",
+      "a"
+    ],
+    "sampleSize": 4,
+    "n": 4,
+    "v": 2,
+    "expected": 2.0,
+    "value": 0.5
+  },
+  {
+    "tokens": [
+      "क",
+      "a",
+      "क",
+      "b"
+    ],
+    "sampleSize": 1,
+    "n": 4,
+    "v": 3,
+    "expected": 1.0,
+    "value": 1.0
+  },
+  {
+    "tokens": [
+      "क",
+      "a",
+      "क",
+      "b"
+    ],
+    "sampleSize": 2,
+    "n": 4,
+    "v": 3,
+    "expected": 1.8333333333333333,
+    "value": 0.9166666666666666
+  },
+  {
+    "tokens": [
+      "क",
+      "a",
+      "क",
+      "b"
+    ],
+    "sampleSize": 3,
+    "n": 4,
+    "v": 3,
+    "expected": 2.5,
+    "value": 0.8333333333333334
+  },
+  {
+    "tokens": [
+      "क",
+      "a",
+      "क",
+      "b"
+    ],
+    "sampleSize": 4,
+    "n": 4,
+    "v": 3,
+    "expected": 3.0,
+    "value": 0.75
+  },
+  {
+    "tokens": [
+      "क",
+      "a",
+      "क",
+      "क"
+    ],
+    "sampleSize": 1,
+    "n": 4,
+    "v": 2,
+    "expected": 1.0,
+    "value": 1.0
+  },
+  {
+    "tokens": [
+      "क",
+      "a",
+      "क",
+      "क"
+    ],
+    "sampleSize": 2,
+    "n": 4,
+    "v": 2,
+    "expected": 1.5,
+    "value": 0.75
+  },
+  {
+    "tokens": [
+      "क",
+      "a",
+      "क",
+      "क"
+    ],
+    "sampleSize": 3,
+    "n": 4,
+    "v": 2,
+    "expected": 1.75,
+    "value": 0.5833333333333334
+  },
+  {
+    "tokens": [
+      "क",
+      "a",
+      "क",
+      "क"
+    ],
+    "sampleSize": 4,
+    "n": 4,
+    "v": 2,
+    "expected": 2.0,
+    "value": 0.5
+  },
+  {
+    "tokens": [
+      "क",
+      "b",
+      "a",
+      "a"
+    ],
+    "sampleSize": 1,
+    "n": 4,
+    "v": 3,
+    "expected": 1.0,
+    "value": 1.0
+  },
+  {
+    "tokens": [
+      "क",
+      "b",
+      "a",
+      "a"
+    ],
+    "sampleSize": 2,
+    "n": 4,
+    "v": 3,
+    "expected": 1.8333333333333333,
+    "value": 0.9166666666666666
+  },
+  {
+    "tokens": [
+      "क",
+      "b",
+      "a",
+      "a"
+    ],
+    "sampleSize": 3,
+    "n": 4,
+    "v": 3,
+    "expected": 2.5,
+    "value": 0.8333333333333334
+  },
+  {
+    "tokens": [
+      "क",
+      "b",
+      "a",
+      "a"
+    ],
+    "sampleSize": 4,
+    "n": 4,
+    "v": 3,
+    "expected": 3.0,
+    "value": 0.75
+  },
+  {
+    "tokens": [
+      "क",
+      "b",
+      "a",
+      "b"
+    ],
+    "sampleSize": 1,
+    "n": 4,
+    "v": 3,
+    "expected": 1.0,
+    "value": 1.0
+  },
+  {
+    "tokens": [
+      "क",
+      "b",
+      "a",
+      "b"
+    ],
+    "sampleSize": 2,
+    "n": 4,
+    "v": 3,
+    "expected": 1.8333333333333333,
+    "value": 0.9166666666666666
+  },
+  {
+    "tokens": [
+      "क",
+      "b",
+      "a",
+      "b"
+    ],
+    "sampleSize": 3,
+    "n": 4,
+    "v": 3,
+    "expected": 2.5,
+    "value": 0.8333333333333334
+  },
+  {
+    "tokens": [
+      "क",
+      "b",
+      "a",
+      "b"
+    ],
+    "sampleSize": 4,
+    "n": 4,
+    "v": 3,
+    "expected": 3.0,
+    "value": 0.75
+  },
+  {
+    "tokens": [
+      "क",
+      "b",
+      "a",
+      "क"
+    ],
+    "sampleSize": 1,
+    "n": 4,
+    "v": 3,
+    "expected": 1.0,
+    "value": 1.0
+  },
+  {
+    "tokens": [
+      "क",
+      "b",
+      "a",
+      "क"
+    ],
+    "sampleSize": 2,
+    "n": 4,
+    "v": 3,
+    "expected": 1.8333333333333333,
+    "value": 0.9166666666666666
+  },
+  {
+    "tokens": [
+      "क",
+      "b",
+      "a",
+      "क"
+    ],
+    "sampleSize": 3,
+    "n": 4,
+    "v": 3,
+    "expected": 2.5,
+    "value": 0.8333333333333334
+  },
+  {
+    "tokens": [
+      "क",
+      "b",
+      "a",
+      "क"
+    ],
+    "sampleSize": 4,
+    "n": 4,
+    "v": 3,
+    "expected": 3.0,
+    "value": 0.75
+  },
+  {
+    "tokens": [
+      "क",
+      "b",
+      "b",
+      "a"
+    ],
+    "sampleSize": 1,
+    "n": 4,
+    "v": 3,
+    "expected": 1.0,
+    "value": 1.0
+  },
+  {
+    "tokens": [
+      "क",
+      "b",
+      "b",
+      "a"
+    ],
+    "sampleSize": 2,
+    "n": 4,
+    "v": 3,
+    "expected": 1.8333333333333333,
+    "value": 0.9166666666666666
+  },
+  {
+    "tokens": [
+      "क",
+      "b",
+      "b",
+      "a"
+    ],
+    "sampleSize": 3,
+    "n": 4,
+    "v": 3,
+    "expected": 2.5,
+    "value": 0.8333333333333334
+  },
+  {
+    "tokens": [
+      "क",
+      "b",
+      "b",
+      "a"
+    ],
+    "sampleSize": 4,
+    "n": 4,
+    "v": 3,
+    "expected": 3.0,
+    "value": 0.75
+  },
+  {
+    "tokens": [
+      "क",
+      "b",
+      "b",
+      "b"
+    ],
+    "sampleSize": 1,
+    "n": 4,
+    "v": 2,
+    "expected": 1.0,
+    "value": 1.0
+  },
+  {
+    "tokens": [
+      "क",
+      "b",
+      "b",
+      "b"
+    ],
+    "sampleSize": 2,
+    "n": 4,
+    "v": 2,
+    "expected": 1.5,
+    "value": 0.75
+  },
+  {
+    "tokens": [
+      "क",
+      "b",
+      "b",
+      "b"
+    ],
+    "sampleSize": 3,
+    "n": 4,
+    "v": 2,
+    "expected": 1.75,
+    "value": 0.5833333333333334
+  },
+  {
+    "tokens": [
+      "क",
+      "b",
+      "b",
+      "b"
+    ],
+    "sampleSize": 4,
+    "n": 4,
+    "v": 2,
+    "expected": 2.0,
+    "value": 0.5
+  },
+  {
+    "tokens": [
+      "क",
+      "b",
+      "b",
+      "क"
+    ],
+    "sampleSize": 1,
+    "n": 4,
+    "v": 2,
+    "expected": 1.0,
+    "value": 1.0
+  },
+  {
+    "tokens": [
+      "क",
+      "b",
+      "b",
+      "क"
+    ],
+    "sampleSize": 2,
+    "n": 4,
+    "v": 2,
+    "expected": 1.6666666666666667,
+    "value": 0.8333333333333334
+  },
+  {
+    "tokens": [
+      "क",
+      "b",
+      "b",
+      "क"
+    ],
+    "sampleSize": 3,
+    "n": 4,
+    "v": 2,
+    "expected": 2.0,
+    "value": 0.6666666666666666
+  },
+  {
+    "tokens": [
+      "क",
+      "b",
+      "b",
+      "क"
+    ],
+    "sampleSize": 4,
+    "n": 4,
+    "v": 2,
+    "expected": 2.0,
+    "value": 0.5
+  },
+  {
+    "tokens": [
+      "क",
+      "b",
+      "क",
+      "a"
+    ],
+    "sampleSize": 1,
+    "n": 4,
+    "v": 3,
+    "expected": 1.0,
+    "value": 1.0
+  },
+  {
+    "tokens": [
+      "क",
+      "b",
+      "क",
+      "a"
+    ],
+    "sampleSize": 2,
+    "n": 4,
+    "v": 3,
+    "expected": 1.8333333333333333,
+    "value": 0.9166666666666666
+  },
+  {
+    "tokens": [
+      "क",
+      "b",
+      "क",
+      "a"
+    ],
+    "sampleSize": 3,
+    "n": 4,
+    "v": 3,
+    "expected": 2.5,
+    "value": 0.8333333333333334
+  },
+  {
+    "tokens": [
+      "क",
+      "b",
+      "क",
+      "a"
+    ],
+    "sampleSize": 4,
+    "n": 4,
+    "v": 3,
+    "expected": 3.0,
+    "value": 0.75
+  },
+  {
+    "tokens": [
+      "क",
+      "b",
+      "क",
+      "b"
+    ],
+    "sampleSize": 1,
+    "n": 4,
+    "v": 2,
+    "expected": 1.0,
+    "value": 1.0
+  },
+  {
+    "tokens": [
+      "क",
+      "b",
+      "क",
+      "b"
+    ],
+    "sampleSize": 2,
+    "n": 4,
+    "v": 2,
+    "expected": 1.6666666666666667,
+    "value": 0.8333333333333334
+  },
+  {
+    "tokens": [
+      "क",
+      "b",
+      "क",
+      "b"
+    ],
+    "sampleSize": 3,
+    "n": 4,
+    "v": 2,
+    "expected": 2.0,
+    "value": 0.6666666666666666
+  },
+  {
+    "tokens": [
+      "क",
+      "b",
+      "क",
+      "b"
+    ],
+    "sampleSize": 4,
+    "n": 4,
+    "v": 2,
+    "expected": 2.0,
+    "value": 0.5
+  },
+  {
+    "tokens": [
+      "क",
+      "b",
+      "क",
+      "क"
+    ],
+    "sampleSize": 1,
+    "n": 4,
+    "v": 2,
+    "expected": 1.0,
+    "value": 1.0
+  },
+  {
+    "tokens": [
+      "क",
+      "b",
+      "क",
+      "क"
+    ],
+    "sampleSize": 2,
+    "n": 4,
+    "v": 2,
+    "expected": 1.5,
+    "value": 0.75
+  },
+  {
+    "tokens": [
+      "क",
+      "b",
+      "क",
+      "क"
+    ],
+    "sampleSize": 3,
+    "n": 4,
+    "v": 2,
+    "expected": 1.75,
+    "value": 0.5833333333333334
+  },
+  {
+    "tokens": [
+      "क",
+      "b",
+      "क",
+      "क"
+    ],
+    "sampleSize": 4,
+    "n": 4,
+    "v": 2,
+    "expected": 2.0,
+    "value": 0.5
+  },
+  {
+    "tokens": [
+      "क",
+      "क",
+      "a",
+      "a"
+    ],
+    "sampleSize": 1,
+    "n": 4,
+    "v": 2,
+    "expected": 1.0,
+    "value": 1.0
+  },
+  {
+    "tokens": [
+      "क",
+      "क",
+      "a",
+      "a"
+    ],
+    "sampleSize": 2,
+    "n": 4,
+    "v": 2,
+    "expected": 1.6666666666666667,
+    "value": 0.8333333333333334
+  },
+  {
+    "tokens": [
+      "क",
+      "क",
+      "a",
+      "a"
+    ],
+    "sampleSize": 3,
+    "n": 4,
+    "v": 2,
+    "expected": 2.0,
+    "value": 0.6666666666666666
+  },
+  {
+    "tokens": [
+      "क",
+      "क",
+      "a",
+      "a"
+    ],
+    "sampleSize": 4,
+    "n": 4,
+    "v": 2,
+    "expected": 2.0,
+    "value": 0.5
+  },
+  {
+    "tokens": [
+      "क",
+      "क",
+      "a",
+      "b"
+    ],
+    "sampleSize": 1,
+    "n": 4,
+    "v": 3,
+    "expected": 1.0,
+    "value": 1.0
+  },
+  {
+    "tokens": [
+      "क",
+      "क",
+      "a",
+      "b"
+    ],
+    "sampleSize": 2,
+    "n": 4,
+    "v": 3,
+    "expected": 1.8333333333333333,
+    "value": 0.9166666666666666
+  },
+  {
+    "tokens": [
+      "क",
+      "क",
+      "a",
+      "b"
+    ],
+    "sampleSize": 3,
+    "n": 4,
+    "v": 3,
+    "expected": 2.5,
+    "value": 0.8333333333333334
+  },
+  {
+    "tokens": [
+      "क",
+      "क",
+      "a",
+      "b"
+    ],
+    "sampleSize": 4,
+    "n": 4,
+    "v": 3,
+    "expected": 3.0,
+    "value": 0.75
+  },
+  {
+    "tokens": [
+      "क",
+      "क",
+      "a",
+      "क"
+    ],
+    "sampleSize": 1,
+    "n": 4,
+    "v": 2,
+    "expected": 1.0,
+    "value": 1.0
+  },
+  {
+    "tokens": [
+      "क",
+      "क",
+      "a",
+      "क"
+    ],
+    "sampleSize": 2,
+    "n": 4,
+    "v": 2,
+    "expected": 1.5,
+    "value": 0.75
+  },
+  {
+    "tokens": [
+      "क",
+      "क",
+      "a",
+      "क"
+    ],
+    "sampleSize": 3,
+    "n": 4,
+    "v": 2,
+    "expected": 1.75,
+    "value": 0.5833333333333334
+  },
+  {
+    "tokens": [
+      "क",
+      "क",
+      "a",
+      "क"
+    ],
+    "sampleSize": 4,
+    "n": 4,
+    "v": 2,
+    "expected": 2.0,
+    "value": 0.5
+  },
+  {
+    "tokens": [
+      "क",
+      "क",
+      "b",
+      "a"
+    ],
+    "sampleSize": 1,
+    "n": 4,
+    "v": 3,
+    "expected": 1.0,
+    "value": 1.0
+  },
+  {
+    "tokens": [
+      "क",
+      "क",
+      "b",
+      "a"
+    ],
+    "sampleSize": 2,
+    "n": 4,
+    "v": 3,
+    "expected": 1.8333333333333333,
+    "value": 0.9166666666666666
+  },
+  {
+    "tokens": [
+      "क",
+      "क",
+      "b",
+      "a"
+    ],
+    "sampleSize": 3,
+    "n": 4,
+    "v": 3,
+    "expected": 2.5,
+    "value": 0.8333333333333334
+  },
+  {
+    "tokens": [
+      "क",
+      "क",
+      "b",
+      "a"
+    ],
+    "sampleSize": 4,
+    "n": 4,
+    "v": 3,
+    "expected": 3.0,
+    "value": 0.75
+  },
+  {
+    "tokens": [
+      "क",
+      "क",
+      "b",
+      "b"
+    ],
+    "sampleSize": 1,
+    "n": 4,
+    "v": 2,
+    "expected": 1.0,
+    "value": 1.0
+  },
+  {
+    "tokens": [
+      "क",
+      "क",
+      "b",
+      "b"
+    ],
+    "sampleSize": 2,
+    "n": 4,
+    "v": 2,
+    "expected": 1.6666666666666667,
+    "value": 0.8333333333333334
+  },
+  {
+    "tokens": [
+      "क",
+      "क",
+      "b",
+      "b"
+    ],
+    "sampleSize": 3,
+    "n": 4,
+    "v": 2,
+    "expected": 2.0,
+    "value": 0.6666666666666666
+  },
+  {
+    "tokens": [
+      "क",
+      "क",
+      "b",
+      "b"
+    ],
+    "sampleSize": 4,
+    "n": 4,
+    "v": 2,
+    "expected": 2.0,
+    "value": 0.5
+  },
+  {
+    "tokens": [
+      "क",
+      "क",
+      "b",
+      "क"
+    ],
+    "sampleSize": 1,
+    "n": 4,
+    "v": 2,
+    "expected": 1.0,
+    "value": 1.0
+  },
+  {
+    "tokens": [
+      "क",
+      "क",
+      "b",
+      "क"
+    ],
+    "sampleSize": 2,
+    "n": 4,
+    "v": 2,
+    "expected": 1.5,
+    "value": 0.75
+  },
+  {
+    "tokens": [
+      "क",
+      "क",
+      "b",
+      "क"
+    ],
+    "sampleSize": 3,
+    "n": 4,
+    "v": 2,
+    "expected": 1.75,
+    "value": 0.5833333333333334
+  },
+  {
+    "tokens": [
+      "क",
+      "क",
+      "b",
+      "क"
+    ],
+    "sampleSize": 4,
+    "n": 4,
+    "v": 2,
+    "expected": 2.0,
+    "value": 0.5
+  },
+  {
+    "tokens": [
+      "क",
+      "क",
+      "क",
+      "a"
+    ],
+    "sampleSize": 1,
+    "n": 4,
+    "v": 2,
+    "expected": 1.0,
+    "value": 1.0
+  },
+  {
+    "tokens": [
+      "क",
+      "क",
+      "क",
+      "a"
+    ],
+    "sampleSize": 2,
+    "n": 4,
+    "v": 2,
+    "expected": 1.5,
+    "value": 0.75
+  },
+  {
+    "tokens": [
+      "क",
+      "क",
+      "क",
+      "a"
+    ],
+    "sampleSize": 3,
+    "n": 4,
+    "v": 2,
+    "expected": 1.75,
+    "value": 0.5833333333333334
+  },
+  {
+    "tokens": [
+      "क",
+      "क",
+      "क",
+      "a"
+    ],
+    "sampleSize": 4,
+    "n": 4,
+    "v": 2,
+    "expected": 2.0,
+    "value": 0.5
+  },
+  {
+    "tokens": [
+      "क",
+      "क",
+      "क",
+      "b"
+    ],
+    "sampleSize": 1,
+    "n": 4,
+    "v": 2,
+    "expected": 1.0,
+    "value": 1.0
+  },
+  {
+    "tokens": [
+      "क",
+      "क",
+      "क",
+      "b"
+    ],
+    "sampleSize": 2,
+    "n": 4,
+    "v": 2,
+    "expected": 1.5,
+    "value": 0.75
+  },
+  {
+    "tokens": [
+      "क",
+      "क",
+      "क",
+      "b"
+    ],
+    "sampleSize": 3,
+    "n": 4,
+    "v": 2,
+    "expected": 1.75,
+    "value": 0.5833333333333334
+  },
+  {
+    "tokens": [
+      "क",
+      "क",
+      "क",
+      "b"
+    ],
+    "sampleSize": 4,
+    "n": 4,
+    "v": 2,
+    "expected": 2.0,
+    "value": 0.5
+  },
+  {
+    "tokens": [
+      "क",
+      "क",
+      "क",
+      "क"
+    ],
+    "sampleSize": 1,
+    "n": 4,
+    "v": 1,
+    "expected": 1.0,
+    "value": 1.0
+  },
+  {
+    "tokens": [
+      "क",
+      "क",
+      "क",
+      "क"
+    ],
+    "sampleSize": 2,
+    "n": 4,
+    "v": 1,
+    "expected": 1.0,
+    "value": 0.5
+  },
+  {
+    "tokens": [
+      "क",
+      "क",
+      "क",
+      "क"
+    ],
+    "sampleSize": 3,
+    "n": 4,
+    "v": 1,
+    "expected": 1.0,
+    "value": 0.3333333333333333
+  },
+  {
+    "tokens": [
+      "क",
+      "क",
+      "क",
+      "क"
+    ],
+    "sampleSize": 4,
+    "n": 4,
+    "v": 1,
+    "expected": 1.0,
+    "value": 0.25
   }
 ]
