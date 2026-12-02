@@ -51,6 +51,7 @@ use function Lipimala\inspectMovingAverageTtr;
 use function Lipimala\inspectTokenStatistics;
 use function Lipimala\inspectUnicodeScalars;
 use function Lipimala\Metrics\constraintSatisfaction;
+use function Lipimala\Metrics\herdanC;
 use function Lipimala\Metrics\jaccardSimilarity;
 use function Lipimala\Metrics\lengthDispersion;
 use function Lipimala\Metrics\ngramNovelty;
@@ -1481,7 +1482,7 @@ test('jackknife ROUGE-N uses shared vectors', static function (): void {
 test('Herdan C shared examples', static function (): void {
     $cases = json_decode(file_get_contents(__DIR__ . '/herdan.json'), true, 512, JSON_THROW_ON_ERROR);
     foreach ($cases as $case) {
-        $result = \Lipimala\Metrics\herdanC($case['tokens']);
+        $result = herdanC($case['tokens']);
         same($result['tokenCount'], $case['n']);
         same($result['typeCount'], $case['v']);
         same($result['kind'], $case['expected'] === null ? 'unavailable' : 'observed');
@@ -1491,7 +1492,8 @@ test('Herdan C shared examples', static function (): void {
             throw new RuntimeException('Herdan score differs from fixture');
         }
     }
-    throws(static fn(): array => \Lipimala\Metrics\herdanC(['a', 1]));
+
+    throws(static fn(): array => herdanC(['a', 1]));
 });
 
 echo PHP_EOL, "Result: $tests tests passed; $assertions assertions passed.", PHP_EOL;

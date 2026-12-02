@@ -16,8 +16,10 @@ function herdanC(array $tokens): array
         if (! is_string($token)) {
             throw new InvalidArgumentException('Expected an array of strings');
         }
+
         $types['s' . base64_encode($token)] = true;
     }
+
     $n = count($tokens);
     $v = count($types);
     $valid = $n > 1;
