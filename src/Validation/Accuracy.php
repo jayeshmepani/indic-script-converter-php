@@ -36,7 +36,10 @@ function binaryClassificationMetrics(array $expected, array $predicted): array
 
     $expected = array_values($expected);
     $predicted = array_values($predicted);
-    $tp = $fp = $fn = $tn = 0;
+    $tp = 0;
+    $fp = 0;
+    $fn = 0;
+    $tn = 0;
     foreach ($expected as $i => $actual) {
         $guess = $predicted[$i];
         if ($actual === null || $guess === null) { continue; }
