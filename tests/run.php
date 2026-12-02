@@ -50,6 +50,7 @@ use function Lipimala\inspectGraphemes;
 use function Lipimala\inspectMovingAverageTtr;
 use function Lipimala\inspectTokenStatistics;
 use function Lipimala\inspectUnicodeScalars;
+use function Lipimala\Metrics\comparatorNovelty;
 use function Lipimala\Metrics\constraintSatisfaction;
 use function Lipimala\Metrics\cosineSimilarity;
 use function Lipimala\Metrics\hdD;
@@ -1616,6 +1617,26 @@ test('cosine shared examples', static function (): void {
     throws(static fn(): array => cosineSimilarity([1], []));
     throws(static fn(): array => cosineSimilarity([INF], [1]));
     throws(static fn(): array => cosineSimilarity([true], [1]));
+});
+
+test('comparator novelty shared examples', static function (): void {
+    $cases = json_decode(file_get_contents(__DIR__ . '/comparator.json'), true, 512, JSON_THROW_ON_ERROR);
+    foreach ($cases as $case) {
+        $result = comparatorNovelty($case['target'], $case['comparators']);
+        same($result['kind'], $case['kind']);
+        same($result['reason'], $case['reason']);
+        same($result['comparatorCount'], count($case['comparators']));
+        foreach (['maximumSimilarity' => 'maximum', 'rawDistance' => 'raw', 'boundedNovelty' => 'bounded'] as $key => $expected) {
+            if ($case[$expected] === null) {
+                same($result[$key], null);
+            } elseif (abs($result[$key] - $case[$expected]) > 1e-14) {
+                throw new RuntimeException('Comparator differs from fixture');
+            }
+        }
+    }
+
+    throws(static fn(): array => comparatorNovelty([1], [[1, 2]]));
+    throws(static fn(): array => comparatorNovelty([1], [null]));
 });
 
 echo PHP_EOL, "Result: $tests tests passed; $assertions assertions passed.", PHP_EOL;
