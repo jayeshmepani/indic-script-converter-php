@@ -1,0 +1,200 @@
+[
+    {
+        "candidate": ["a", "a"],
+        "reference": ["a", "a", "a"],
+        "n": 1,
+        "result": {
+            "n": 1,
+            "unit": "caller-supplied string",
+            "overlapCount": 2,
+            "candidateNgramCount": 2,
+            "referenceNgramCount": 3,
+            "precision": {
+                "kind": "observed",
+                "value": 1.0,
+                "reason": null,
+                "numerator": 2,
+                "denominator": 2
+            },
+            "recall": {
+                "kind": "observed",
+                "value": 0.6666666666666666,
+                "reason": null,
+                "numerator": 2,
+                "denominator": 3
+            },
+            "f1": {
+                "kind": "observed",
+                "value": 0.8,
+                "reason": null,
+                "numerator": 4,
+                "denominator": 5
+            }
+        }
+    },
+    {
+        "candidate": ["a"],
+        "reference": ["b"],
+        "n": 1,
+        "result": {
+            "n": 1,
+            "unit": "caller-supplied string",
+            "overlapCount": 0,
+            "candidateNgramCount": 1,
+            "referenceNgramCount": 1,
+            "precision": {
+                "kind": "observed",
+                "value": 0.0,
+                "reason": null,
+                "numerator": 0,
+                "denominator": 1
+            },
+            "recall": {
+                "kind": "observed",
+                "value": 0.0,
+                "reason": null,
+                "numerator": 0,
+                "denominator": 1
+            },
+            "f1": {
+                "kind": "observed",
+                "value": 0.0,
+                "reason": null,
+                "numerator": 0,
+                "denominator": 2
+            }
+        }
+    },
+    {
+        "candidate": [],
+        "reference": ["a"],
+        "n": 1,
+        "result": {
+            "n": 1,
+            "unit": "caller-supplied string",
+            "overlapCount": 0,
+            "candidateNgramCount": 0,
+            "referenceNgramCount": 1,
+            "precision": {
+                "kind": "unavailable",
+                "value": null,
+                "reason": "No candidate n-grams available",
+                "numerator": 0,
+                "denominator": 0
+            },
+            "recall": {
+                "kind": "observed",
+                "value": 0.0,
+                "reason": null,
+                "numerator": 0,
+                "denominator": 1
+            },
+            "f1": {
+                "kind": "unavailable",
+                "value": null,
+                "reason": "Precision or recall is unavailable",
+                "numerator": 0,
+                "denominator": 1
+            }
+        }
+    },
+    {
+        "candidate": ["a"],
+        "reference": [],
+        "n": 1,
+        "result": {
+            "n": 1,
+            "unit": "caller-supplied string",
+            "overlapCount": 0,
+            "candidateNgramCount": 1,
+            "referenceNgramCount": 0,
+            "precision": {
+                "kind": "observed",
+                "value": 0.0,
+                "reason": null,
+                "numerator": 0,
+                "denominator": 1
+            },
+            "recall": {
+                "kind": "unavailable",
+                "value": null,
+                "reason": "No reference n-grams available",
+                "numerator": 0,
+                "denominator": 0
+            },
+            "f1": {
+                "kind": "unavailable",
+                "value": null,
+                "reason": "Precision or recall is unavailable",
+                "numerator": 0,
+                "denominator": 1
+            }
+        }
+    },
+    {
+        "candidate": [],
+        "reference": [],
+        "n": 1,
+        "result": {
+            "n": 1,
+            "unit": "caller-supplied string",
+            "overlapCount": 0,
+            "candidateNgramCount": 0,
+            "referenceNgramCount": 0,
+            "precision": {
+                "kind": "unavailable",
+                "value": null,
+                "reason": "No candidate n-grams available",
+                "numerator": 0,
+                "denominator": 0
+            },
+            "recall": {
+                "kind": "unavailable",
+                "value": null,
+                "reason": "No reference n-grams available",
+                "numerator": 0,
+                "denominator": 0
+            },
+            "f1": {
+                "kind": "unavailable",
+                "value": null,
+                "reason": "Precision or recall is unavailable",
+                "numerator": 0,
+                "denominator": 0
+            }
+        }
+    },
+    {
+        "candidate": ["a", "b", "a"],
+        "reference": ["a", "b", "b"],
+        "n": 2,
+        "result": {
+            "n": 2,
+            "unit": "caller-supplied string",
+            "overlapCount": 1,
+            "candidateNgramCount": 2,
+            "referenceNgramCount": 2,
+            "precision": {
+                "kind": "observed",
+                "value": 0.5,
+                "reason": null,
+                "numerator": 1,
+                "denominator": 2
+            },
+            "recall": {
+                "kind": "observed",
+                "value": 0.5,
+                "reason": null,
+                "numerator": 1,
+                "denominator": 2
+            },
+            "f1": {
+                "kind": "observed",
+                "value": 0.5,
+                "reason": null,
+                "numerator": 2,
+                "denominator": 4
+            }
+        }
+    }
+]

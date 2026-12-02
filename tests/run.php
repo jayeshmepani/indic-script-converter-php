@@ -50,6 +50,7 @@ use function Lipimala\inspectGraphemes;
 use function Lipimala\inspectMovingAverageTtr;
 use function Lipimala\inspectTokenStatistics;
 use function Lipimala\inspectUnicodeScalars;
+use function Lipimala\Metrics\rougeNScores;
 use function Lipimala\Metrics\constraintSatisfaction;
 use function Lipimala\Metrics\jaccardSimilarity;
 use function Lipimala\Metrics\lengthDispersion;
@@ -1407,6 +1408,21 @@ test('ROUGE-N uses shared vectors', static function (): void {
 
     throws(static fn(): array => rougeN([], [], 0));
     throws(static fn(): array => rougeN([1], [], 1));
+});
+
+test('ROUGE-N scores use shared vectors', static function (): void {
+    $cases = json_decode(file_get_contents(__DIR__ . '/rouge-n-scores.json'), true, 512, JSON_THROW_ON_ERROR);
+    foreach ($cases as $case) {
+        $expected = $case['result'];
+        foreach (['precision', 'recall', 'f1'] as $key) {
+            if ($expected[$key]['value'] !== null) { $expected[$key]['value'] = (float) $expected[$key]['value']; }
+        }
+
+        same(rougeNScores($case['candidate'], $case['reference'], $case['n']), $expected);
+    }
+
+    throws(static fn (): array => rougeNScores([], [], 0));
+    throws(static fn (): array => rougeNScores([1], [], 1));
 });
 
 echo PHP_EOL, "Result: $tests tests passed; $assertions assertions passed.", PHP_EOL;

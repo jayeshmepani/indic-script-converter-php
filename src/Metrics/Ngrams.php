@@ -149,3 +149,37 @@ function rouge_n(array $candidate, array $reference, int $n): array
 {
     return rougeN($candidate, $reference, $n);
 }
+
+/**
+ * Single-reference clipped n-gram precision, recall and F1.
+ *
+ * @param list<string> $candidate
+ * @param list<string> $reference
+ *
+ * @return array<string, mixed>
+ */
+function rougeNScores(array $candidate, array $reference, int $n): array
+{
+    $base = rougeN($candidate, $reference, $n);
+    $overlap = $base['numerator'];
+    $candidateCount = $base['candidateNgramCount'];
+    $referenceCount = $base['denominator'];
+    $measure = static fn (int $numerator, int $denominator, string $reason): array => ['kind' => $denominator ? 'observed' : 'unavailable', 'value' => $denominator ? (float) ($numerator / $denominator) : null, 'reason' => $denominator ? null : $reason, 'numerator' => $numerator, 'denominator' => $denominator];
+    $precision = $measure($overlap, $candidateCount, 'No candidate n-grams available');
+    $recall = $measure($overlap, $referenceCount, 'No reference n-grams available');
+    $f1 = $measure(2 * $overlap, $candidateCount + $referenceCount, 'No n-grams available');
+    if (! $candidateCount || ! $referenceCount) { $f1['kind'] = 'unavailable'; $f1['value'] = null; $f1['reason'] = 'Precision or recall is unavailable'; }
+
+    return ['n' => $n, 'unit' => 'caller-supplied string', 'overlapCount' => $overlap, 'candidateNgramCount' => $candidateCount, 'referenceNgramCount' => $referenceCount, 'precision' => $precision, 'recall' => $recall, 'f1' => $f1];
+}
+
+/**
+ * @param list<string> $candidate
+ * @param list<string> $reference
+ *
+ * @return array<string, mixed>
+ */
+function rouge_n_scores(array $candidate, array $reference, int $n): array
+{
+    return rougeNScores($candidate, $reference, $n);
+}

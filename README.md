@@ -168,3 +168,9 @@ It returns overlap, reference and candidate n-gram counts; no reference n-grams
 means unavailable. A candidate without n-grams has zero recall when reference
 n-grams exist. The caller supplies tokenization and normalization. This does not
 implement multi-reference aggregation or other ROUGE variants.
+
+`rougeNScores` (Python: `rouge_n_scores`; PHP: `Lipimala\Metrics\rougeNScores`)
+reports single-reference clipped n-gram precision, recall, and F1 with counts.
+Precision or recall is unavailable when its denominator is zero; F1 is
+unavailable when either is unavailable. The existing `rougeN` recall API is
+unchanged. Multi-reference aggregation and other ROUGE variants remain separate.
