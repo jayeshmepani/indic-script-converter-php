@@ -7,8 +7,8 @@ namespace Lipimala\Metrics;
 use InvalidArgumentException;
 
 /**
- * @param list<int|float> $left
- * @param list<int|float> $right
+ * @param list<float|int> $left
+ * @param list<float|int> $right
  *
  * @return array<string, mixed>
  */
@@ -67,8 +67,8 @@ function cosineSimilarity(array $left, array $right): array
 }
 
 /**
- * @param list<int|float> $left
- * @param list<int|float> $right
+ * @param list<float|int> $left
+ * @param list<float|int> $right
  *
  * @return array<string, mixed>
  */
