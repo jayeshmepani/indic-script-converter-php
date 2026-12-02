@@ -8,6 +8,7 @@ use InvalidArgumentException;
 
 /**
  * @param list<string> $tokens
+ *
  * @return array<string, mixed>
  */
 function maasASquared(array $tokens): array
@@ -38,6 +39,7 @@ function maasASquared(array $tokens): array
 
 /**
  * @param list<string> $tokens
+ *
  * @return array<string, mixed>
  */
 function maas_a_squared(array $tokens): array
