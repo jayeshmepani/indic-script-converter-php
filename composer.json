@@ -52,6 +52,7 @@
       "src/Metrics/Dispersion.php",
       "src/Metrics/Herdan.php",
       "src/Metrics/Maas.php",
+      "src/Metrics/Honore.php",
       "src/TransliterationCore.php",
       "src/Forward.php",
       "src/LatnIastToDeva.php",

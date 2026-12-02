@@ -52,6 +52,7 @@ use function Lipimala\inspectTokenStatistics;
 use function Lipimala\inspectUnicodeScalars;
 use function Lipimala\Metrics\constraintSatisfaction;
 use function Lipimala\Metrics\herdanC;
+use function Lipimala\Metrics\honoreR;
 use function Lipimala\Metrics\jaccardSimilarity;
 use function Lipimala\Metrics\lengthDispersion;
 use function Lipimala\Metrics\maasASquared;
@@ -1512,6 +1513,24 @@ test('Maas a² shared examples', static function (): void {
     }
 
     throws(static fn(): array => maasASquared(['a', 1]));
+});
+
+test('Honoré R shared examples', static function (): void {
+    $cases = json_decode(file_get_contents(__DIR__ . '/honore.json'), true, 512, JSON_THROW_ON_ERROR);
+    foreach ($cases as $case) {
+        $result = honoreR($case['tokens']);
+        same($result['tokenCount'], $case['n']);
+        same($result['typeCount'], $case['v']);
+        same($result['hapaxCount'], $case['v1']);
+        same($result['kind'], $case['expected'] === null ? 'unavailable' : 'observed');
+        if ($case['expected'] === null) {
+            same($result['value'], null);
+        } elseif (abs($result['value'] - $case['expected']) > 1e-12) {
+            throw new RuntimeException('Honoré score differs from fixture');
+        }
+    }
+
+    throws(static fn(): array => honoreR(['a', 1]));
 });
 
 echo PHP_EOL, "Result: $tests tests passed; $assertions assertions passed.", PHP_EOL;
