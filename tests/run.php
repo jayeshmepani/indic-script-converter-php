@@ -52,6 +52,7 @@ use function Lipimala\inspectTokenStatistics;
 use function Lipimala\inspectUnicodeScalars;
 use function Lipimala\Metrics\constraintSatisfaction;
 use function Lipimala\Metrics\jaccardSimilarity;
+use function Lipimala\Metrics\lengthDispersion;
 use function Lipimala\Metrics\ngramNovelty;
 use function Lipimala\Metrics\ngramStatistics;
 use function Lipimala\Metrics\precisionAtK;
@@ -86,7 +87,6 @@ use function Lipimala\Validation\binaryClassificationMetrics;
 use function Lipimala\Validation\boundaryMetrics;
 use function Lipimala\Validation\brierScore;
 use function Lipimala\Validation\candidateDecision;
-use function Lipimala\Metrics\lengthDispersion;
 use function Lipimala\Validation\exactPatternMatch;
 use function Lipimala\Validation\observed;
 
@@ -1391,7 +1391,7 @@ test('length dispersion uses shared vectors', static function (): void {
     }
 
     foreach ([-1, 1.5, true, 9007199254740992] as $bad) {
-        throws(static fn (): array => lengthDispersion([$bad]));
+        throws(static fn(): array => lengthDispersion([$bad]));
     }
 });
 
