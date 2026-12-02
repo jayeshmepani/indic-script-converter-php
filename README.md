@@ -133,3 +133,9 @@ ratio and F1 unavailable; no text or segmentation is inferred.
 returns the mean squared probability error for supplied binary outcomes and
 probabilities. Null pairs are excluded and counted; no evaluable pairs produces
 an unavailable score. Brier score alone does not establish calibration.
+
+`exactPatternMatch` (Python: `exact_pattern_match`; PHP:
+`Lipimala\Validation\exactPatternMatch`) compares paired pattern strings exactly,
+without normalization. It reports matches, evaluable and excluded counts; null
+pairs are excluded, while empty strings are valid patterns. No evaluable pairs
+produce an unavailable score. Callers choose their comparison and input policy.
