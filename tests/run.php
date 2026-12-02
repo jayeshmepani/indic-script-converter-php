@@ -50,6 +50,7 @@ use function Lipimala\inspectGraphemes;
 use function Lipimala\inspectMovingAverageTtr;
 use function Lipimala\inspectTokenStatistics;
 use function Lipimala\inspectUnicodeScalars;
+use function Lipimala\Metrics\constraintSatisfaction;
 use function Lipimala\Metrics\jaccardSimilarity;
 use function Lipimala\Metrics\ngramNovelty;
 use function Lipimala\Metrics\ngramStatistics;
@@ -1226,6 +1227,24 @@ test('n-gram novelty uses shared vectors', static function (): void {
 
     throws(static fn(): array => ngramNovelty(['a'], ['a'], 0));
     throws(static fn(): array => ngramNovelty(['a'], [1], 1));
+});
+
+test('constraint satisfaction uses shared vectors', static function (): void {
+    $cases = json_decode(file_get_contents(__DIR__ . '/constraints.json'), true, 512, JSON_THROW_ON_ERROR);
+    foreach ($cases as $case) {
+        $result = constraintSatisfaction($case['passed'], $case['tested']);
+        foreach (['kind', 'reason', 'violations'] as $key) {
+            same($result[$key], $case[$key]);
+        }
+
+        same($result['value'], $case['value'] === null ? null : (float) $case['value']);
+        same($result['numerator'], $case['passed']);
+        same($result['denominator'], $case['tested']);
+        same($result['unit'], 'constraint');
+    }
+
+    throws(static fn(): array => constraintSatisfaction(-1, 1));
+    throws(static fn(): array => constraintSatisfaction(1, 0));
 });
 
 echo PHP_EOL, "Result: $tests tests passed; $assertions assertions passed.", PHP_EOL;

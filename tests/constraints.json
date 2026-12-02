@@ -1,0 +1,6 @@
+[
+  {"passed": 7, "tested": 8, "kind": "observed", "value": 0.875, "reason": null, "violations": 1},
+  {"passed": 0, "tested": 4, "kind": "observed", "value": 0.0, "reason": null, "violations": 4},
+  {"passed": 4, "tested": 4, "kind": "observed", "value": 1.0, "reason": null, "violations": 0},
+  {"passed": 0, "tested": 0, "kind": "unavailable", "value": null, "reason": "No constraints tested", "violations": 0}
+]

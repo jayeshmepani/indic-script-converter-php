@@ -106,3 +106,8 @@ normalization, and marks both rates unavailable when no n-gram can be formed.
 compares each overlapping generated n-gram with an explicit reference. It reports
 novel and total generated counts, and returns unavailable if either side has no
 n-grams. Units are compared as supplied, with no automatic normalization.
+
+`constraintSatisfaction` (Python: `constraint_satisfaction`; PHP:
+`Lipimala\Metrics\constraintSatisfaction`) reports the fraction of supplied
+tested constraints that passed, together with counts and violations. It reports
+unavailable if no constraints were tested and does not evaluate the rules itself.
