@@ -50,7 +50,6 @@ use function Lipimala\inspectGraphemes;
 use function Lipimala\inspectMovingAverageTtr;
 use function Lipimala\inspectTokenStatistics;
 use function Lipimala\inspectUnicodeScalars;
-use function Lipimala\Metrics\rougeNBestReference;
 use function Lipimala\Metrics\constraintSatisfaction;
 use function Lipimala\Metrics\jaccardSimilarity;
 use function Lipimala\Metrics\lengthDispersion;
@@ -58,6 +57,7 @@ use function Lipimala\Metrics\ngramNovelty;
 use function Lipimala\Metrics\ngramStatistics;
 use function Lipimala\Metrics\precisionAtK;
 use function Lipimala\Metrics\rougeN;
+use function Lipimala\Metrics\rougeNBestReference;
 use function Lipimala\Metrics\rougeNScores;
 use function Lipimala\recoverEmbeddedExactSource;
 use function Lipimala\stripExactSourceMetadata;
@@ -1436,8 +1436,8 @@ test('best-reference ROUGE-N uses shared vectors', static function (): void {
         same(rougeNBestReference($case['candidate'], $case['references'], $case['n']), $expected);
     }
 
-    throws(static fn (): array => rougeNBestReference([], [], 0));
-    throws(static fn (): array => rougeNBestReference([], [null], 1));
+    throws(static fn(): array => rougeNBestReference([], [], 0));
+    throws(static fn(): array => rougeNBestReference([], [null], 1));
 });
 
 echo PHP_EOL, "Result: $tests tests passed; $assertions assertions passed.", PHP_EOL;
