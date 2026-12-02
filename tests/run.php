@@ -51,6 +51,7 @@ use function Lipimala\inspectMovingAverageTtr;
 use function Lipimala\inspectTokenStatistics;
 use function Lipimala\inspectUnicodeScalars;
 use function Lipimala\Metrics\constraintSatisfaction;
+use function Lipimala\Metrics\cosineSimilarity;
 use function Lipimala\Metrics\hdD;
 use function Lipimala\Metrics\herdanC;
 use function Lipimala\Metrics\honoreR;
@@ -1594,6 +1595,27 @@ test('NDCG shared examples', static function (): void {
     throws(static fn(): array => ndcgAtK([1], 0));
     throws(static fn(): array => ndcgAtK([53], 1));
     throws(static fn(): array => ndcgAtK([2 => 1], 1));
+});
+
+test('cosine shared examples', static function (): void {
+    $cases = json_decode(file_get_contents(__DIR__ . '/cosine.json'), true, 512, JSON_THROW_ON_ERROR);
+    foreach ($cases as $case) {
+        $result = cosineSimilarity($case['left'], $case['right']);
+        same($result['dimension'], count($case['left']));
+        if ($case['value'] === null) {
+            same($result['kind'], 'unavailable');
+            same($result['value'], null);
+        } else {
+            same($result['kind'], 'observed');
+            if (abs($result['value'] - $case['value']) > 1e-14) {
+                throw new RuntimeException('Cosine differs from fixture');
+            }
+        }
+    }
+
+    throws(static fn(): array => cosineSimilarity([1], []));
+    throws(static fn(): array => cosineSimilarity([INF], [1]));
+    throws(static fn(): array => cosineSimilarity([true], [1]));
 });
 
 echo PHP_EOL, "Result: $tests tests passed; $assertions assertions passed.", PHP_EOL;
