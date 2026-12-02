@@ -120,7 +120,7 @@ function boundary_metrics(array $reference, array $predicted): array
  * Mean squared probability error for evaluable binary outcomes.
  *
  * @param list<bool|null> $expected
- * @param list<int|float|null> $probabilities
+ * @param list<float|int|null> $probabilities
  *
  * @return array<string, mixed>
  */
@@ -160,7 +160,7 @@ function brierScore(array $expected, array $probabilities): array
 
 /**
  * @param list<bool|null> $expected
- * @param list<int|float|null> $probabilities
+ * @param list<float|int|null> $probabilities
  *
  * @return array<string, mixed>
  */
