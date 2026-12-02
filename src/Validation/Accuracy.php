@@ -68,3 +68,50 @@ function binary_classification_metrics(array $expected, array $predicted): array
 {
     return binaryClassificationMetrics($expected, $predicted);
 }
+
+/**
+ * Compare unique caller-selected Unicode scalar boundary offsets.
+ *
+ * @param list<int> $reference
+ * @param list<int> $predicted
+ *
+ * @return array<string, mixed>
+ */
+function boundaryMetrics(array $reference, array $predicted): array
+{
+    foreach ([$reference, $predicted] as $offsets) {
+        foreach ($offsets as $offset) {
+            if (! is_int($offset) || $offset < 0 || $offset > 9007199254740991) {
+                throw new InvalidArgumentException('Offsets must be nonnegative safe integers');
+            }
+        }
+
+        if (count(array_unique($offsets, SORT_REGULAR)) !== count($offsets)) {
+            throw new InvalidArgumentException('Boundary offsets must be unique');
+        }
+    }
+
+    $ref = array_fill_keys(array_values($reference), true);
+    $pred = array_fill_keys(array_values($predicted), true);
+    $tp = count(array_intersect_key($ref, $pred));
+    $fp = count($pred) - $tp;
+    $fn = count($ref) - $tp;
+    $f1Num = 2 * $tp;
+    $f1Den = 2 * $tp + $fp + $fn;
+    $f1 = $pred === [] || $ref === []
+        ? ['kind' => 'unavailable', 'value' => null, 'reason' => 'Precision or recall is unavailable', 'numerator' => $f1Num, 'denominator' => $f1Den]
+        : binaryMetricRatio($f1Num, $f1Den, 'No boundaries');
+
+    return ['unit' => 'Unicode scalar boundary', 'referenceCount' => count($ref), 'predictedCount' => count($pred), 'truePositive' => $tp, 'falsePositive' => $fp, 'falseNegative' => $fn, 'precision' => binaryMetricRatio($tp, count($pred), 'No predicted boundaries'), 'recall' => binaryMetricRatio($tp, count($ref), 'No reference boundaries'), 'f1' => $f1];
+}
+
+/**
+ * @param list<int> $reference
+ * @param list<int> $predicted
+ *
+ * @return array<string, mixed>
+ */
+function boundary_metrics(array $reference, array $predicted): array
+{
+    return boundaryMetrics($reference, $predicted);
+}

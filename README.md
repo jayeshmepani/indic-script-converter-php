@@ -122,3 +122,9 @@ top k, and includes the relevant, retrieved and judged counts.
 accuracy and positive-class precision, recall and F1 from supplied labels. Pairs
 containing null are excluded and counted; undefined measures are unavailable.
 F1 is unavailable when precision or recall is undefined.
+
+`boundaryMetrics` (Python: `boundary_metrics`; PHP: `Lipimala\Validation\boundaryMetrics`)
+compares unique caller-supplied Unicode scalar boundary offsets and returns
+precision, recall, F1 and match counts. The caller must choose endpoint policy
+and verify offsets against the same text. An empty side makes its corresponding
+ratio and F1 unavailable; no text or segmentation is inferred.
