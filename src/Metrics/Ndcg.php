@@ -23,7 +23,7 @@ function ndcgAtK(array $judgments, int $k): array
         throw new InvalidArgumentException('k must be a positive safe integer');
     }
 
-    $judged = count(array_filter($judgments, static fn($x): bool => $x !== null));
+    $judged = count(array_filter($judgments, static fn(?int $x): bool => $x !== null));
     $reason = count($judgments) < $k ? 'Fewer than k ranked items' : ($judged < count($judgments) ? 'Missing relevance judgments in reference pool' : null);
     $dcg = null;
     $idealDcg = null;
