@@ -154,3 +154,10 @@ pass, all positive costs fail, and a mixture is uncertain; no candidates is
 unavailable. Callers are responsible for supplying complete plausible readings
 and their minimum costs against licensed templates. This function does not
 generate pronunciations, templates or edit distances.
+
+`lengthDispersion` (Python: `length_dispersion`; PHP:
+`Lipimala\Metrics\lengthDispersion`) computes mean, median, population variance,
+standard deviation, coefficient of variation, and length-histogram entropy for
+caller-supplied nonnegative safe integer lengths. The caller defines the unit;
+no tokenization is performed. Empty input is unavailable and CV is unavailable
+when the mean is zero. Entropy uses the existing binary64 approximation.

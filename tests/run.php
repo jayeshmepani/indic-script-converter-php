@@ -86,6 +86,7 @@ use function Lipimala\Validation\binaryClassificationMetrics;
 use function Lipimala\Validation\boundaryMetrics;
 use function Lipimala\Validation\brierScore;
 use function Lipimala\Validation\candidateDecision;
+use function Lipimala\Metrics\lengthDispersion;
 use function Lipimala\Validation\exactPatternMatch;
 use function Lipimala\Validation\observed;
 
@@ -1373,6 +1374,24 @@ test('candidate decisions use shared vectors', static function (): void {
 
     foreach ([-0.1, NAN, INF, true, null] as $bad) {
         throws(static fn(): array => candidateDecision([$bad]));
+    }
+});
+
+test('length dispersion uses shared vectors', static function (): void {
+    $cases = json_decode(file_get_contents(__DIR__ . '/dispersion.json'), true, 512, JSON_THROW_ON_ERROR);
+    foreach ($cases as $case) {
+        $result = lengthDispersion($case['lengths']);
+        same($result['kind'], $case['kind']);
+        same($result['count'], count($case['lengths']));
+        foreach (['mean', 'median', 'variance', 'standardDeviation', 'coefficientOfVariation', 'histogramEntropyBits', 'cvReason'] as $key) {
+            if (is_int($case[$key]) || is_float($case[$key])) {
+                if (abs($result[$key] - $case[$key]) >= 1e-14) { throw new RuntimeException('Incorrect dispersion result'); }
+            } else { same($result[$key], $case[$key]); }
+        }
+    }
+
+    foreach ([-1, 1.5, true, 9007199254740992] as $bad) {
+        throws(static fn (): array => lengthDispersion([$bad]));
     }
 });
 

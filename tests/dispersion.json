@@ -1,0 +1,57 @@
+[
+    {
+        "lengths": [2, 5, 3, 6],
+        "kind": "observed",
+        "mean": 4,
+        "median": 4,
+        "variance": 2.5,
+        "standardDeviation": 1.5811388300841898,
+        "coefficientOfVariation": 0.39528470752104744,
+        "histogramEntropyBits": 2,
+        "cvReason": null
+    },
+    {
+        "lengths": [0, 0],
+        "kind": "observed",
+        "mean": 0,
+        "median": 0,
+        "variance": 0,
+        "standardDeviation": 0,
+        "coefficientOfVariation": null,
+        "histogramEntropyBits": 0,
+        "cvReason": "Mean is zero"
+    },
+    {
+        "lengths": [5],
+        "kind": "observed",
+        "mean": 5,
+        "median": 5,
+        "variance": 0,
+        "standardDeviation": 0,
+        "coefficientOfVariation": 0,
+        "histogramEntropyBits": 0,
+        "cvReason": null
+    },
+    {
+        "lengths": [1, 1, 2, 2],
+        "kind": "observed",
+        "mean": 1.5,
+        "median": 1.5,
+        "variance": 0.25,
+        "standardDeviation": 0.5,
+        "coefficientOfVariation": 0.3333333333333333,
+        "histogramEntropyBits": 1,
+        "cvReason": null
+    },
+    {
+        "lengths": [],
+        "kind": "unavailable",
+        "mean": null,
+        "median": null,
+        "variance": null,
+        "standardDeviation": null,
+        "coefficientOfVariation": null,
+        "histogramEntropyBits": null,
+        "cvReason": "No lengths"
+    }
+]
