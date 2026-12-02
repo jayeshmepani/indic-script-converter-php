@@ -101,3 +101,8 @@ as unavailable. Use `jaccardSimilarity` (Python: `jaccard_similarity`; PHP:
 calculates distinct-n and repeat rate over overlapping n-grams of caller-supplied
 string units. It reports total and unique counts, compares units exactly without
 normalization, and marks both rates unavailable when no n-gram can be formed.
+
+`ngramNovelty` (Python: `ngram_novelty`; PHP: `Lipimala\Metrics\ngramNovelty`)
+compares each overlapping generated n-gram with an explicit reference. It reports
+novel and total generated counts, and returns unavailable if either side has no
+n-grams. Units are compared as supplied, with no automatic normalization.

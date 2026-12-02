@@ -51,6 +51,7 @@ use function Lipimala\inspectMovingAverageTtr;
 use function Lipimala\inspectTokenStatistics;
 use function Lipimala\inspectUnicodeScalars;
 use function Lipimala\Metrics\jaccardSimilarity;
+use function Lipimala\Metrics\ngramNovelty;
 use function Lipimala\Metrics\ngramStatistics;
 use function Lipimala\recoverEmbeddedExactSource;
 use function Lipimala\stripExactSourceMetadata;
@@ -1209,6 +1210,22 @@ test('n-gram statistics use shared vectors', static function (): void {
 
     throws(static fn(): array => ngramStatistics(['a'], 0));
     throws(static fn(): array => ngramStatistics(['a', 1], 1));
+});
+
+test('n-gram novelty uses shared vectors', static function (): void {
+    $cases = json_decode(file_get_contents(__DIR__ . '/ngram-novelty.json'), true, 512, JSON_THROW_ON_ERROR);
+    foreach ($cases as $case) {
+        $result = ngramNovelty($case['generated'], $case['reference'], $case['n']);
+        foreach (['n', 'kind', 'numerator', 'denominator', 'referenceNgramCount', 'reason'] as $key) {
+            same($result[$key], $case[$key]);
+        }
+
+        same($result['value'], $case['value'] === null ? null : (float) $case['value']);
+        same($result['unit'], 'caller-supplied string');
+    }
+
+    throws(static fn(): array => ngramNovelty(['a'], ['a'], 0));
+    throws(static fn(): array => ngramNovelty(['a'], [1], 1));
 });
 
 echo PHP_EOL, "Result: $tests tests passed; $assertions assertions passed.", PHP_EOL;
