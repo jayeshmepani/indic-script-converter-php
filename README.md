@@ -139,3 +139,10 @@ an unavailable score. Brier score alone does not establish calibration.
 without normalization. It reports matches, evaluable and excluded counts; null
 pairs are excluded, while empty strings are valid patterns. No evaluable pairs
 produce an unavailable score. Callers choose their comparison and input policy.
+
+`adjustPValues` (Python: `adjust_p_values`; PHP:
+`Lipimala\Validation\adjustPValues`) computes Bonferroni or
+Benjamini-Hochberg adjusted p-values for a declared family, retaining input
+order. Supply every p-value in the family: null and nonfinite values are
+rejected, and an empty family is unavailable. Statistical error control
+depends on valid p-values, the chosen family and method assumptions.

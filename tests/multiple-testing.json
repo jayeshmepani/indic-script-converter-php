@@ -1,0 +1,27 @@
+[
+    {
+        "values": [0.01, 0.04, 0.03, 0.002],
+        "method": "bonferroni",
+        "expected": [0.04, 0.16, 0.12, 0.008]
+    },
+    {
+        "values": [0.01, 0.04, 0.03, 0.002],
+        "method": "benjamini-hochberg",
+        "expected": [0.02, 0.04, 0.04, 0.008]
+    },
+    {
+        "values": [0, 0.5, 1, 0.5],
+        "method": "benjamini-hochberg",
+        "expected": [0, 0.6666666666666666, 1, 0.6666666666666666]
+    },
+    {
+        "values": [0, 0.5, 1],
+        "method": "bonferroni",
+        "expected": [0, 1, 1]
+    },
+    {
+        "values": [],
+        "method": "bonferroni",
+        "expected": null
+    }
+]

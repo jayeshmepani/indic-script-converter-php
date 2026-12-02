@@ -85,6 +85,7 @@ use function Lipimala\Validation\binaryClassificationMetrics;
 use function Lipimala\Validation\boundaryMetrics;
 use function Lipimala\Validation\brierScore;
 use function Lipimala\Validation\exactPatternMatch;
+use function Lipimala\Validation\adjustPValues;
 use function Lipimala\Validation\observed;
 
 use const Lipimala\Verification\DEVANAGARI_SMOKE_SAMPLES;
@@ -1337,6 +1338,30 @@ test('exact pattern matching uses shared vectors', static function (): void {
 
     throws(static fn(): array => exactPatternMatch(['a'], []));
     throws(static fn(): array => exactPatternMatch([1], ['1']));
+});
+
+test('p-value adjustments use shared vectors', static function (): void {
+    $cases = json_decode(file_get_contents(__DIR__ . '/multiple-testing.json'), true, 512, JSON_THROW_ON_ERROR);
+    foreach ($cases as $case) {
+        $result = adjustPValues($case['values'], $case['method']);
+        same($result['familySize'], count($case['values']));
+        same($result['method'], $case['method']);
+        if ($case['expected'] === null) {
+            same($result['kind'], 'unavailable');
+            same($result['value'], null);
+        } else {
+            same($result['kind'], 'observed');
+            foreach ($case['expected'] as $i => $expected) {
+                if (abs($result['value'][$i] - $expected) >= 1e-14) { throw new RuntimeException('Incorrect adjusted p-value'); }
+            }
+        }
+    }
+
+    foreach ([-0.1, 1.1, NAN, INF, true, null] as $bad) {
+        throws(static fn (): array => adjustPValues([$bad], 'bonferroni'));
+    }
+
+    throws(static fn (): array => adjustPValues([0.5], 'unknown'));
 });
 
 echo PHP_EOL, "Result: $tests tests passed; $assertions assertions passed.", PHP_EOL;

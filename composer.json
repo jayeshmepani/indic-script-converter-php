@@ -43,6 +43,7 @@
       "src/TextInspection.php",
       "src/Validation/Semantics.php",
       "src/Validation/Accuracy.php",
+      "src/Validation/MultipleTesting.php",
       "src/Metrics/Jaccard.php",
       "src/Metrics/Ngrams.php",
       "src/Metrics/Constraints.php",
