@@ -181,3 +181,11 @@ ROUGE-N recall, reporting each score and all tied best-reference indices.
 No references, or any reference without n-grams, makes the aggregate
 unavailable; the pairwise results remain visible. This policy does not perform
 jackknife aggregation or pooled-reference scoring.
+
+`rougeNPooledRecall` (Python: `rouge_n_pooled_recall`; PHP:
+`Lipimala\Metrics\rougeNPooledRecall`) sums clipped n-gram overlap and
+reference n-gram counts across references. It reports pairwise evidence, counts
+and a declared pooled-reference policy. All references must be evaluable; no
+references or a reference without n-grams makes the aggregate unavailable.
+Tokenization and normalization are caller-supplied. This differs from maximum
+pairwise recall and does not implement jackknifing.

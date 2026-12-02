@@ -227,3 +227,32 @@ function rouge_n_best_reference(array $candidate, array $references, int $n): ar
 {
     return rougeNBestReference($candidate, $references, $n);
 }
+
+/**
+ * Pooled-reference ROUGE-N recall over fully evaluable references.
+ *
+ * @param list<string> $candidate
+ * @param list<list<string>> $references
+ *
+ * @return array<string, mixed>
+ */
+function rougeNPooledRecall(array $candidate, array $references, int $n): array
+{
+    $base = rougeNBestReference($candidate, $references, $n);
+    $numerator = 0;
+    $denominator = 0;
+    foreach ($base['pairwise'] as $score) { $numerator += $score['numerator']; $denominator += $score['denominator']; }
+
+    return ['kind' => $base['kind'], 'value' => $base['kind'] === 'observed' ? (float) ($numerator / $denominator) : null, 'reason' => $base['reason'], 'n' => $n, 'unit' => 'caller-supplied string', 'policy' => 'pooled-reference-recall', 'numerator' => $numerator, 'denominator' => $denominator, 'referenceCount' => $base['referenceCount'], 'evaluatedReferenceCount' => $base['evaluatedReferenceCount'], 'pairwise' => $base['pairwise']];
+}
+
+/**
+ * @param list<string> $candidate
+ * @param list<list<string>> $references
+ *
+ * @return array<string, mixed>
+ */
+function rouge_n_pooled_recall(array $candidate, array $references, int $n): array
+{
+    return rougeNPooledRecall($candidate, $references, $n);
+}

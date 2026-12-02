@@ -50,6 +50,7 @@ use function Lipimala\inspectGraphemes;
 use function Lipimala\inspectMovingAverageTtr;
 use function Lipimala\inspectTokenStatistics;
 use function Lipimala\inspectUnicodeScalars;
+use function Lipimala\Metrics\rougeNPooledRecall;
 use function Lipimala\Metrics\constraintSatisfaction;
 use function Lipimala\Metrics\jaccardSimilarity;
 use function Lipimala\Metrics\lengthDispersion;
@@ -1440,6 +1441,22 @@ test('best-reference ROUGE-N uses shared vectors', static function (): void {
 
     throws(static fn(): array => rougeNBestReference([], [], 0));
     throws(static fn(): array => rougeNBestReference([], [null], 1));
+});
+
+test('pooled-reference ROUGE-N uses shared vectors', static function (): void {
+    $cases = json_decode(file_get_contents(__DIR__ . '/rouge-n-pooled.json'), true, 512, JSON_THROW_ON_ERROR);
+    foreach ($cases as $case) {
+        $expected = $case['result'];
+        if ($expected['value'] !== null) { $expected['value'] = (float) $expected['value']; }
+
+        foreach ($expected['pairwise'] as &$score) { if ($score['value'] !== null) { $score['value'] = (float) $score['value']; } }
+
+        unset($score);
+        same(rougeNPooledRecall($case['candidate'], $case['references'], $case['n']), $expected);
+    }
+
+    throws(static fn (): array => rougeNPooledRecall([], [], 0));
+    throws(static fn (): array => rougeNPooledRecall([], [null], 1));
 });
 
 echo PHP_EOL, "Result: $tests tests passed; $assertions assertions passed.", PHP_EOL;
