@@ -54,6 +54,7 @@ use function Lipimala\Metrics\constraintSatisfaction;
 use function Lipimala\Metrics\herdanC;
 use function Lipimala\Metrics\jaccardSimilarity;
 use function Lipimala\Metrics\lengthDispersion;
+use function Lipimala\Metrics\maasASquared;
 use function Lipimala\Metrics\ngramNovelty;
 use function Lipimala\Metrics\ngramStatistics;
 use function Lipimala\Metrics\precisionAtK;
@@ -1494,6 +1495,23 @@ test('Herdan C shared examples', static function (): void {
     }
 
     throws(static fn(): array => herdanC(['a', 1]));
+});
+
+test('Maas a² shared examples', static function (): void {
+    $cases = json_decode(file_get_contents(__DIR__ . '/maas.json'), true, 512, JSON_THROW_ON_ERROR);
+    foreach ($cases as $case) {
+        $result = maasASquared($case['tokens']);
+        same($result['tokenCount'], $case['n']);
+        same($result['typeCount'], $case['v']);
+        same($result['kind'], $case['expected'] === null ? 'unavailable' : 'observed');
+        if ($case['expected'] === null) {
+            same($result['value'], null);
+        } elseif (abs($result['value'] - $case['expected']) > 1e-14) {
+            throw new RuntimeException('Maas score differs from fixture');
+        }
+    }
+
+    throws(static fn(): array => maasASquared(['a', 1]));
 });
 
 echo PHP_EOL, "Result: $tests tests passed; $assertions assertions passed.", PHP_EOL;
