@@ -168,3 +168,51 @@ function brier_score(array $expected, array $probabilities): array
 {
     return brierScore($expected, $probabilities);
 }
+
+/**
+ * Compare complete patterns exactly; null pairs are excluded.
+ *
+ * @param list<string|null> $reference
+ * @param list<string|null> $predicted
+ *
+ * @return array<string, mixed>
+ */
+function exactPatternMatch(array $reference, array $predicted): array
+{
+    foreach ([$reference, $predicted] as $patterns) {
+        foreach ($patterns as $pattern) {
+            if ($pattern !== null && ! is_string($pattern)) {
+                throw new InvalidArgumentException('Patterns must be strings or null');
+            }
+        }
+    }
+
+    if (count($reference) !== count($predicted)) {
+        throw new InvalidArgumentException('Pattern arrays must have equal length');
+    }
+
+    $reference = array_values($reference);
+    $predicted = array_values($predicted);
+    $evaluated = 0;
+    $matches = 0;
+    foreach ($reference as $i => $actual) {
+        $guess = $predicted[$i];
+        if ($actual === null || $guess === null) { continue; }
+
+        ++$evaluated;
+        if ($actual === $guess) { ++$matches; }
+    }
+
+    return [...binaryMetricRatio($matches, $evaluated, 'No evaluable patterns'), 'unit' => 'pattern', 'totalItems' => count($reference), 'excludedItems' => count($reference) - $evaluated];
+}
+
+/**
+ * @param list<string|null> $reference
+ * @param list<string|null> $predicted
+ *
+ * @return array<string, mixed>
+ */
+function exact_pattern_match(array $reference, array $predicted): array
+{
+    return exactPatternMatch($reference, $predicted);
+}

@@ -84,6 +84,7 @@ use function Lipimala\toPlainEnglishFromIast;
 use function Lipimala\Validation\binaryClassificationMetrics;
 use function Lipimala\Validation\boundaryMetrics;
 use function Lipimala\Validation\brierScore;
+use function Lipimala\Validation\exactPatternMatch;
 use function Lipimala\Validation\observed;
 
 use const Lipimala\Verification\DEVANAGARI_SMOKE_SAMPLES;
@@ -1323,6 +1324,19 @@ test('Brier score uses shared vectors', static function (): void {
 
     throws(static fn(): array => brierScore([1], [0.5]));
     throws(static fn(): array => brierScore([true], []));
+});
+
+test('exact pattern matching uses shared vectors', static function (): void {
+    $cases = json_decode(file_get_contents(__DIR__ . '/exact-pattern-match.json'), true, 512, JSON_THROW_ON_ERROR);
+    foreach ($cases as $case) {
+        $expected = $case['result'];
+        if ($expected['value'] !== null) { $expected['value'] = (float) $expected['value']; }
+
+        same(exactPatternMatch($case['reference'], $case['predicted']), $expected);
+    }
+
+    throws(static fn(): array => exactPatternMatch(['a'], []));
+    throws(static fn(): array => exactPatternMatch([1], ['1']));
 });
 
 echo PHP_EOL, "Result: $tests tests passed; $assertions assertions passed.", PHP_EOL;

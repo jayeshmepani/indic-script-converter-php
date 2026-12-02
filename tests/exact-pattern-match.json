@@ -1,0 +1,58 @@
+[
+    {
+        "reference": ["LLG", "GG", "", null, "é"],
+        "predicted": ["LLG", "GL", "", "x", "é"],
+        "result": {
+            "kind": "observed",
+            "value": 0.5,
+            "reason": null,
+            "numerator": 2,
+            "denominator": 4,
+            "unit": "pattern",
+            "totalItems": 5,
+            "excludedItems": 1
+        }
+    },
+    {
+        "reference": ["a"],
+        "predicted": ["b"],
+        "result": {
+            "kind": "observed",
+            "value": 0.0,
+            "reason": null,
+            "numerator": 0,
+            "denominator": 1,
+            "unit": "pattern",
+            "totalItems": 1,
+            "excludedItems": 0
+        }
+    },
+    {
+        "reference": [],
+        "predicted": [],
+        "result": {
+            "kind": "unavailable",
+            "value": null,
+            "reason": "No evaluable patterns",
+            "numerator": 0,
+            "denominator": 0,
+            "unit": "pattern",
+            "totalItems": 0,
+            "excludedItems": 0
+        }
+    },
+    {
+        "reference": [null],
+        "predicted": [null],
+        "result": {
+            "kind": "unavailable",
+            "value": null,
+            "reason": "No evaluable patterns",
+            "numerator": 0,
+            "denominator": 0,
+            "unit": "pattern",
+            "totalItems": 1,
+            "excludedItems": 1
+        }
+    }
+]
