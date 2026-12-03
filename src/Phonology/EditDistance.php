@@ -6,6 +6,8 @@ namespace Lipimala\Phonology;
 
 use InvalidArgumentException;
 
+use function Lipimala\Validation\candidateDecision;
+
 /** Weighted phone edit cost and deterministic traceback. Missing substitutions
  * are forbidden; zero cost does not itself certify a linguistic license.
  */
@@ -82,4 +84,38 @@ function weightedPhoneEditDistance(array $source, array $target, mixed $insertio
     $result['withinThreshold'] = $total <= $threshold; $result['zeroCost'] = $total == 0.0; $result['trace'] = array_reverse($trace);
 
     return $result;
+}
+
+/**
+ * Candidate completeness and template licensing are caller assertions.
+ */
+function comparePhoneCandidates(array $candidates, array $templates, mixed $insertionCost, mixed $deletionCost, array $substitutions, mixed $threshold): array
+{
+    if (! array_is_list($candidates) || ! array_is_list($templates)) { throw new InvalidArgumentException('Candidates and templates must be lists'); }
+
+    weightedPhoneEditDistance([], [], $insertionCost, $deletionCost, $substitutions, $threshold);
+    foreach ([...$candidates, ...$templates] as $seq) {
+        if (! is_array($seq) || ! array_is_list($seq)) { throw new InvalidArgumentException('Phone sequences must be lists'); }
+
+        foreach ($seq as $p) { if (! is_string($p) || $p === '') { throw new InvalidArgumentException('Phones must be nonempty strings'); } }
+    }
+
+    if (! $candidates || ! $templates) { return ['kind' => 'unavailable', 'reason' => 'Candidates and licensed templates are required', 'candidates' => [], 'decision' => null]; }
+
+    $results = [];
+    foreach ($candidates as $candidate) {
+        $best = null;
+        foreach ($templates as $index => $template) {
+            $result = weightedPhoneEditDistance($candidate, $template, $insertionCost, $deletionCost, $substitutions, $threshold);
+            if ($result['kind'] === 'observed' && ($best === null || $result['cost'] < $best['result']['cost'])) { $best = ['templateIndex' => $index, 'result' => $result]; }
+        }
+
+        if ($best === null) { return ['kind' => 'unavailable', 'reason' => 'No finite edit cost for a candidate', 'candidates' => $results, 'decision' => null]; }
+
+        $results[] = $best;
+    }
+
+    $costs = array_map(static fn(array $r) => $r['result']['cost'], $results);
+
+    return ['kind' => 'observed', 'reason' => null, 'candidates' => $results, 'decision' => candidateDecision($costs)];
 }

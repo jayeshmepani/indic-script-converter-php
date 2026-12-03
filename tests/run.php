@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use function Lipimala\Phonology\comparePhoneCandidates;
 use function Lipimala\Phonology\weightedPhoneEditDistance;
 use function Lipimala\Validation\referenceMinMax;
 use function Lipimala\Validation\referencePercentileClip;
@@ -1931,6 +1932,17 @@ test('weighted phone edit uses shared vectors', static function (): void {
 
     foreach ([[[''], [], 1, 1, [], 0], [[], [], -1, 1, [], 0], [[], [], 1, 1, [['a', 'a', 0]], 0], [[], [], 1, 1, [['a', 'b', 1], ['a', 'b', 2]], 0]] as $args) {
         throws(static fn(): array => weightedPhoneEditDistance(...$args));
+    }
+});
+
+test('candidate-template minima use shared cases', static function (): void {
+    $cases = json_decode(file_get_contents(__DIR__.'/phone-candidates.json'), true, 512, JSON_THROW_ON_ERROR);
+    foreach ($cases as $c) {
+        $r = comparePhoneCandidates($c['candidates'], $c['templates'], 1, 1, $c['subs'], 0);
+        same($c['kind'], $r['kind']);
+        same($c['decision'], $r['decision']['value'] ?? null);
+        same($c['indices'], array_column($r['candidates'], 'templateIndex'));
+        foreach ($r['candidates'] as $i => $v) { same((float) $c['costs'][$i], $v['result']['cost']); }
     }
 });
 
