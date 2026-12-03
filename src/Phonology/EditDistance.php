@@ -68,7 +68,7 @@ function weightedPhoneEditDistance(array $source, array $target, mixed $insertio
         'threshold' => $threshold, 'withinThreshold' => null, 'zeroCost' => null, 'trace' => null, 'normalizationLength' => max($n, $m), 'reason' => null];
     if (! is_finite($total)) { $result['reason'] = 'Edit cost exceeds the finite numeric range';
 
-return $result; }
+        return $result; }
 
     $trace = []; $i = $n; $j = $m;
     while ($i || $j) {
