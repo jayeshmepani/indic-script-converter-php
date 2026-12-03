@@ -107,6 +107,7 @@ use function Lipimala\Validation\brierScore;
 use function Lipimala\Validation\candidateDecision;
 use function Lipimala\Validation\cohenKappa;
 use function Lipimala\Validation\exactPatternMatch;
+use function Lipimala\Validation\fleissKappa;
 use function Lipimala\Validation\observed;
 use function Lipimala\Validation\weightedCohenKappa;
 
@@ -1768,6 +1769,31 @@ test('weighted Cohen kappa rejects invalid scales', static function (): void {
     throws(static fn(): array => weightedCohenKappa(['unknown'], ['low'], ['low', 'high'], 'linear'));
     throws(static fn(): array => weightedCohenKappa([], [], ['low', 'low'], 'linear'));
     throws(static fn(): array => weightedCohenKappa([], [], ['low', 'high'], 'other'));
+});
+
+test('Fleiss kappa uses shared vectors', static function (): void {
+    $cases = json_decode(file_get_contents(__DIR__ . '/fleiss-kappa.json'), true, 512, JSON_THROW_ON_ERROR);
+    foreach ($cases as $case) {
+        $result = fleissKappa($case['counts']);
+        same($result['kind'], $case['kind']);
+        same($result['ratingsPerItem'], $case['ratings']);
+        foreach (['itemAgreements', 'categoryProportions'] as $key) {
+            same(count($result[$key]), count($case[$key]));
+            foreach ($case[$key] as $i => $expected) {
+                if (abs($result[$key][$i] - $expected) > 1e-14) { throw new RuntimeException('Fleiss evidence mismatch'); }
+            }
+        }
+
+        foreach (['value' => 'value', 'observedAgreement' => 'observed', 'expectedAgreement' => 'expected'] as $field => $key) {
+            if ($case[$key] === null) { same($result[$field], null); } elseif (abs($result[$field] - $case[$key]) > 1e-14) { throw new RuntimeException('Fleiss fixture mismatch'); }
+        }
+    }
+});
+
+test('Fleiss rejects invalid counts', static function (): void {
+    foreach ([[[]], [[2], [1]], [[1, -1]], [[true, 1]], [[1.5, 1]], [[9007199254740991, 1]]] as $counts) {
+        throws(static fn(): array => fleissKappa($counts));
+    }
 });
 
 echo PHP_EOL, "Result: $tests tests passed; $assertions assertions passed.", PHP_EOL;

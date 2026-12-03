@@ -217,3 +217,107 @@ function weighted_cohen_kappa(array $rater_a, array $rater_b, array $order, stri
 {
     return weightedCohenKappa($rater_a, $rater_b, $order, $weighting);
 }
+
+/**
+ * Fleiss' kappa from equally rated item-by-category count rows.
+ *
+ * @param list<list<int>> $counts
+ *
+ * @return array<string, mixed>
+ */
+function fleissKappa(array $counts): array
+{
+    if (! array_is_list($counts)) {
+        throw new InvalidArgumentException('Expected a list of count rows');
+    }
+
+    $width = count($counts) > 0 && is_array($counts[0]) ? count($counts[0]) : 0;
+    $ratings = null;
+    foreach ($counts as $row) {
+        if (! is_array($row) || ! array_is_list($row) || $width === 0 || count($row) !== $width) {
+            throw new InvalidArgumentException('Count rows must have the same positive width');
+        }
+
+        $total = 0;
+        foreach ($row as $count) {
+            if (! is_int($count) || $count < 0 || $count > 9007199254740991) {
+                throw new InvalidArgumentException('Counts must be nonnegative safe integers');
+            }
+
+            $total += $count;
+            if ($total > 9007199254740991) {
+                throw new InvalidArgumentException('Each item must have the same safe rating count of at least two');
+            }
+        }
+
+        if ($total < 2 || ($ratings !== null && $total !== $ratings)) {
+            throw new InvalidArgumentException('Each item must have the same safe rating count of at least two');
+        }
+
+        $ratings = $total;
+    }
+
+    $itemAgreements = [];
+    $proportions = array_fill(0, $width, 0.0);
+    $observed = null;
+    $expected = null;
+    $numerator = null;
+    $denominator = null;
+    $value = null;
+    if (count($counts) > 0) {
+        foreach ($counts as $row) {
+            $agreement = 0.0;
+            foreach ($row as $j => $count) {
+                $proportion = $count / $ratings;
+                $proportions[$j] += $proportion / count($counts);
+                $agreement += $proportion * (($count - 1) / ($ratings - 1));
+            }
+
+            $itemAgreements[] = $agreement;
+        }
+
+        $observed = array_sum($itemAgreements) / count($counts);
+        foreach ($counts[0] as $j => $count) {
+            if ($count !== $ratings) { continue; }
+
+            $constant = true;
+            foreach ($counts as $row) { if ($row[$j] !== $ratings) { $constant = false; break; } }
+
+            if ($constant) { $proportions = array_fill(0, $width, 0.0); $proportions[$j] = 1.0; break; }
+        }
+
+        $expected = 0.0;
+        foreach ($proportions as $proportion) {
+            $expected += $proportion * $proportion;
+        }
+
+        $numerator = $observed - $expected;
+        $denominator = 1 - $expected;
+        if ($denominator > 0) {
+            $value = $numerator / $denominator;
+        }
+    }
+
+    $reason = null;
+    if (count($counts) === 0) {
+        $reason = 'No rated items';
+    } elseif ($value === null) {
+        $reason = 'Expected agreement is one';
+    }
+
+    return [
+        'kind' => $value === null ? 'unavailable' : 'observed', 'value' => $value,
+        'reason' => $reason, 'unit' => 'item', 'itemCount' => count($counts),
+        'categoryCount' => $width, 'ratingsPerItem' => $ratings, 'itemAgreements' => $itemAgreements,
+        'categoryProportions' => $proportions, 'observedAgreement' => $observed,
+        'expectedAgreement' => $expected, 'numerator' => $numerator, 'denominator' => $denominator,
+    ];
+}
+
+/**
+ * @param list<list<int>> $counts @return array<string, mixed>
+ */
+function fleiss_kappa(array $counts): array
+{
+    return fleissKappa($counts);
+}
