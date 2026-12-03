@@ -334,5 +334,335 @@
         "counts": [520, 310196, 239, 4436557],
         "value": 1923.0265852548168,
         "degenerate": false
+    },
+    {
+        "name": "large-near-rounding",
+        "counts": [634004877786052, 695712783021116, 634004877786057, 695712783021120],
+        "value": 7.573412700989461e-16,
+        "degenerate": false
+    },
+    {
+        "name": "large-near-symmetric",
+        "counts": [1125899906842625, 1125899906842624, 1125899906842624, 1125899906842625],
+        "value": 8.881784197001248e-16,
+        "degenerate": false
+    },
+    {
+        "name": "large-extreme-sparse",
+        "counts": [1, 1, 1, 9007199254740988],
+        "value": 69.92842369487464,
+        "degenerate": false
+    },
+    {
+        "name": "large-degenerate",
+        "counts": [9007199254740991, 0, 0, 0],
+        "value": 0.0,
+        "degenerate": true
+    },
+    {
+        "name": "large-diagonal",
+        "counts": [4503599627370494, 1, 1, 4503599627370495],
+        "value": 1.2486629536330568e16,
+        "degenerate": false
+    },
+    {
+        "name": "large-antidiagonal",
+        "counts": [1, 4503599627370494, 4503599627370495, 1],
+        "value": 1.2486629536330568e16,
+        "degenerate": false
+    },
+    {
+        "name": "large-independent",
+        "counts": [1125899906842624, 1125899906842624, 1125899906842624, 1125899906842624],
+        "value": 0.0,
+        "degenerate": false
+    },
+    {
+        "name": "large-near-reference-0",
+        "counts": [982766414505426, 977064883504130, 982766414505412, 977064883504135],
+        "value": 9.184688197080377e-14,
+        "degenerate": false
+    },
+    {
+        "name": "large-near-reference-1",
+        "counts": [420390595680474, 789184568973414, 420390595680485, 789184568973411],
+        "value": 1.2316029925111867e-13,
+        "degenerate": false
+    },
+    {
+        "name": "large-near-reference-2",
+        "counts": [887147514420892, 975052025328874, 887147514420895, 975052025328869],
+        "value": 1.6818267140519235e-14,
+        "degenerate": false
+    },
+    {
+        "name": "large-near-reference-3",
+        "counts": [752986774846446, 242555321271955, 752986774846430, 242555321271957],
+        "value": 7.979641615262313e-14,
+        "degenerate": false
+    },
+    {
+        "name": "large-near-reference-4",
+        "counts": [738922328800109, 286819366535362, 738922328800099, 286819366535372],
+        "value": 2.4199185643131015e-13,
+        "degenerate": false
+    },
+    {
+        "name": "large-near-reference-5",
+        "counts": [967681503255588, 676115910827545, 967681503255594, 676115910827554],
+        "value": 1.0063042711755304e-14,
+        "degenerate": false
+    },
+    {
+        "name": "large-near-reference-6",
+        "counts": [748998146092216, 636154943650081, 748998146092223, 636154943650077],
+        "value": 4.2037175631016004e-14,
+        "degenerate": false
+    },
+    {
+        "name": "large-near-reference-7",
+        "counts": [364149791958670, 18992721669796, 364149791958668, 18992721669785],
+        "value": 2.9703784470544773e-12,
+        "degenerate": false
+    },
+    {
+        "name": "large-near-reference-8",
+        "counts": [21957067812942, 938508048210108, 21957067812958, 938508048210122],
+        "value": 5.465456037074113e-12,
+        "degenerate": false
+    },
+    {
+        "name": "large-near-reference-9",
+        "counts": [471706833908719, 234302733485084, 471706833908738, 234302733485066],
+        "value": 1.073357908214358e-12,
+        "degenerate": false
+    },
+    {
+        "name": "large-near-reference-10",
+        "counts": [185727277327864, 704079742669778, 185727277327860, 704079742669789],
+        "value": 1.0146761660001707e-13,
+        "degenerate": false
+    },
+    {
+        "name": "large-near-reference-11",
+        "counts": [912109271006243, 284480383915171, 912109271006263, 284480383915171],
+        "value": 5.21302979491598e-14,
+        "degenerate": false
+    },
+    {
+        "name": "large-near-reference-12",
+        "counts": [950393707825398, 217641627222930, 950393707825407, 217641627222926],
+        "value": 6.866986153353453e-14,
+        "degenerate": false
+    },
+    {
+        "name": "large-near-reference-13",
+        "counts": [676723542385783, 487110683407683, 676723542385785, 487110683407684],
+        "value": 1.153473251453006e-16,
+        "degenerate": false
+    },
+    {
+        "name": "large-near-reference-14",
+        "counts": [754318069659049, 292951060421064, 754318069659065, 292951060421081],
+        "value": 1.4302247965204745e-13,
+        "degenerate": false
+    },
+    {
+        "name": "large-near-reference-15",
+        "counts": [658648022805607, 22492046165711, 658648022805592, 22492046165698],
+        "value": 3.352182346368203e-12,
+        "degenerate": false
+    },
+    {
+        "name": "large-near-reference-16",
+        "counts": [407823125065388, 14215322942250, 407823125065403, 14215322942253],
+        "value": 2.0856341323496943e-13,
+        "degenerate": false
+    },
+    {
+        "name": "large-near-reference-17",
+        "counts": [281577284539339, 652608652605027, 281577284539335, 652608652605030],
+        "value": 3.477156089740982e-14,
+        "degenerate": false
+    },
+    {
+        "name": "large-near-reference-18",
+        "counts": [766310288191131, 376148000364089, 766310288191131, 376148000364104],
+        "value": 2.0061253622167127e-13,
+        "degenerate": false
+    },
+    {
+        "name": "large-near-reference-19",
+        "counts": [19120352171318, 508112644615037, 19120352171329, 508112644615019],
+        "value": 3.4365255825596924e-12,
+        "degenerate": false
+    },
+    {
+        "name": "large-near-reference-20",
+        "counts": [297807824745589, 658466019158002, 297807824745592, 658466019158015],
+        "value": 9.586110044213928e-15,
+        "degenerate": false
+    },
+    {
+        "name": "large-near-reference-21",
+        "counts": [534310093242005, 490108053891802, 534310093241993, 490108053891798],
+        "value": 2.6127163252279814e-14,
+        "degenerate": false
+    },
+    {
+        "name": "large-near-reference-22",
+        "counts": [988559456604036, 326913271389406, 988559456604020, 326913271389422],
+        "value": 5.210224922672939e-13,
+        "degenerate": false
+    },
+    {
+        "name": "large-near-reference-23",
+        "counts": [348650597465717, 397409429242743, 348650597465716, 397409429242740],
+        "value": 2.0344374943265096e-15,
+        "degenerate": false
+    },
+    {
+        "name": "large-near-reference-24",
+        "counts": [532861225188842, 590977273079536, 532861225188857, 590977273079555],
+        "value": 2.241910871194957e-15,
+        "degenerate": false
+    },
+    {
+        "name": "large-near-reference-25",
+        "counts": [901791254067594, 33671804252667, 901791254067585, 33671804252683],
+        "value": 3.8201204757618175e-12,
+        "degenerate": false
+    },
+    {
+        "name": "large-near-reference-26",
+        "counts": [271083858938616, 882345776009201, 271083858938622, 882345776009208],
+        "value": 2.0907230460153862e-14,
+        "degenerate": false
+    },
+    {
+        "name": "large-near-reference-27",
+        "counts": [318991080243891, 631921097069775, 318991080243878, 631921097069775],
+        "value": 1.7603564482682173e-13,
+        "degenerate": false
+    },
+    {
+        "name": "large-near-reference-28",
+        "counts": [757194836228631, 72388564630701, 757194836228635, 72388564630711],
+        "value": 5.831505613808537e-13,
+        "degenerate": false
+    },
+    {
+        "name": "large-near-reference-29",
+        "counts": [154172331583322, 897311547324231, 154172331583326, 897311547324232],
+        "value": 4.0559243616447015e-14,
+        "degenerate": false
+    },
+    {
+        "name": "large-near-reference-30",
+        "counts": [150313666495384, 453684760975506, 150313666495383, 453684760975505],
+        "value": 1.1171974429500096e-15,
+        "degenerate": false
+    },
+    {
+        "name": "large-near-reference-31",
+        "counts": [393661999229971, 524012664769300, 393661999229987, 524012664769293],
+        "value": 3.2777334203220485e-13,
+        "degenerate": false
+    },
+    {
+        "name": "large-near-reference-32",
+        "counts": [315853382428382, 933425418407778, 315853382428381, 933425418407761],
+        "value": 2.6714350867911634e-14,
+        "degenerate": false
+    },
+    {
+        "name": "large-near-reference-33",
+        "counts": [615538996981245, 80626470360251, 615538996981260, 80626470360254],
+        "value": 5.8762872329491356e-15,
+        "degenerate": false
+    },
+    {
+        "name": "large-near-reference-34",
+        "counts": [63262890131987, 747308464348425, 63262890131998, 747308464348430],
+        "value": 8.151402338875643e-13,
+        "degenerate": false
+    },
+    {
+        "name": "large-near-reference-35",
+        "counts": [864526287563336, 529105028844917, 864526287563340, 529105028844902],
+        "value": 1.784650459097302e-13,
+        "degenerate": false
+    },
+    {
+        "name": "large-near-reference-36",
+        "counts": [137960028758784, 643569287592884, 137960028758776, 643569287592873],
+        "value": 9.500078691689883e-14,
+        "degenerate": false
+    },
+    {
+        "name": "large-near-reference-37",
+        "counts": [102284701709324, 55864638055760, 102284701709310, 55864638055777],
+        "value": 3.5162653624891837e-12,
+        "degenerate": false
+    },
+    {
+        "name": "large-near-reference-38",
+        "counts": [768003914066341, 791185525539673, 768003914066338, 791185525539672],
+        "value": 1.3604370881640923e-15,
+        "degenerate": false
+    },
+    {
+        "name": "large-near-reference-39",
+        "counts": [59213043119256, 72741885996583, 59213043119275, 72741885996570],
+        "value": 4.073546248137367e-12,
+        "degenerate": false
+    },
+    {
+        "name": "large-near-reference-40",
+        "counts": [141718779683365, 190023422206887, 141718779683355, 190023422206886],
+        "value": 1.7307212061873512e-13,
+        "degenerate": false
+    },
+    {
+        "name": "large-near-reference-41",
+        "counts": [974285525327838, 745656165302169, 974285525327823, 745656165302177],
+        "value": 1.4413978382855752e-13,
+        "degenerate": false
+    },
+    {
+        "name": "large-near-reference-42",
+        "counts": [414629661194326, 851286948002813, 414629661194317, 851286948002804],
+        "value": 1.7282040059329315e-14,
+        "degenerate": false
+    },
+    {
+        "name": "large-near-reference-43",
+        "counts": [174239826208193, 287034166039472, 174239826208199, 287034166039458],
+        "value": 3.7535557270013144e-13,
+        "degenerate": false
+    },
+    {
+        "name": "large-near-reference-44",
+        "counts": [400681485408293, 189166704903240, 400681485408289, 189166704903229],
+        "value": 1.490626665449595e-13,
+        "degenerate": false
+    },
+    {
+        "name": "large-near-reference-45",
+        "counts": [409806790153073, 195498053431995, 409806790153074, 195498053432012],
+        "value": 4.72724139995209e-13,
+        "degenerate": false
+    },
+    {
+        "name": "large-near-reference-46",
+        "counts": [283596317205553, 888301664514400, 283596317205561, 888301664514417],
+        "value": 8.844971211344813e-15,
+        "degenerate": false
+    },
+    {
+        "name": "large-near-reference-47",
+        "counts": [578780823261448, 568359694592061, 578780823261446, 568359694592045],
+        "value": 8.744432346837961e-14,
+        "degenerate": false
     }
 ]

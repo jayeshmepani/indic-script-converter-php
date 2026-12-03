@@ -1973,7 +1973,7 @@ test('G² shared tables and invalid counts', static function (): void {
         same($r['observed'], [array_slice($c['counts'],0,2), array_slice($c['counts'],2)]);
     }
 
-    foreach ([[-1, 0, 0, 0], [67108864, 0, 0, 0], [67108863, 1, 0, 0], [1.5, 1, 1, 1], [true, 1, 1, 1]] as $c) {
+    foreach ([[-1, 0, 0, 0], [9007199254740992, 0, 0, 0], [9007199254740991, 1, 0, 0], [1.5, 1, 1, 1], [true, 1, 1, 1]] as $c) {
         throws(static fn(): array => likelihoodRatioG2(...$c));
     }
 });
