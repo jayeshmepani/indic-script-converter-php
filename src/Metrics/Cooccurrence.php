@@ -199,3 +199,29 @@ function cooccurrenceLocalMove(array $units, mixed $window, mixed $maxPasses): a
         'passes' => $passes, 'moveCount' => $moves, 'converged' => $converged, 'maxPasses' => $maxPasses, 'initialModularity' => $initial,
         'finalModularity' => $final, 'maxTotalEdgeWeight' => $limit, 'phase' => 'local move only'];
 }
+
+/**
+ * Contract a supplied partition; edge weights and loops are retained.
+ */
+function cooccurrenceAggregate(array $units, mixed $window, array $labels): array
+{
+    $scored = cooccurrenceModularity($units,$window,$labels);$graph = $scored['graph'];
+    $mapping = [];$nodes = [];$nodeToAggregate = [];
+    foreach ($labels as $original => $label) {
+        $key = ':'.$label;
+        if (!array_key_exists($key,$mapping)) { $mapping[$key] = count($nodes);$nodes[] = ['id' => count($nodes), 'label' => $label, 'memberNodeIds' => [], 'tokenCount' => 0]; }
+
+        $index = $mapping[$key];$nodeToAggregate[] = $index;$nodes[$index]['memberNodeIds'][] = $original;$nodes[$index]['tokenCount'] += $graph['nodes'][$original]['count'];
+    }
+
+    $edgeIds = [];$edges = [];
+    foreach ($graph['edges'] as $edge) {
+        $a = $nodeToAggregate[$edge['source']];$b = $nodeToAggregate[$edge['target']];$low = min($a,$b);$high = max($a,$b);$key = $low.':'.$high;
+        if (!array_key_exists($key,$edgeIds)) { $edgeIds[$key] = count($edges);$edges[] = ['source' => $low, 'target' => $high, 'count' => 0]; }
+
+        $edges[$edgeIds[$key]]['count'] += $edge['count'];
+    }
+
+    return ['kind' => 'observed', 'graph' => $graph, 'nodes' => $nodes, 'edges' => $edges, 'nodeToAggregate' => $nodeToAggregate,
+        'totalPairs' => $graph['totalPairs'], 'partitionModularity' => $scored['value'], 'directed' => false];
+}

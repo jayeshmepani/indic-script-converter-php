@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use function Lipimala\Metrics\cooccurrenceAggregate;
 use function Lipimala\Metrics\cooccurrenceClustering;
 use function Lipimala\Metrics\cooccurrenceDegrees;
 use function Lipimala\Metrics\cooccurrenceGraph;
@@ -2061,6 +2062,19 @@ test('deterministic local move shared cases and invalid limits', static function
     }
 
     foreach ([0, -1, true, 1.5, 9007199254740992] as $limit) { throws(static fn(): array => cooccurrenceLocalMove([],1,$limit)); }
+});
+
+test('partition contraction shared cases', static function (): void {
+    $cases = json_decode(file_get_contents(__DIR__.'/cooccurrence-aggregate.json'),true,512,JSON_THROW_ON_ERROR);
+    foreach ($cases as $c) {
+        $r = cooccurrenceAggregate($c['units'],$c['window'],$c['labels']);
+        same(array_map(static fn(array $n): array => [$n['label'], $n['memberNodeIds'], $n['tokenCount']],$r['nodes']),$c['nodes']);
+        same(array_map(static fn(array $e): array => [$e['source'], $e['target'], $e['count']],$r['edges']),$c['edges']);
+        same($r['nodeToAggregate'],$c['mapping']);same($r['totalPairs'],$c['total']);
+        if ($c['modularity'] === null) { same($r['partitionModularity'],null); } else { truthy(abs($r['partitionModularity'] - $c['modularity']) < 1e-12); }
+    }
+
+    throws(static fn(): array => cooccurrenceAggregate(['a', 'b'],1,[0]));
 });
 
 echo PHP_EOL, "Result: $tests tests passed; $assertions assertions passed.", PHP_EOL;
