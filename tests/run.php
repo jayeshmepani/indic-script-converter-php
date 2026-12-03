@@ -102,6 +102,7 @@ use function Lipimala\toPlainEnglishFromIast;
 use function Lipimala\Validation\adjustPValues;
 use function Lipimala\Validation\aggregateFeatureUtilities;
 use function Lipimala\Validation\binaryClassificationMetrics;
+use function Lipimala\Validation\blandAltman;
 use function Lipimala\Validation\boundaryMetrics;
 use function Lipimala\Validation\brierScore;
 use function Lipimala\Validation\candidateDecision;
@@ -1830,6 +1831,32 @@ test('Kendall tau-b uses shared vectors', static function (): void {
 test('Kendall rejects invalid observations', static function (): void {
     foreach ([[[1], []], [[null], [true]], [[INF], [1]]] as [$x, $y]) {
         throws(static fn(): array => kendallTauB($x, $y));
+    }
+});
+
+test('Bland–Altman uses shared vectors', static function (): void {
+    $cases = json_decode(file_get_contents(__DIR__ . '/bland-altman.json'), true, 512, JSON_THROW_ON_ERROR);
+    foreach ($cases as $case) {
+        $result = blandAltman($case['x'], $case['y']);
+        same($result['excludedItems'], $case['excluded']);
+        if ($case['points'] === null) { same($result['points'], null); } else {
+            same(count($result['points']), count($case['points']));
+            foreach ($case['points'] as $i => $point) {
+                foreach ($point as $field => $expected) {
+                    if (abs($result['points'][$i][$field] - $expected) > 1e-14) { throw new RuntimeException('Bland–Altman point mismatch'); }
+                }
+            }
+        }
+
+        if ($case['value'] === null) { same($result['value'], null); } else { foreach ($case['value'] as $field => $expected) {
+            if (abs($result['value'][$field] - $expected) > 1e-14) { throw new RuntimeException('Bland–Altman fixture mismatch'); }
+        } }
+    }
+});
+
+test('Bland–Altman rejects invalid observations', static function (): void {
+    foreach ([[[1], []], [[null], [true]], [[INF], [1]]] as [$x, $y]) {
+        throws(static fn(): array => blandAltman($x, $y));
     }
 });
 

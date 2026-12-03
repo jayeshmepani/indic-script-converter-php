@@ -464,3 +464,90 @@ function kendall_tau_b(array $x, array $y): array
 {
     return kendallTauB($x, $y);
 }
+
+/**
+ * Paired x-y differences with 1.96-sample-SD limits of agreement.
+ *
+ * @param list<float|int|null> $x
+ * @param list<float|int|null> $y
+ *
+ * @return array<string, mixed>
+ */
+function blandAltman(array $x, array $y): array
+{
+    $validated = spearmanRho($x, $y);
+    $n = $validated['evaluatedItems'];
+    $points = [];
+    $reason = null;
+    foreach ($x as $i => $a) {
+        if ($a === null || $y[$i] === null) { continue; }
+
+        $a = (float) $a;
+        $b = (float) $y[$i];
+        $difference = $a - $b;
+        $total = $a + $b;
+        $mean = is_finite($total) ? $total / 2 : $a / 2 + $b / 2;
+        if (! is_finite($difference) || ! is_finite($mean)) {
+            $reason = 'Paired differences exceed the finite numeric range';
+            break;
+        }
+
+        $points[] = ['mean' => $mean, 'difference' => $difference];
+    }
+
+    $bias = null;
+    $sd = null;
+    $lower = null;
+    $upper = null;
+    if ($reason === null && $n < 2) {
+        $reason = 'Fewer than two complete pairs';
+    } elseif ($reason === null) {
+        $scale = 0.0;
+        foreach ($points as $point) { $scale = max($scale, abs($point['difference'])); }
+
+        if ($scale > 0) {
+            $average = 0.0;
+            foreach ($points as $point) { $average += $point['difference'] / $scale / $n; }
+
+            $squared = 0.0;
+            foreach ($points as $point) {
+                $delta = $point['difference'] / $scale - $average;
+                $squared += $delta * $delta;
+            }
+
+            $bias = $average * $scale;
+            $sd = sqrt($squared / ($n - 1)) * $scale;
+        } else {
+            $bias = 0.0;
+            $sd = 0.0;
+        }
+
+        $lower = $bias - 1.96 * $sd;
+        $upper = $bias + 1.96 * $sd;
+        if (! is_finite($bias) || ! is_finite($sd) || ! is_finite($lower) || ! is_finite($upper)) {
+            $reason = 'Agreement limits exceed the finite numeric range';
+            $bias = null;
+            $sd = null;
+            $lower = null;
+            $upper = null;
+        }
+    }
+
+    return [
+        'kind' => $reason === null ? 'observed' : 'unavailable',
+        'value' => $reason === null ? ['bias' => $bias, 'sampleSD' => $sd, 'lowerLimit' => $lower, 'upperLimit' => $upper] : null,
+        'reason' => $reason, 'unit' => 'paired measurement', 'totalItems' => count($x),
+        'evaluatedItems' => $n, 'excludedItems' => count($x) - $n,
+        'coverage' => count($x) ? $n / count($x) : null,
+        'differenceConvention' => 'x-y', 'limitMultiplier' => 1.96,
+        'points' => count($points) === $n ? $points : null,
+    ];
+}
+
+/**
+ * @param list<float|int|null> $x @param list<float|int|null> $y @return array<string, mixed>
+ */
+function bland_altman(array $x, array $y): array
+{
+    return blandAltman($x, $y);
+}
