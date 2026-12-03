@@ -1,0 +1,50 @@
+[
+    {
+        "name": "empty",
+        "counts": [0, 0, 0, 0],
+        "value": null,
+        "degenerate": false
+    },
+    {
+        "name": "independent",
+        "counts": [10, 20, 20, 40],
+        "value": 0.0,
+        "degenerate": false
+    },
+    {
+        "name": "association",
+        "counts": [10, 20, 20, 10],
+        "value": 6.7959614718158985,
+        "degenerate": false
+    },
+    {
+        "name": "sparse",
+        "counts": [0, 10, 10, 0],
+        "value": 27.725887222397812,
+        "degenerate": false
+    },
+    {
+        "name": "degenerate",
+        "counts": [4, 6, 0, 0],
+        "value": 0.0,
+        "degenerate": true
+    },
+    {
+        "name": "near_independent",
+        "counts": [16777216, 16777215, 16777215, 16777216],
+        "value": 5.960464655174753e-8,
+        "degenerate": false
+    },
+    {
+        "name": "extreme",
+        "counts": [1, 1, 1, 67108860],
+        "value": 32.498475929736436,
+        "degenerate": false
+    },
+    {
+        "name": "row_zero",
+        "counts": [0, 0, 2, 5],
+        "value": 0.0,
+        "degenerate": true
+    }
+]

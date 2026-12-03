@@ -53,6 +53,7 @@
       "src/Metrics/Ngrams.php",
       "src/Metrics/Constraints.php",
       "src/Metrics/Pmi.php",
+      "src/Metrics/G2.php",
       "src/Metrics/Ranking.php",
       "src/Metrics/Dispersion.php",
       "src/Metrics/Herdan.php",

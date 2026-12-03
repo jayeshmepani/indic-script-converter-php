@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use function Lipimala\Metrics\likelihoodRatioG2;
 use function Lipimala\Metrics\pointwiseMutualInformation;
 use function Lipimala\Phonology\comparePhoneCandidates;
 use function Lipimala\Phonology\weightedPhoneEditDistance;
@@ -1959,6 +1960,21 @@ test('PMI shared cases and invalid tables', static function (): void {
 
     foreach ([[2, 1, 2, 3], [0, 8, 8, 10], [-1, 1, 1, 2], [0, 0, 0, 9007199254740992]] as $c) {
         throws(static fn(): array => pointwiseMutualInformation(...$c));
+    }
+});
+
+test('G² shared tables and invalid counts', static function (): void {
+    $cases = json_decode(file_get_contents(__DIR__.'/g2.json'), true, 512, JSON_THROW_ON_ERROR);
+    foreach ($cases as $c) {
+        $r = likelihoodRatioG2(...$c['counts']);
+        if ($c['value'] === null) { same($r['value'], null); } else { truthy(abs($r['value'] - $c['value']) <= max(1e-20, abs($c['value']) * 1e-10), $c['name']); }
+
+        same($r['degenerate'], $c['degenerate']);
+        same($r['observed'], [array_slice($c['counts'],0,2), array_slice($c['counts'],2)]);
+    }
+
+    foreach ([[-1, 0, 0, 0], [67108864, 0, 0, 0], [67108863, 1, 0, 0], [1.5, 1, 1, 1], [true, 1, 1, 1]] as $c) {
+        throws(static fn(): array => likelihoodRatioG2(...$c));
     }
 });
 

@@ -37,3 +37,5 @@ require_once __DIR__ . '/src/Metrics/Cosine.php';
 require_once __DIR__ . '/src/Phonology/EditDistance.php';
 
 require_once __DIR__ . '/src/Metrics/Pmi.php';
+
+require_once __DIR__ . '/src/Metrics/G2.php';
