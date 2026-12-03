@@ -96,3 +96,22 @@ function cooccurrenceClustering(array $units, mixed $window): array
 
     return ['kind' => 'observed', 'graph' => $graph, 'nodes' => $nodes, 'weighting' => 'unweighted', 'selfLoops' => 'excluded'];
 }
+
+/**
+ * PMI over both orientations of each position pair; self-loops are doubled.
+ */
+function cooccurrencePmi(array $units, mixed $window): array
+{
+    $report = cooccurrenceDegrees($units,$window); $graph = $report['graph']; $pairs = $graph['totalPairs'];
+    if ($pairs > intdiv(min(PHP_INT_MAX,9007199254740991),2)) { throw new InvalidArgumentException('Oriented pair count exceeds the safe integer limit'); }
+
+    $total = 2 * $pairs; $edges = [];
+    foreach ($graph['edges'] as $edge) {
+        $a = $edge['source']; $b = $edge['target']; $count = $edge['count']; $joint = $count * ($a === $b ? 2 : 1);
+        $pmi = pointwiseMutualInformation($joint,$report['nodes'][$a]['weightedDegree'],$report['nodes'][$b]['weightedDegree'],$total);
+        $edges[] = ['source' => $a, 'target' => $b, 'pairCount' => $count, 'pmi' => $pmi];
+    }
+
+    return ['kind' => $total ? 'observed' : 'unavailable', 'reason' => $total ? null : 'No co-occurrence pairs',
+        'graph' => $graph, 'sampleCount' => $total, 'orientation' => 'both directions', 'edges' => $edges];
+}

@@ -5,6 +5,7 @@ declare(strict_types=1);
 use function Lipimala\Metrics\cooccurrenceClustering;
 use function Lipimala\Metrics\cooccurrenceDegrees;
 use function Lipimala\Metrics\cooccurrenceGraph;
+use function Lipimala\Metrics\cooccurrencePmi;
 use function Lipimala\Metrics\likelihoodRatioG2;
 use function Lipimala\Metrics\pointwiseMutualInformation;
 use function Lipimala\Phonology\comparePhoneCandidates;
@@ -2011,6 +2012,21 @@ test('unweighted clustering shared cases', static function (): void {
         }
 
         same($r['weighting'],'unweighted'); same($r['selfLoops'],'excluded');
+    }
+});
+
+test('symmetric oriented graph PMI shared cases', static function (): void {
+    $cases = json_decode(file_get_contents(__DIR__.'/cooccurrence-pmi.json'),true,512,JSON_THROW_ON_ERROR);
+    foreach ($cases as $c) {
+        $r = cooccurrencePmi($c['units'],$c['window']);
+        same($r['sampleCount'],$c['sample']); same($r['kind'],$c['sample'] ? 'observed' : 'unavailable');
+        same(count($r['edges']),count($c['edges']));
+        foreach ($c['edges'] as $i => $v) {
+            $e = $r['edges'][$i];$p = $e['pmi'];
+            same([$e['source'], $e['target'], $e['pairCount']],array_slice($v,0,3));
+            same([$p['jointCount'], $p['xCount'], $p['yCount'], $p['totalCount']],[$v[3], $v[4], $v[5], $c['sample']]);
+            truthy(abs($p['value'] - $v[6]) < 1e-12);
+        }
     }
 });
 
