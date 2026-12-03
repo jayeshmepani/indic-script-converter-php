@@ -413,3 +413,54 @@ function spearman_rho(array $x, array $y): array
 {
     return spearmanRho($x, $y);
 }
+
+/**
+ * Kendall tau-b over complete pairs using quadratic-time pair enumeration.
+ *
+ * @param list<float|int|null> $x
+ * @param list<float|int|null> $y
+ *
+ * @return array<string, mixed>
+ */
+function kendallTauB(array $x, array $y): array
+{
+    $ranked = spearmanRho($x, $y);
+    $n = $ranked['evaluatedItems'];
+    if ($n * ($n - 1) / 2 > 9007199254740991) {
+        throw new InvalidArgumentException('Pair count exceeds the safe integer range');
+    }
+
+    $concordant = 0;
+    $discordant = 0;
+    $tiesX = 0;
+    $tiesY = 0;
+    $tiesBoth = 0;
+    for ($i = 0; $i < $n; ++$i) {
+        for ($j = $i + 1; $j < $n; ++$j) {
+            $a = $ranked['ranksX'][$i] <=> $ranked['ranksX'][$j];
+            $b = $ranked['ranksY'][$i] <=> $ranked['ranksY'][$j];
+            if ($a === 0 && $b === 0) { ++$tiesBoth; } elseif ($a === 0) { ++$tiesX; } elseif ($b === 0) { ++$tiesY; } elseif ($a === $b) { ++$concordant; } else { ++$discordant; }
+        }
+    }
+
+    $numerator = $concordant - $discordant;
+    $denominator = sqrt($concordant + $discordant + $tiesX) * sqrt($concordant + $discordant + $tiesY);
+    $value = $denominator !== 0.0 ? $numerator / $denominator : null;
+
+    return [
+        'kind' => $value === null ? 'unavailable' : 'observed', 'value' => $value,
+        'reason' => $value === null ? 'Insufficient variation in paired observations' : null,
+        'unit' => 'item pair', 'totalItems' => count($x), 'evaluatedItems' => $n,
+        'excludedItems' => count($x) - $n, 'coverage' => count($x) ? $n / count($x) : null,
+        'concordant' => $concordant, 'discordant' => $discordant, 'tiesXOnly' => $tiesX,
+        'tiesYOnly' => $tiesY, 'tiesBoth' => $tiesBoth, 'numerator' => $numerator, 'denominator' => $denominator,
+    ];
+}
+
+/**
+ * @param list<float|int|null> $x @param list<float|int|null> $y @return array<string, mixed>
+ */
+function kendall_tau_b(array $x, array $y): array
+{
+    return kendallTauB($x, $y);
+}

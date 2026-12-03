@@ -108,6 +108,7 @@ use function Lipimala\Validation\candidateDecision;
 use function Lipimala\Validation\cohenKappa;
 use function Lipimala\Validation\exactPatternMatch;
 use function Lipimala\Validation\fleissKappa;
+use function Lipimala\Validation\kendallTauB;
 use function Lipimala\Validation\observed;
 use function Lipimala\Validation\spearmanRho;
 use function Lipimala\Validation\weightedCohenKappa;
@@ -1813,6 +1814,22 @@ test('Spearman rho uses shared vectors', static function (): void {
 test('Spearman rejects invalid observations', static function (): void {
     foreach ([[[1], []], [[null], [true]], [[INF], [1]]] as [$x, $y]) {
         throws(static fn(): array => spearmanRho($x, $y));
+    }
+});
+
+test('Kendall tau-b uses shared vectors', static function (): void {
+    $cases = json_decode(file_get_contents(__DIR__ . '/kendall-tau-b.json'), true, 512, JSON_THROW_ON_ERROR);
+    foreach ($cases as $case) {
+        $result = kendallTauB($case['x'], $case['y']);
+        same(array_map(static fn(string $key): int => $result[$key], ['concordant', 'discordant', 'tiesXOnly', 'tiesYOnly', 'tiesBoth']), $case['counts']);
+        same($result['excludedItems'], $case['excluded']);
+        if ($case['value'] === null) { same($result['value'], null); } elseif (abs($result['value'] - $case['value']) > 1e-14) { throw new RuntimeException('Kendall fixture mismatch'); }
+    }
+});
+
+test('Kendall rejects invalid observations', static function (): void {
+    foreach ([[[1], []], [[null], [true]], [[INF], [1]]] as [$x, $y]) {
+        throws(static fn(): array => kendallTauB($x, $y));
     }
 });
 
