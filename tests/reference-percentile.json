@@ -58,5 +58,15 @@
         "bounds": [-5e307, 5e307],
         "value": 0.5,
         "clipped": false
+    },
+    {
+        "name": "subnormal halfway rounds to even",
+        "input": 5e-324,
+        "reference": [5e-324, 1e-323],
+        "lower": 0.5,
+        "upper": 1,
+        "bounds": [1e-323, 1e-323],
+        "value": null,
+        "clipped": null
     }
 ]
