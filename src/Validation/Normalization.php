@@ -96,3 +96,39 @@ function reference_min_max(mixed $value, mixed $minimum, mixed $maximum): array
 {
     return referenceMinMax($value, $minimum, $maximum);
 }
+
+/**
+ * Scale against type-7 quantiles of a fixed training reference.
+ */
+function referencePercentileClip(mixed $value, array $reference, mixed $lowerQuantile, mixed $upperQuantile): array
+{
+    if (! array_is_list($reference) || count($reference) === 0) {
+        throw new InvalidArgumentException('Reference must be a nonempty list of finite numbers');
+    }
+
+    foreach ([$value, $lowerQuantile, $upperQuantile, ...$reference] as $v) {
+        if ((! is_int($v) && ! is_float($v)) || ! is_finite($v)) {
+            throw new InvalidArgumentException('Inputs must be finite numbers');
+        }
+    }
+
+    if (! (0 <= $lowerQuantile && $lowerQuantile < $upperQuantile && $upperQuantile <= 1)) {
+        throw new InvalidArgumentException('Quantiles must satisfy 0 <= lower < upper <= 1');
+    }
+
+    $ordered = array_map(floatval(...), $reference);
+    sort($ordered, SORT_NUMERIC);
+    $quantile = static function (float $p) use ($ordered): float {
+        $h = (count($ordered) - 1) * $p;
+        $lo = (int) floor($h);
+        $hi = (int) ceil($h);
+        $fraction = $h - $lo;
+        if ($ordered[$lo] === $ordered[$hi]) { return $ordered[$lo]; }
+
+        return $ordered[$lo] * (1 - $fraction) + $ordered[$hi] * $fraction;
+    };
+
+    return [...referenceMinMax($value, $quantile((float) $lowerQuantile), $quantile((float) $upperQuantile)),
+        'referenceCount' => count($ordered), 'lowerQuantile' => (float) $lowerQuantile,
+        'upperQuantile' => (float) $upperQuantile, 'quantileMethod' => 'type-7-linear'];
+}

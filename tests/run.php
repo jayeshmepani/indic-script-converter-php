@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use function Lipimala\Validation\referenceMinMax;
+use function Lipimala\Validation\referencePercentileClip;
 use function Lipimala\Validation\referenceZScore;
 use function Lipimala\Validation\spearmanExactIntegers;
 
@@ -1880,6 +1881,20 @@ test('exact integer ranks use shared vectors', static function (): void {
         } catch (InvalidArgumentException) {}
     }
 
+});
+
+test('reference percentile clipping uses shared vectors', static function (): void {
+    $cases = json_decode(file_get_contents(__DIR__.'/reference-percentile.json'), true, 512, JSON_THROW_ON_ERROR);
+    foreach ($cases as $c) {
+        $r = referencePercentileClip($c['input'], $c['reference'], $c['lower'], $c['upper']);
+        if ($r['referenceMinimum'] != $c['bounds'][0] || $r['referenceMaximum'] != $c['bounds'][1] || ($c['value'] === null ? $r['value'] !== null : $r['value'] === null || abs($r['value'] - $c['value']) > 1e-14) || $r['clipped'] !== $c['clipped']) {
+            throw new RuntimeException('Reference percentile fixture mismatch: '.$c['name']);
+        }
+    }
+
+    foreach ([[1, [], .1, .9], [1, [1], .9, .1], [1, [true], .1, .9]] as $args) {
+        throws(static fn(): array => referencePercentileClip(...$args));
+    }
 });
 
 echo PHP_EOL, "Result: $tests tests passed; $assertions assertions passed.", PHP_EOL;
