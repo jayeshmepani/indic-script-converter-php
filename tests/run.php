@@ -108,6 +108,7 @@ use function Lipimala\Validation\candidateDecision;
 use function Lipimala\Validation\cohenKappa;
 use function Lipimala\Validation\exactPatternMatch;
 use function Lipimala\Validation\observed;
+use function Lipimala\Validation\weightedCohenKappa;
 
 use const Lipimala\Verification\DEVANAGARI_SMOKE_SAMPLES;
 use const Lipimala\Verification\GUJARATI_SMOKE_SAMPLES;
@@ -1741,6 +1742,32 @@ test('Cohen kappa uses shared vectors', static function (): void {
 test('Cohen kappa rejects invalid ratings', static function (): void {
     throws(static fn(): array => cohenKappa(['a'], []));
     throws(static fn(): array => cohenKappa([null], [7]));
+});
+
+test('weighted Cohen kappa uses shared vectors', static function (): void {
+    $cases = json_decode(file_get_contents(__DIR__ . '/weighted-cohen-kappa.json'), true, 512, JSON_THROW_ON_ERROR);
+    foreach ($cases as $case) {
+        $result = weightedCohenKappa($case['raterA'], $case['raterB'], $case['order'], $case['weighting']);
+        foreach ($case['expected'] as $key => $expected) {
+            if (is_int($expected) || is_float($expected)) {
+                if (! is_float($result[$key]) || abs($result[$key] - $expected) > 1e-14) {
+                    throw new RuntimeException('Weighted kappa differs from fixture: ' . $case['name']);
+                }
+            } else {
+                same($result[$key], $expected);
+            }
+        }
+
+        same($result['categoryOrder'], $case['order']);
+        same($result['weighting'], $case['weighting']);
+        same($result['nominal']['evaluatedItems'], $case['evaluatedItems']);
+    }
+});
+
+test('weighted Cohen kappa rejects invalid scales', static function (): void {
+    throws(static fn(): array => weightedCohenKappa(['unknown'], ['low'], ['low', 'high'], 'linear'));
+    throws(static fn(): array => weightedCohenKappa([], [], ['low', 'low'], 'linear'));
+    throws(static fn(): array => weightedCohenKappa([], [], ['low', 'high'], 'other'));
 });
 
 echo PHP_EOL, "Result: $tests tests passed; $assertions assertions passed.", PHP_EOL;
