@@ -1,0 +1,82 @@
+[
+    {
+        "name": "empty",
+        "units": [],
+        "window": 2,
+        "nodes": [],
+        "edges": [],
+        "total": 0
+    },
+    {
+        "name": "single",
+        "units": ["a"],
+        "window": 9,
+        "nodes": [["a", 1]],
+        "edges": [],
+        "total": 0
+    },
+    {
+        "name": "adjacent",
+        "units": ["a", "b", "a"],
+        "window": 1,
+        "nodes": [
+            ["a", 2],
+            ["b", 1]
+        ],
+        "edges": [[0, 1, 2]],
+        "total": 2
+    },
+    {
+        "name": "self loop",
+        "units": ["a", "b", "a"],
+        "window": 2,
+        "nodes": [
+            ["a", 2],
+            ["b", 1]
+        ],
+        "edges": [
+            [0, 1, 2],
+            [0, 0, 1]
+        ],
+        "total": 3
+    },
+    {
+        "name": "edge ordering",
+        "units": ["a", "b", "c", "a"],
+        "window": 1,
+        "nodes": [
+            ["a", 2],
+            ["b", 1],
+            ["c", 1]
+        ],
+        "edges": [
+            [0, 1, 1],
+            [1, 2, 1],
+            [0, 2, 1]
+        ],
+        "total": 3
+    },
+    {
+        "name": "empty numeric and unicode",
+        "units": ["", "0", "", "क"],
+        "window": 1,
+        "nodes": [
+            ["", 2],
+            ["0", 1],
+            ["क", 1]
+        ],
+        "edges": [
+            [0, 1, 2],
+            [0, 2, 1]
+        ],
+        "total": 3
+    },
+    {
+        "name": "all equal",
+        "units": ["a", "a", "a", "a"],
+        "window": 99,
+        "nodes": [["a", 4]],
+        "edges": [[0, 0, 6]],
+        "total": 6
+    }
+]

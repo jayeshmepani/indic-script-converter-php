@@ -54,6 +54,7 @@
       "src/Metrics/Constraints.php",
       "src/Metrics/Pmi.php",
       "src/Metrics/G2.php",
+      "src/Metrics/Cooccurrence.php",
       "src/Metrics/Ranking.php",
       "src/Metrics/Dispersion.php",
       "src/Metrics/Herdan.php",

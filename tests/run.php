@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use function Lipimala\Metrics\cooccurrenceGraph;
 use function Lipimala\Metrics\likelihoodRatioG2;
 use function Lipimala\Metrics\pointwiseMutualInformation;
 use function Lipimala\Phonology\comparePhoneCandidates;
@@ -1976,6 +1977,21 @@ test('G² shared tables and invalid counts', static function (): void {
     foreach ([[-1, 0, 0, 0], [9007199254740992, 0, 0, 0], [9007199254740991, 1, 0, 0], [1.5, 1, 1, 1], [true, 1, 1, 1]] as $c) {
         throws(static fn(): array => likelihoodRatioG2(...$c));
     }
+});
+
+test('shared undirected window cases', static function (): void {
+    $cases = json_decode(file_get_contents(__DIR__.'/cooccurrence.json'),true,512,JSON_THROW_ON_ERROR);
+    foreach ($cases as $c) {
+        $r = cooccurrenceGraph($c['units'],$c['window']);
+        same(array_map(static fn(array $n): array => [$n['unit'], $n['count']],$r['nodes']),$c['nodes']);
+        same(array_map(static fn(array $e): array => [$e['source'], $e['target'], $e['count']],$r['edges']),$c['edges']);
+        same($r['totalPairs'],$c['total']); same($r['directed'],false);
+    }
+
+    foreach ([0, -1, 1.5, true, 9007199254740992] as $w) { throws(static fn(): array => cooccurrenceGraph([],$w)); }
+
+    throws(static fn(): array => cooccurrenceGraph(['a', 1],1));
+    throws(static fn(): array => cooccurrenceGraph(["\xFF"],1));
 });
 
 echo PHP_EOL, "Result: $tests tests passed; $assertions assertions passed.", PHP_EOL;
