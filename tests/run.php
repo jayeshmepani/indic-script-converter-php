@@ -2,6 +2,8 @@
 
 declare(strict_types=1);
 
+use function Lipimala\Validation\referenceZScore;
+
 require_once __DIR__ . '/../autoload.php';
 require_once __DIR__ . '/../tools/latn_iast_transliteration_verification/example_latn_iast.php';
 require_once __DIR__ . '/../tools/latn_iast_transliteration_verification/example_deva.php';
@@ -1658,6 +1660,25 @@ test('adjacent cohesion shared examples', static function (): void {
 
     throws(static fn(): array => adjacentCohesion([[1], [1, 2]]));
     throws(static fn(): array => adjacentCohesion([null]));
+});
+
+test('reference z-score uses shared vectors', static function (): void {
+    $cases = json_decode(file_get_contents(__DIR__ . '/reference-z-score.json'), true, 512, JSON_THROW_ON_ERROR);
+    foreach ($cases as $case) {
+        $result = referenceZScore($case['value'], $case['mean'], $case['sd']);
+        same($result['kind'], $case['expected'] === null ? 'unavailable' : 'observed');
+        if ($case['expected'] === null) {
+            same($result['value'], null);
+        } elseif (abs($result['value'] - $case['expected']) > 1e-14) {
+            throw new RuntimeException('Z-score differs from fixture');
+        }
+    }
+
+    foreach ([true, null, NAN, INF] as $bad) {
+        throws(static fn(): array => referenceZScore($bad, 0, 1));
+    }
+
+    throws(static fn(): array => referenceZScore(1, 0, -1));
 });
 
 echo PHP_EOL, "Result: $tests tests passed; $assertions assertions passed.", PHP_EOL;
