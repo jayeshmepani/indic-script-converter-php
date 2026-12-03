@@ -27,3 +27,35 @@ function pointwiseMutualInformation(int $joint, int $xCount, int $yCount, int $t
         'reason' => $joint === 0 ? 'PMI is not finite without positive joint count' : null,
         'jointCount' => $joint, 'xCount' => $xCount, 'yCount' => $yCount, 'totalCount' => $total, 'unit' => 'bits', 'smoothing' => 'none'];
 }
+
+/**
+ * Conditional entropy H(Y|X) for rectangular joint counts.
+ */
+function conditionalEntropy(array $counts): array
+{
+    if (!array_is_list($counts)) { throw new InvalidArgumentException('Counts must be a rectangular list of rows'); }
+
+    foreach ($counts as $row) { if (!is_array($row) || !array_is_list($row)) { throw new InvalidArgumentException('Counts must be a rectangular list of rows'); } }
+
+    $width = $counts !== [] ? count($counts[0]) : 0; $total = 0; $rowTotals = []; $limit = min(PHP_INT_MAX,9007199254740991);
+    foreach ($counts as $row) {
+        if (count($row) !== $width) { throw new InvalidArgumentException('Counts must be rectangular'); }
+
+        $sum = 0;
+        foreach ($row as $n) {
+            if (!is_int($n) || $n < 0 || $n > $limit - $total) { throw new InvalidArgumentException('Counts must be nonnegative safe integers with a safe total'); }
+
+            $total += $n; $sum += $n;
+        }
+
+        $rowTotals[] = $sum;
+    }
+
+    $value = null;
+    if ($total) {
+        $value = 0.0;
+        foreach ($counts as $i => $row) { foreach ($row as $n) { if ($n) { $value -= ($n / $total) * log($n / $rowTotals[$i],2); } } }
+    }
+
+    return ['kind' => $total ? 'observed' : 'unavailable', 'value' => $value, 'reason' => $total ? null : 'Joint sample is empty', 'totalCount' => $total, 'rowTotals' => $rowTotals, 'unit' => 'bits', 'smoothing' => 'none'];
+}

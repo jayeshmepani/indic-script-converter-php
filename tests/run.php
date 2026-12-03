@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use function Lipimala\Metrics\conditionalEntropy;
 use function Lipimala\Metrics\cooccurrenceAggregate;
 use function Lipimala\Metrics\cooccurrenceClustering;
 use function Lipimala\Metrics\cooccurrenceDegrees;
@@ -2089,6 +2090,16 @@ test('multilevel local moves and contraction shared cases', static function (): 
 
     throws(static fn(): array => cooccurrenceLouvain(['a'], 1, 0, 1));
     throws(static fn(): array => cooccurrenceLouvain(['a'], 1, 1, 0));
+});
+
+test('conditional entropy shared cases', static function (): void {
+    $cases = json_decode(file_get_contents(__DIR__.'/conditional-entropy.json'),true,512,JSON_THROW_ON_ERROR);
+    foreach ($cases as $c) {
+        $r = conditionalEntropy($c['counts']); same($r['rowTotals'],$c['rows']);
+        if ($c['value'] === null) { same($r['value'],null); } else { truthy(abs($r['value'] - $c['value']) < 1e-12); }
+    }
+
+    foreach ([[[1], [1, 2]], [[-1]], [[true]], [[9007199254740991, 1]]] as $x) { throws(static fn(): array => conditionalEntropy($x)); }
 });
 
 echo PHP_EOL, "Result: $tests tests passed; $assertions assertions passed.", PHP_EOL;
