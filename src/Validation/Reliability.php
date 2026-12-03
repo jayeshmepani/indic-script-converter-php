@@ -445,7 +445,7 @@ function kendallTauB(array $x, array $y): array
 
     $numerator = $concordant - $discordant;
     $denominator = sqrt($concordant + $discordant + $tiesX) * sqrt($concordant + $discordant + $tiesY);
-    $value = $denominator !== 0.0 ? $numerator / $denominator : null;
+    $value = $denominator !== 0.0 ? max(-1.0, min(1.0, $numerator / $denominator)) : null;
 
     return [
         'kind' => $value === null ? 'unavailable' : 'observed', 'value' => $value,

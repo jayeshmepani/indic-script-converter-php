@@ -1811,6 +1811,7 @@ test('Spearman rho uses shared vectors', static function (): void {
 
         same($result['excludedItems'], $case['excluded']);
         if ($result['value'] !== null && ($result['value'] < -1 || $result['value'] > 1)) { throw new RuntimeException('Spearman result outside [-1, 1]'); }
+
         if ($case['value'] === null) { same($result['value'], null); } elseif (abs($result['value'] - $case['value']) > 1e-14) { throw new RuntimeException('Spearman fixture mismatch'); }
     }
 });
@@ -1827,6 +1828,8 @@ test('Kendall tau-b uses shared vectors', static function (): void {
         $result = kendallTauB($case['x'], $case['y']);
         same(array_map(static fn(string $key): int => $result[$key], ['concordant', 'discordant', 'tiesXOnly', 'tiesYOnly', 'tiesBoth']), $case['counts']);
         same($result['excludedItems'], $case['excluded']);
+        if ($result['value'] !== null && ($result['value'] < -1 || $result['value'] > 1)) { throw new RuntimeException('Kendall result outside [-1, 1]'); }
+
         if ($case['value'] === null) { same($result['value'], null); } elseif (abs($result['value'] - $case['value']) > 1e-14) { throw new RuntimeException('Kendall fixture mismatch'); }
     }
 });
