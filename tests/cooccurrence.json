@@ -5,7 +5,8 @@
         "window": 2,
         "nodes": [],
         "edges": [],
-        "total": 0
+        "total": 0,
+        "degrees": []
     },
     {
         "name": "single",
@@ -13,7 +14,8 @@
         "window": 9,
         "nodes": [["a", 1]],
         "edges": [],
-        "total": 0
+        "total": 0,
+        "degrees": [[0, 0]]
     },
     {
         "name": "adjacent",
@@ -24,7 +26,11 @@
             ["b", 1]
         ],
         "edges": [[0, 1, 2]],
-        "total": 2
+        "total": 2,
+        "degrees": [
+            [1, 2],
+            [1, 2]
+        ]
     },
     {
         "name": "self loop",
@@ -38,7 +44,11 @@
             [0, 1, 2],
             [0, 0, 1]
         ],
-        "total": 3
+        "total": 3,
+        "degrees": [
+            [3, 4],
+            [1, 2]
+        ]
     },
     {
         "name": "edge ordering",
@@ -54,7 +64,12 @@
             [1, 2, 1],
             [0, 2, 1]
         ],
-        "total": 3
+        "total": 3,
+        "degrees": [
+            [2, 2],
+            [2, 2],
+            [2, 2]
+        ]
     },
     {
         "name": "empty numeric and unicode",
@@ -69,7 +84,12 @@
             [0, 1, 2],
             [0, 2, 1]
         ],
-        "total": 3
+        "total": 3,
+        "degrees": [
+            [2, 3],
+            [1, 2],
+            [1, 1]
+        ]
     },
     {
         "name": "all equal",
@@ -77,6 +97,7 @@
         "window": 99,
         "nodes": [["a", 4]],
         "edges": [[0, 0, 6]],
-        "total": 6
+        "total": 6,
+        "degrees": [[2, 12]]
     }
 ]

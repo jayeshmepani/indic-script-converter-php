@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use function Lipimala\Metrics\cooccurrenceDegrees;
 use function Lipimala\Metrics\cooccurrenceGraph;
 use function Lipimala\Metrics\likelihoodRatioG2;
 use function Lipimala\Metrics\pointwiseMutualInformation;
@@ -1986,6 +1987,9 @@ test('shared undirected window cases', static function (): void {
         same(array_map(static fn(array $n): array => [$n['unit'], $n['count']],$r['nodes']),$c['nodes']);
         same(array_map(static fn(array $e): array => [$e['source'], $e['target'], $e['count']],$r['edges']),$c['edges']);
         same($r['totalPairs'],$c['total']); same($r['directed'],false);
+        $d = cooccurrenceDegrees($c['units'], $c['window']);
+        same(array_map(static fn(array $n): array => [$n['degree'], $n['weightedDegree']], $d['nodes']), $c['degrees']);
+        same($d['graph'], $r); same($d['selfLoopContribution'], 2);
     }
 
     foreach ([0, -1, 1.5, true, 9007199254740992] as $w) { throws(static fn(): array => cooccurrenceGraph([],$w)); }

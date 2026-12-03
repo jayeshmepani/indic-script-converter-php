@@ -46,3 +46,24 @@ function cooccurrenceGraph(array $units, mixed $window): array
     return ['kind' => 'observed', 'unit' => 'caller-supplied string', 'directed' => false,
         'window' => $window, 'tokenCount' => $n, 'totalPairs' => $total, 'nodes' => $nodes, 'edges' => $edges];
 }
+
+/**
+ * Undirected degree and count-weighted degree; self-loops contribute twice.
+ */
+function cooccurrenceDegrees(array $units, mixed $window): array
+{
+    $graph = cooccurrenceGraph($units, $window);
+    $nodes = array_map(static fn(array $node): array => ['id' => $node['id'], 'degree' => 0, 'weightedDegree' => 0], $graph['nodes']);
+    $limit = min(PHP_INT_MAX, 9007199254740991);
+    foreach ($graph['edges'] as $edge) {
+        foreach ([$edge['source'], $edge['target']] as $index) {
+            if ($nodes[$index]['degree'] === $limit || $nodes[$index]['weightedDegree'] > $limit - $edge['count']) {
+                throw new InvalidArgumentException('Degree exceeds the safe integer limit');
+            }
+
+            ++$nodes[$index]['degree']; $nodes[$index]['weightedDegree'] += $edge['count'];
+        }
+    }
+
+    return ['kind' => 'observed', 'graph' => $graph, 'nodes' => $nodes, 'selfLoopContribution' => 2];
+}
