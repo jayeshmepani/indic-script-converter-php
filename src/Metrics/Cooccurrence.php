@@ -151,22 +151,18 @@ function cooccurrenceModularity(array $units, mixed $window, array $labels): arr
 /**
  * Deterministic one-level positive modularity moves; aggregation is excluded.
  */
-function cooccurrenceLocalMove(array $units, mixed $window, mixed $maxPasses): array
+function weightedLocalMove(int $n, array $edges, int $m, int $maxPasses): array
 {
-    if (!is_int($maxPasses) || $maxPasses <= 0 || $maxPasses > 9007199254740991) { throw new InvalidArgumentException('max_passes must be a positive safe integer'); }
+    $labels = $n ? range(0,$n - 1) : [];
+    $degrees = array_fill(0,$n,0);
+    foreach ($edges as $edge) { $degrees[$edge['source']] += $edge['count']; $degrees[$edge['target']] += $edge['count']; }
 
-    $report = cooccurrenceDegrees($units,$window);$graph = $report['graph'];$m = $graph['totalPairs'];
-    $limit = PHP_INT_SIZE >= 8 ? 33554431 : 16383;
-    if ($m > $limit) { throw new InvalidArgumentException('Graph edge weight exceeds the exact-gain limit'); }
-
-    $n = count($graph['nodes']);$labels = $n ? range(0,$n - 1) : [];
-    $degrees = array_column($report['nodes'],'weightedDegree');$volumes = $degrees;$adjacency = array_fill(0,$n,[]);
-    foreach ($graph['edges'] as $edge) {
+    $volumes = $degrees;$adjacency = array_fill(0,$n,[]);
+    foreach ($edges as $edge) {
         $a = $edge['source'];$b = $edge['target'];$w = $edge['count'];
         if ($a !== $b) { $adjacency[$a][] = [$b, $w];$adjacency[$b][] = [$a, $w]; }
     }
 
-    $initial = $m ? cooccurrenceModularity($units,$window,$labels)['value'] : null;
     $passes = 0;$moves = 0;$converged = $m === 0;
     while ($m && $passes < $maxPasses) {
         $moved = false;
@@ -192,6 +188,21 @@ function cooccurrenceLocalMove(array $units, mixed $window, mixed $maxPasses): a
         ++$passes;
         if (!$moved) { $converged = true;break; }
     }
+
+    return [$labels, $passes, $moves, $converged];
+}
+
+function cooccurrenceLocalMove(array $units, mixed $window, mixed $maxPasses): array
+{
+    if (!is_int($maxPasses) || $maxPasses <= 0 || $maxPasses > 9007199254740991) { throw new InvalidArgumentException('max_passes must be a positive safe integer'); }
+
+    $report = cooccurrenceDegrees($units,$window);$graph = $report['graph'];$m = $graph['totalPairs'];
+    $limit = PHP_INT_SIZE >= 8 ? 33554431 : 16383;
+    if ($m > $limit) { throw new InvalidArgumentException('Graph edge weight exceeds the exact-gain limit'); }
+
+    $n = count($graph['nodes']);
+    $initial = $m ? cooccurrenceModularity($units,$window,range(0,$n - 1))['value'] : null;
+    [$labels,$passes,$moves,$converged] = weightedLocalMove($n,$graph['edges'],$m,$maxPasses);
 
     $final = $m ? cooccurrenceModularity($units,$window,$labels)['value'] : null;
 
@@ -224,4 +235,46 @@ function cooccurrenceAggregate(array $units, mixed $window, array $labels): arra
 
     return ['kind' => 'observed', 'graph' => $graph, 'nodes' => $nodes, 'edges' => $edges, 'nodeToAggregate' => $nodeToAggregate,
         'totalPairs' => $graph['totalPairs'], 'partitionModularity' => $scored['value'], 'directed' => false];
+}
+
+function cooccurrenceLouvain(array $units, mixed $window, mixed $maxPasses, mixed $maxLevels): array
+{
+    foreach ([$maxPasses, $maxLevels] as $limitValue) {
+        if (!is_int($limitValue) || $limitValue <= 0 || $limitValue > 9007199254740991) { throw new InvalidArgumentException('Limits must be positive safe integers'); }
+    }
+
+    $graph = cooccurrenceGraph($units,$window); $m = $graph['totalPairs'];
+    $limit = PHP_INT_SIZE >= 8 ? 33554431 : 16383;
+    if ($m > $limit) { throw new InvalidArgumentException('Graph edge weight exceeds the exact-gain limit'); }
+
+    $n = count($graph['nodes']); $partition = $n ? range(0,$n - 1) : []; $edges = $graph['edges'];
+    $initial = $m ? cooccurrenceModularity($units,$window,$partition)['value'] : null;
+    $levels = []; $converged = !$m;
+    for ($level = 0; $m && $level < $maxLevels; ++$level) {
+        [$labels,$passes,$moves,$done] = weightedLocalMove($n,$edges,$m,$maxPasses);
+        $ids = []; $mapping = [];
+        foreach ($labels as $label) { if (!array_key_exists($label,$ids)) { $ids[$label] = count($ids); } $mapping[] = $ids[$label]; }
+
+        $groups = count($ids);
+        $levels[] = ['nodeCount' => $n, 'edgeCount' => count($edges), 'passes' => $passes, 'moveCount' => $moves, 'converged' => $done, 'communityCount' => $groups, 'nodeToCommunity' => $mapping];
+        $partition = array_map(static fn(int $i): int => $mapping[$i], $partition);
+        if (!$done) { break; }
+
+        if ($groups === $n) { $converged = true; break; }
+
+        $merged = [];
+        foreach ($edges as $edge) {
+            $a = min($mapping[$edge['source']],$mapping[$edge['target']]); $b = max($mapping[$edge['source']],$mapping[$edge['target']]); $key = $a.','.$b;
+            $merged[$key] ??= ['source' => $a, 'target' => $b, 'count' => 0];
+
+            $merged[$key]['count'] += $edge['count'];
+        }
+
+        $edges = array_values($merged); $n = $groups;
+    }
+
+    $final = $m ? cooccurrenceModularity($units,$window,$partition)['value'] : null;
+
+    return ['kind' => $m ? 'observed' : 'unavailable', 'reason' => $m ? null : 'Graph has no edge weight', 'graph' => $graph, 'partition' => $partition, 'levels' => $levels, 'converged' => $converged,
+        'maxPasses' => $maxPasses, 'maxLevels' => $maxLevels, 'initialModularity' => $initial, 'finalModularity' => $final, 'maxTotalEdgeWeight' => $limit, 'phase' => 'multilevel'];
 }

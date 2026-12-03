@@ -1,0 +1,238 @@
+[
+    {
+        "name": "empty",
+        "units": [],
+        "window": 1,
+        "maxPasses": 4,
+        "maxLevels": 4,
+        "partition": [],
+        "levels": [],
+        "converged": true
+    },
+    {
+        "name": "isolated",
+        "units": ["x"],
+        "window": 1,
+        "maxPasses": 4,
+        "maxLevels": 4,
+        "partition": [0],
+        "levels": [],
+        "converged": true
+    },
+    {
+        "name": "self loop",
+        "units": ["a", "a", "a", "a"],
+        "window": 1,
+        "maxPasses": 4,
+        "maxLevels": 4,
+        "partition": [0],
+        "levels": [
+            {
+                "nodeCount": 1,
+                "edgeCount": 1,
+                "passes": 1,
+                "moveCount": 0,
+                "converged": true,
+                "communityCount": 1,
+                "nodeToCommunity": [0]
+            }
+        ],
+        "converged": true
+    },
+    {
+        "name": "multilevel",
+        "units": [
+            "h",
+            "d",
+            "g",
+            "d",
+            "a",
+            "c",
+            "b",
+            "g",
+            "c",
+            "f",
+            "g",
+            "g",
+            "g",
+            "f",
+            "i",
+            "h",
+            "b",
+            "c",
+            "d"
+        ],
+        "window": 1,
+        "maxPasses": 20,
+        "maxLevels": 10,
+        "partition": [0, 1, 2, 1, 1, 1, 2, 0],
+        "levels": [
+            {
+                "nodeCount": 8,
+                "edgeCount": 14,
+                "passes": 2,
+                "moveCount": 4,
+                "converged": true,
+                "communityCount": 4,
+                "nodeToCommunity": [0, 1, 2, 1, 3, 3, 2, 0]
+            },
+            {
+                "nodeCount": 4,
+                "edgeCount": 10,
+                "passes": 2,
+                "moveCount": 2,
+                "converged": true,
+                "communityCount": 3,
+                "nodeToCommunity": [0, 1, 2, 1]
+            },
+            {
+                "nodeCount": 3,
+                "edgeCount": 6,
+                "passes": 1,
+                "moveCount": 0,
+                "converged": true,
+                "communityCount": 3,
+                "nodeToCommunity": [0, 1, 2]
+            }
+        ],
+        "converged": true
+    },
+    {
+        "name": "level cap",
+        "units": [
+            "h",
+            "d",
+            "g",
+            "d",
+            "a",
+            "c",
+            "b",
+            "g",
+            "c",
+            "f",
+            "g",
+            "g",
+            "g",
+            "f",
+            "i",
+            "h",
+            "b",
+            "c",
+            "d"
+        ],
+        "window": 1,
+        "maxPasses": 20,
+        "maxLevels": 1,
+        "partition": [0, 1, 2, 1, 3, 3, 2, 0],
+        "levels": [
+            {
+                "nodeCount": 8,
+                "edgeCount": 14,
+                "passes": 2,
+                "moveCount": 4,
+                "converged": true,
+                "communityCount": 4,
+                "nodeToCommunity": [0, 1, 2, 1, 3, 3, 2, 0]
+            }
+        ],
+        "converged": false
+    },
+    {
+        "name": "pass cap",
+        "units": [
+            "h",
+            "d",
+            "g",
+            "d",
+            "a",
+            "c",
+            "b",
+            "g",
+            "c",
+            "f",
+            "g",
+            "g",
+            "g",
+            "f",
+            "i",
+            "h",
+            "b",
+            "c",
+            "d"
+        ],
+        "window": 1,
+        "maxPasses": 1,
+        "maxLevels": 10,
+        "partition": [0, 1, 2, 1, 3, 3, 2, 0],
+        "levels": [
+            {
+                "nodeCount": 8,
+                "edgeCount": 14,
+                "passes": 1,
+                "moveCount": 4,
+                "converged": false,
+                "communityCount": 4,
+                "nodeToCommunity": [0, 1, 2, 1, 3, 3, 2, 0]
+            }
+        ],
+        "converged": false
+    },
+    {
+        "name": "disconnected by window",
+        "units": ["a", "a", "b", "c", "c"],
+        "window": 1,
+        "maxPasses": 10,
+        "maxLevels": 10,
+        "partition": [0, 0, 1],
+        "levels": [
+            {
+                "nodeCount": 3,
+                "edgeCount": 4,
+                "passes": 2,
+                "moveCount": 1,
+                "converged": true,
+                "communityCount": 2,
+                "nodeToCommunity": [0, 0, 1]
+            },
+            {
+                "nodeCount": 2,
+                "edgeCount": 3,
+                "passes": 1,
+                "moveCount": 0,
+                "converged": true,
+                "communityCount": 2,
+                "nodeToCommunity": [0, 1]
+            }
+        ],
+        "converged": true
+    },
+    {
+        "name": "unicode",
+        "units": ["क", "ક", "क", "a", "ક"],
+        "window": 2,
+        "maxPasses": 10,
+        "maxLevels": 10,
+        "partition": [0, 0, 0],
+        "levels": [
+            {
+                "nodeCount": 3,
+                "edgeCount": 4,
+                "passes": 3,
+                "moveCount": 3,
+                "converged": true,
+                "communityCount": 1,
+                "nodeToCommunity": [0, 0, 0]
+            },
+            {
+                "nodeCount": 1,
+                "edgeCount": 1,
+                "passes": 1,
+                "moveCount": 0,
+                "converged": true,
+                "communityCount": 1,
+                "nodeToCommunity": [0]
+            }
+        ],
+        "converged": true
+    }
+]

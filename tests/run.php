@@ -7,6 +7,7 @@ use function Lipimala\Metrics\cooccurrenceClustering;
 use function Lipimala\Metrics\cooccurrenceDegrees;
 use function Lipimala\Metrics\cooccurrenceGraph;
 use function Lipimala\Metrics\cooccurrenceLocalMove;
+use function Lipimala\Metrics\cooccurrenceLouvain;
 use function Lipimala\Metrics\cooccurrenceModularity;
 use function Lipimala\Metrics\cooccurrencePmi;
 use function Lipimala\Metrics\likelihoodRatioG2;
@@ -2075,6 +2076,19 @@ test('partition contraction shared cases', static function (): void {
     }
 
     throws(static fn(): array => cooccurrenceAggregate(['a', 'b'],1,[0]));
+});
+
+test('multilevel local moves and contraction shared cases', static function (): void {
+    $cases = json_decode(file_get_contents(__DIR__.'/cooccurrence-louvain.json'), true, 512, JSON_THROW_ON_ERROR);
+    foreach ($cases as $c) {
+        $r = cooccurrenceLouvain($c['units'], $c['window'], $c['maxPasses'], $c['maxLevels']);
+        same($r['partition'], $c['partition']); same($r['levels'], $c['levels']); same($r['converged'], $c['converged']);
+        same($r['finalModularity'], cooccurrenceModularity($c['units'], $c['window'], $c['partition'])['value']);
+        if ($r['initialModularity'] !== null) { truthy($r['finalModularity'] + 1e-12 >= $r['initialModularity']); }
+    }
+
+    throws(static fn(): array => cooccurrenceLouvain(['a'], 1, 0, 1));
+    throws(static fn(): array => cooccurrenceLouvain(['a'], 1, 1, 0));
 });
 
 echo PHP_EOL, "Result: $tests tests passed; $assertions assertions passed.", PHP_EOL;
