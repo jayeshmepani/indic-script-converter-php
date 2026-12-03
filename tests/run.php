@@ -105,6 +105,7 @@ use function Lipimala\Validation\binaryClassificationMetrics;
 use function Lipimala\Validation\boundaryMetrics;
 use function Lipimala\Validation\brierScore;
 use function Lipimala\Validation\candidateDecision;
+use function Lipimala\Validation\cohenKappa;
 use function Lipimala\Validation\exactPatternMatch;
 use function Lipimala\Validation\observed;
 
@@ -1721,6 +1722,25 @@ test('reference min/max rejects invalid bounds and values', static function (): 
     foreach ([[1, 2, 0], [true, 0, 2], [1, NAN, 2], [1, 0, INF]] as $values) {
         throws(static fn(): array => referenceMinMax(...$values));
     }
+});
+
+test('Cohen kappa uses shared vectors', static function (): void {
+    $cases = json_decode(file_get_contents(__DIR__ . '/cohen-kappa.json'), true, 512, JSON_THROW_ON_ERROR);
+    foreach ($cases as $case) {
+        $expected = $case['expected'];
+        foreach (['value', 'coverage', 'observedAgreement', 'expectedAgreement', 'numerator', 'denominator'] as $key) {
+            if ($expected[$key] !== null) {
+                $expected[$key] = (float) $expected[$key];
+            }
+        }
+
+        same(cohenKappa($case['raterA'], $case['raterB']), $expected);
+    }
+});
+
+test('Cohen kappa rejects invalid ratings', static function (): void {
+    throws(static fn(): array => cohenKappa(['a'], []));
+    throws(static fn(): array => cohenKappa([null], [7]));
 });
 
 echo PHP_EOL, "Result: $tests tests passed; $assertions assertions passed.", PHP_EOL;

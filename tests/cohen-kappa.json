@@ -1,0 +1,390 @@
+[
+  {
+    "name": "roadmap example",
+    "raterA": [
+      "0",
+      "1",
+      "1",
+      "0"
+    ],
+    "raterB": [
+      "0",
+      "1",
+      "0",
+      "0"
+    ],
+    "expected": {
+      "kind": "observed",
+      "value": 0.5,
+      "reason": null,
+      "unit": "item",
+      "totalItems": 4,
+      "evaluatedItems": 4,
+      "excludedItems": 0,
+      "coverage": 1.0,
+      "agreementCount": 3,
+      "observedAgreement": 0.75,
+      "expectedAgreement": 0.5,
+      "numerator": 0.25,
+      "denominator": 0.5,
+      "labels": [
+        "0",
+        "1"
+      ],
+      "raterACounts": [
+        2,
+        2
+      ],
+      "raterBCounts": [
+        3,
+        1
+      ],
+      "confusion": [
+        {
+          "row": 0,
+          "column": 0,
+          "count": 2
+        },
+        {
+          "row": 1,
+          "column": 1,
+          "count": 1
+        },
+        {
+          "row": 1,
+          "column": 0,
+          "count": 1
+        }
+      ]
+    }
+  },
+  {
+    "name": "three categories with asymmetric marginals",
+    "raterA": [
+      "a",
+      "a",
+      "b",
+      "c"
+    ],
+    "raterB": [
+      "a",
+      "b",
+      "c",
+      "c"
+    ],
+    "expected": {
+      "kind": "observed",
+      "value": 0.2727272727272727,
+      "reason": null,
+      "unit": "item",
+      "totalItems": 4,
+      "evaluatedItems": 4,
+      "excludedItems": 0,
+      "coverage": 1.0,
+      "agreementCount": 2,
+      "observedAgreement": 0.5,
+      "expectedAgreement": 0.3125,
+      "numerator": 0.1875,
+      "denominator": 0.6875,
+      "labels": [
+        "a",
+        "b",
+        "c"
+      ],
+      "raterACounts": [
+        2,
+        1,
+        1
+      ],
+      "raterBCounts": [
+        1,
+        1,
+        2
+      ],
+      "confusion": [
+        {
+          "row": 0,
+          "column": 0,
+          "count": 1
+        },
+        {
+          "row": 0,
+          "column": 1,
+          "count": 1
+        },
+        {
+          "row": 1,
+          "column": 2,
+          "count": 1
+        },
+        {
+          "row": 2,
+          "column": 2,
+          "count": 1
+        }
+      ]
+    }
+  },
+  {
+    "name": "missing labels excluded and empty label retained",
+    "raterA": [
+      "",
+      "0",
+      "ignored"
+    ],
+    "raterB": [
+      "",
+      "0",
+      null
+    ],
+    "expected": {
+      "kind": "observed",
+      "value": 1,
+      "reason": null,
+      "unit": "item",
+      "totalItems": 3,
+      "evaluatedItems": 2,
+      "excludedItems": 1,
+      "coverage": 0.6666666666666666,
+      "agreementCount": 2,
+      "observedAgreement": 1,
+      "expectedAgreement": 0.5,
+      "numerator": 0.5,
+      "denominator": 0.5,
+      "labels": [
+        "",
+        "0"
+      ],
+      "raterACounts": [
+        1,
+        1
+      ],
+      "raterBCounts": [
+        1,
+        1
+      ],
+      "confusion": [
+        {
+          "row": 0,
+          "column": 0,
+          "count": 1
+        },
+        {
+          "row": 1,
+          "column": 1,
+          "count": 1
+        }
+      ]
+    }
+  },
+  {
+    "name": "worse than chance",
+    "raterA": [
+      "a",
+      "b"
+    ],
+    "raterB": [
+      "b",
+      "a"
+    ],
+    "expected": {
+      "kind": "observed",
+      "value": -1,
+      "reason": null,
+      "unit": "item",
+      "totalItems": 2,
+      "evaluatedItems": 2,
+      "excludedItems": 0,
+      "coverage": 1.0,
+      "agreementCount": 0,
+      "observedAgreement": 0,
+      "expectedAgreement": 0.5,
+      "numerator": -0.5,
+      "denominator": 0.5,
+      "labels": [
+        "a",
+        "b"
+      ],
+      "raterACounts": [
+        1,
+        1
+      ],
+      "raterBCounts": [
+        1,
+        1
+      ],
+      "confusion": [
+        {
+          "row": 0,
+          "column": 1,
+          "count": 1
+        },
+        {
+          "row": 1,
+          "column": 0,
+          "count": 1
+        }
+      ]
+    }
+  },
+  {
+    "name": "agreement at chance",
+    "raterA": [
+      "a",
+      "a",
+      "b",
+      "b"
+    ],
+    "raterB": [
+      "a",
+      "b",
+      "a",
+      "b"
+    ],
+    "expected": {
+      "kind": "observed",
+      "value": 0,
+      "reason": null,
+      "unit": "item",
+      "totalItems": 4,
+      "evaluatedItems": 4,
+      "excludedItems": 0,
+      "coverage": 1.0,
+      "agreementCount": 2,
+      "observedAgreement": 0.5,
+      "expectedAgreement": 0.5,
+      "numerator": 0.0,
+      "denominator": 0.5,
+      "labels": [
+        "a",
+        "b"
+      ],
+      "raterACounts": [
+        2,
+        2
+      ],
+      "raterBCounts": [
+        2,
+        2
+      ],
+      "confusion": [
+        {
+          "row": 0,
+          "column": 0,
+          "count": 1
+        },
+        {
+          "row": 0,
+          "column": 1,
+          "count": 1
+        },
+        {
+          "row": 1,
+          "column": 0,
+          "count": 1
+        },
+        {
+          "row": 1,
+          "column": 1,
+          "count": 1
+        }
+      ]
+    }
+  },
+  {
+    "name": "same constant category",
+    "raterA": [
+      "x",
+      "x"
+    ],
+    "raterB": [
+      "x",
+      "x"
+    ],
+    "expected": {
+      "kind": "unavailable",
+      "value": null,
+      "reason": "Expected agreement is one",
+      "unit": "item",
+      "totalItems": 2,
+      "evaluatedItems": 2,
+      "excludedItems": 0,
+      "coverage": 1.0,
+      "agreementCount": 2,
+      "observedAgreement": 1,
+      "expectedAgreement": 1,
+      "numerator": 0,
+      "denominator": 0,
+      "labels": [
+        "x"
+      ],
+      "raterACounts": [
+        2
+      ],
+      "raterBCounts": [
+        2
+      ],
+      "confusion": [
+        {
+          "row": 0,
+          "column": 0,
+          "count": 2
+        }
+      ]
+    }
+  },
+  {
+    "name": "all pairs missing",
+    "raterA": [
+      "x",
+      null
+    ],
+    "raterB": [
+      null,
+      "x"
+    ],
+    "expected": {
+      "kind": "unavailable",
+      "value": null,
+      "reason": "No complete rating pairs",
+      "unit": "item",
+      "totalItems": 2,
+      "evaluatedItems": 0,
+      "excludedItems": 2,
+      "coverage": 0.0,
+      "agreementCount": 0,
+      "observedAgreement": null,
+      "expectedAgreement": null,
+      "numerator": null,
+      "denominator": null,
+      "labels": [],
+      "raterACounts": [],
+      "raterBCounts": [],
+      "confusion": []
+    }
+  },
+  {
+    "name": "empty inputs",
+    "raterA": [],
+    "raterB": [],
+    "expected": {
+      "kind": "unavailable",
+      "value": null,
+      "reason": "No complete rating pairs",
+      "unit": "item",
+      "totalItems": 0,
+      "evaluatedItems": 0,
+      "excludedItems": 0,
+      "coverage": null,
+      "agreementCount": 0,
+      "observedAgreement": null,
+      "expectedAgreement": null,
+      "numerator": null,
+      "denominator": null,
+      "labels": [],
+      "raterACounts": [],
+      "raterBCounts": [],
+      "confusion": []
+    }
+  }
+]
