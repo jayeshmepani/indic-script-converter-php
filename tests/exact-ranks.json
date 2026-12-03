@@ -1,0 +1,30 @@
+[
+    {
+        "name": "adjacent integers beyond binary64",
+        "x": ["9007199254740992", "9007199254740993"],
+        "y": ["1", "2"],
+        "spearman": 1,
+        "kendall": 1
+    },
+    {
+        "name": "negative magnitude ordering",
+        "x": ["-100000000000000000000", "-2", "0", "10"],
+        "y": ["4", "3", "2", "1"],
+        "spearman": -1,
+        "kendall": -1
+    },
+    {
+        "name": "ties and incomplete pair",
+        "x": ["2", "2", "9", null],
+        "y": ["1", "1", "3", "4"],
+        "spearman": 1,
+        "kendall": 1
+    },
+    {
+        "name": "constant sequence",
+        "x": ["10", "10"],
+        "y": ["1", "2"],
+        "spearman": null,
+        "kendall": null
+    }
+]

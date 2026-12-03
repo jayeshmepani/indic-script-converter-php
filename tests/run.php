@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use function Lipimala\Validation\referenceMinMax;
 use function Lipimala\Validation\referenceZScore;
+use function Lipimala\Validation\spearmanExactIntegers;
 
 require_once __DIR__ . '/../autoload.php';
 require_once __DIR__ . '/../tools/latn_iast_transliteration_verification/example_latn_iast.php';
@@ -1858,6 +1859,27 @@ test('Bland–Altman rejects invalid observations', static function (): void {
     foreach ([[[1], []], [[null], [true]], [[INF], [1]]] as [$x, $y]) {
         throws(static fn(): array => blandAltman($x, $y));
     }
+});
+
+test('exact integer ranks use shared vectors', static function (): void {
+    $exactRankCases = json_decode(file_get_contents(__DIR__.'/exact-ranks.json'), true, flags: JSON_THROW_ON_ERROR);
+    foreach ($exactRankCases as $case) {
+        foreach (['spearman' => 'Lipimala\\Validation\\spearmanExactIntegers', 'kendall' => 'Lipimala\\Validation\\kendallExactIntegers'] as $key => $function) {
+            $value = $function($case['x'], $case['y'])['value'];
+            if ($case[$key] === null ? $value !== null : abs($value - $case[$key]) >= 1e-14) {
+                throw new RuntimeException('Exact integer rank fixture failed: '.$case['name']);
+            }
+        }
+    }
+
+    foreach (['01', '-0', '+1', "1\n", '', 1] as $invalid) {
+        try {
+            spearmanExactIntegers([$invalid], ['1']);
+
+            throw new RuntimeException('Invalid exact integer was accepted');
+        } catch (InvalidArgumentException) {}
+    }
+
 });
 
 echo PHP_EOL, "Result: $tests tests passed; $assertions assertions passed.", PHP_EOL;

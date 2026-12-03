@@ -563,3 +563,48 @@ function bland_altman(array $x, array $y): array
 {
     return blandAltman($x, $y);
 }
+
+/**
+ * @param list<string|null> $values @return list<int|null>
+ */
+function exactIntegerOrder(array $values): array
+{
+    foreach ($values as $value) {
+        if ($value !== null && (! is_string($value) || ! preg_match('/\\A(?:0|-?[1-9][0-9]*)\\z/', $value))) {
+            throw new InvalidArgumentException('Expected canonical decimal integer strings or null');
+        }
+    }
+
+    $ordered = array_values(array_unique(array_filter($values, fn(?string $v): bool => $v !== null)));
+    usort($ordered, function ($a, $b): int {
+        $an = str_starts_with($a, '-');
+        $bn = str_starts_with($b, '-');
+        if ($an !== $bn) { return $an ? -1 : 1; }
+
+        $aa = $an ? substr($a, 1) : $a;
+        $bb = $bn ? substr($b, 1) : $b;
+        $order = strlen($aa) === strlen($bb) ? strcmp($aa, $bb) : strlen($aa) <=> strlen($bb);
+
+        return $an ? -$order : $order;
+    });
+    $positions = [];
+    foreach ($ordered as $i => $value) { $positions['v'.$value] = $i; }
+
+    return array_map(fn(?string $v): ?int => $v === null ? null : $positions['v'.$v], $values);
+}
+
+/**
+ * @param list<string|null> $x @param list<string|null> $y @return array<string, mixed>
+ */
+function spearmanExactIntegers(array $x, array $y): array
+{
+    return spearmanRho(exactIntegerOrder($x), exactIntegerOrder($y));
+}
+
+/**
+ * @param list<string|null> $x @param list<string|null> $y @return array<string, mixed>
+ */
+function kendallExactIntegers(array $x, array $y): array
+{
+    return kendallTauB(exactIntegerOrder($x), exactIntegerOrder($y));
+}
