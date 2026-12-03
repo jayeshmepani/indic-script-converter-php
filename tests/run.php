@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use function Lipimala\Metrics\cooccurrenceClustering;
 use function Lipimala\Metrics\cooccurrenceDegrees;
 use function Lipimala\Metrics\cooccurrenceGraph;
 use function Lipimala\Metrics\likelihoodRatioG2;
@@ -1996,6 +1997,21 @@ test('shared undirected window cases', static function (): void {
 
     throws(static fn(): array => cooccurrenceGraph(['a', 1],1));
     throws(static fn(): array => cooccurrenceGraph(["\xFF"],1));
+});
+
+test('unweighted clustering shared cases', static function (): void {
+    $cases = json_decode(file_get_contents(__DIR__.'/cooccurrence-clustering.json'),true,512,JSON_THROW_ON_ERROR);
+    foreach ($cases as $c) {
+        $r = cooccurrenceClustering($c['units'],$c['window']);
+        same(array_column($r['nodes'],'neighborCount'),$c['neighbors']);
+        same(array_column($r['nodes'],'closedPairs'),$c['closed']);
+        same(array_column($r['nodes'],'possiblePairs'),$c['possible']);
+        foreach ($r['nodes'] as $i => $node) {
+            if ($c['values'][$i] === null) { same($node['value'],null); } else { truthy(abs($node['value'] - $c['values'][$i]) < 1e-15); }
+        }
+
+        same($r['weighting'],'unweighted'); same($r['selfLoops'],'excluded');
+    }
 });
 
 echo PHP_EOL, "Result: $tests tests passed; $assertions assertions passed.", PHP_EOL;

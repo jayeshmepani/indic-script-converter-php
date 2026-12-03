@@ -67,3 +67,32 @@ function cooccurrenceDegrees(array $units, mixed $window): array
 
     return ['kind' => 'observed', 'graph' => $graph, 'nodes' => $nodes, 'selfLoopContribution' => 2];
 }
+
+/**
+ * Unweighted local clustering over distinct neighbors, excluding self-loops.
+ */
+function cooccurrenceClustering(array $units, mixed $window): array
+{
+    $graph = cooccurrenceGraph($units, $window);
+    $neighbors = array_fill(0, count($graph['nodes']), []);
+    foreach ($graph['edges'] as $edge) {
+        $a = $edge['source']; $b = $edge['target'];
+        if ($a !== $b) { $neighbors[$a][$b] = true; $neighbors[$b][$a] = true; }
+    }
+
+    $nodes = []; $limit = min(PHP_INT_MAX,9007199254740991);
+    foreach ($neighbors as $id => $set) {
+        $list = array_keys($set); $degree = count($list);
+        $left = $degree % 2 === 0 ? intdiv($degree,2) : $degree;
+        $right = $degree % 2 === 0 ? $degree - 1 : intdiv($degree - 1,2);
+        if ($degree >= 2 && $left > intdiv($limit,$right)) { throw new InvalidArgumentException('Neighbor-pair count exceeds the safe integer limit'); }
+
+        $possible = $degree >= 2 ? $left * $right : 0; $closed = 0;
+        for ($i = 0;$i < $degree;++$i) { for ($j = $i + 1;$j < $degree;++$j) { if (isset($neighbors[$list[$i]][$list[$j]])) { ++$closed; } } }
+
+        $nodes[] = ['id' => $id, 'kind' => $possible ? 'observed' : 'unavailable', 'value' => $possible ? $closed / $possible : null,
+            'reason' => $possible ? null : 'Fewer than two distinct neighbors', 'neighborCount' => $degree, 'closedPairs' => $closed, 'possiblePairs' => $possible];
+    }
+
+    return ['kind' => 'observed', 'graph' => $graph, 'nodes' => $nodes, 'weighting' => 'unweighted', 'selfLoops' => 'excluded'];
+}
