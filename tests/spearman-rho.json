@@ -1,0 +1,157 @@
+[
+  {
+    "name": "increasing",
+    "x": [
+      4,
+      1,
+      2,
+      3
+    ],
+    "y": [
+      8,
+      2,
+      4,
+      6
+    ],
+    "value": 1,
+    "ranksX": [
+      4,
+      1,
+      2,
+      3
+    ],
+    "ranksY": [
+      4,
+      1,
+      2,
+      3
+    ],
+    "excluded": 0
+  },
+  {
+    "name": "opposite",
+    "x": [
+      1,
+      2,
+      3
+    ],
+    "y": [
+      3,
+      2,
+      1
+    ],
+    "value": -1,
+    "ranksX": [
+      1,
+      2,
+      3
+    ],
+    "ranksY": [
+      3,
+      2,
+      1
+    ],
+    "excluded": 0
+  },
+  {
+    "name": "average ties",
+    "x": [
+      1,
+      1,
+      2,
+      3
+    ],
+    "y": [
+      1,
+      2,
+      2,
+      3
+    ],
+    "value": 0.8333333333333334,
+    "ranksX": [
+      1.5,
+      1.5,
+      3,
+      4
+    ],
+    "ranksY": [
+      1,
+      2.5,
+      2.5,
+      4
+    ],
+    "excluded": 0
+  },
+  {
+    "name": "null pairs excluded",
+    "x": [
+      2,
+      null,
+      1
+    ],
+    "y": [
+      4,
+      6,
+      2
+    ],
+    "value": 1,
+    "ranksX": [
+      2,
+      1
+    ],
+    "ranksY": [
+      2,
+      1
+    ],
+    "excluded": 1
+  },
+  {
+    "name": "constant",
+    "x": [
+      1,
+      1
+    ],
+    "y": [
+      1,
+      2
+    ],
+    "value": null,
+    "ranksX": [
+      1.5,
+      1.5
+    ],
+    "ranksY": [
+      1,
+      2
+    ],
+    "excluded": 0
+  },
+  {
+    "name": "insufficient",
+    "x": [
+      null,
+      3
+    ],
+    "y": [
+      1,
+      2
+    ],
+    "value": null,
+    "ranksX": [
+      1
+    ],
+    "ranksY": [
+      1
+    ],
+    "excluded": 1
+  },
+  {
+    "name": "empty",
+    "x": [],
+    "y": [],
+    "value": null,
+    "ranksX": [],
+    "ranksY": [],
+    "excluded": 0
+  }
+]

@@ -321,3 +321,95 @@ function fleiss_kappa(array $counts): array
 {
     return fleissKappa($counts);
 }
+
+/**
+ * Pearson correlation of average ranks for complete paired observations.
+ *
+ * @param list<float|int|null> $x
+ * @param list<float|int|null> $y
+ *
+ * @return array<string, mixed>
+ */
+function spearmanRho(array $x, array $y): array
+{
+    if (! array_is_list($x) || ! array_is_list($y) || count($x) !== count($y)) {
+        throw new InvalidArgumentException('Expected two observation lists of equal length');
+    }
+
+    foreach ([$x, $y] as $values) {
+        foreach ($values as $item) {
+            if ($item !== null && ((! is_int($item) && ! is_float($item)) || ! is_finite($item))) {
+                throw new InvalidArgumentException('Observations must be finite numbers or null');
+            }
+        }
+    }
+
+    $pairs = [];
+    foreach ($x as $i => $value) {
+        if ($value !== null && $y[$i] !== null) {
+            $pairs[] = [(float) $value, (float) $y[$i]];
+        }
+    }
+
+    $ranks = static function (array $values): array {
+        $order = array_keys($values);
+        usort($order, static fn(int $a, int $b): int => $values[$a] <=> $values[$b]);
+        $result = array_fill(0, count($order), 0.0);
+        $start = 0;
+        while ($start < count($order)) {
+            $end = $start + 1;
+            while ($end < count($order) && $values[$order[$end]] === $values[$order[$start]]) {
+                ++$end;
+            }
+
+            $rank = (float) (($start + 1 + $end) / 2);
+            for ($position = $start; $position < $end; ++$position) {
+                $result[$order[$position]] = $rank;
+            }
+
+            $start = $end;
+        }
+
+        return $result;
+    };
+    $ranksX = $ranks(array_column($pairs, 0));
+    $ranksY = $ranks(array_column($pairs, 1));
+    $n = count($pairs);
+    $mean = ($n + 1) / 2;
+    $cross = 0.0;
+    $varianceX = 0.0;
+    $varianceY = 0.0;
+    for ($i = 0; $i < $n; ++$i) {
+        $dx = $ranksX[$i] - $mean;
+        $dy = $ranksY[$i] - $mean;
+        $cross += $dx * $dy;
+        $varianceX += $dx * $dx;
+        $varianceY += $dy * $dy;
+    }
+
+    $denominator = sqrt($varianceX) * sqrt($varianceY);
+    $value = $n >= 2 && $denominator !== 0.0 ? $cross / $denominator : null;
+    $reason = null;
+    if ($n < 2) {
+        $reason = 'Fewer than two complete pairs';
+    } elseif ($denominator === 0.0) {
+        $reason = 'At least one rank sequence is constant';
+    }
+
+    return [
+        'kind' => $value === null ? 'unavailable' : 'observed', 'value' => $value,
+        'reason' => $reason, 'unit' => 'item', 'totalItems' => count($x), 'evaluatedItems' => $n,
+        'excludedItems' => count($x) - $n, 'coverage' => count($x) ? $n / count($x) : null,
+        'ranksX' => $ranksX, 'ranksY' => $ranksY, 'numerator' => $cross,
+        'denominator' => $denominator, 'rankSquaredDeviationX' => $varianceX,
+        'rankSquaredDeviationY' => $varianceY,
+    ];
+}
+
+/**
+ * @param list<float|int|null> $x @param list<float|int|null> $y @return array<string, mixed>
+ */
+function spearman_rho(array $x, array $y): array
+{
+    return spearmanRho($x, $y);
+}

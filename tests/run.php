@@ -109,6 +109,7 @@ use function Lipimala\Validation\cohenKappa;
 use function Lipimala\Validation\exactPatternMatch;
 use function Lipimala\Validation\fleissKappa;
 use function Lipimala\Validation\observed;
+use function Lipimala\Validation\spearmanRho;
 use function Lipimala\Validation\weightedCohenKappa;
 
 use const Lipimala\Verification\DEVANAGARI_SMOKE_SAMPLES;
@@ -1793,6 +1794,25 @@ test('Fleiss kappa uses shared vectors', static function (): void {
 test('Fleiss rejects invalid counts', static function (): void {
     foreach ([[[]], [[2], [1]], [[1, -1]], [[true, 1]], [[1.5, 1]], [[9007199254740991, 1]]] as $counts) {
         throws(static fn(): array => fleissKappa($counts));
+    }
+});
+
+test('Spearman rho uses shared vectors', static function (): void {
+    $cases = json_decode(file_get_contents(__DIR__ . '/spearman-rho.json'), true, 512, JSON_THROW_ON_ERROR);
+    foreach ($cases as $case) {
+        $result = spearmanRho($case['x'], $case['y']);
+        foreach (['ranksX', 'ranksY'] as $key) {
+            same($result[$key], array_map(static fn($x): float => (float) $x, $case[$key]));
+        }
+
+        same($result['excludedItems'], $case['excluded']);
+        if ($case['value'] === null) { same($result['value'], null); } elseif (abs($result['value'] - $case['value']) > 1e-14) { throw new RuntimeException('Spearman fixture mismatch'); }
+    }
+});
+
+test('Spearman rejects invalid observations', static function (): void {
+    foreach ([[[1], []], [[null], [true]], [[INF], [1]]] as [$x, $y]) {
+        throws(static fn(): array => spearmanRho($x, $y));
     }
 });
 
