@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use function Lipimala\Validation\referenceMinMax;
 use function Lipimala\Validation\referenceZScore;
 
 require_once __DIR__ . '/../autoload.php';
@@ -1704,6 +1705,22 @@ test('weighted aggregation rejects invalid inputs', static function (): void {
     }
 
     throws(static fn(): array => aggregateFeatureUtilities([], ['invalid']));
+});
+
+test('reference min/max uses shared vectors', static function (): void {
+    $cases = json_decode(file_get_contents(__DIR__ . '/reference-min-max.json'), true, 512, JSON_THROW_ON_ERROR);
+    foreach ($cases as $case) {
+        $result = referenceMinMax($case['input'], $case['minimum'], $case['maximum']);
+        foreach ($case['expected'] as $key => $value) {
+            same($result[$key], is_int($value) && $key !== 'differenceScale' ? (float) $value : $value);
+        }
+    }
+});
+
+test('reference min/max rejects invalid bounds and values', static function (): void {
+    foreach ([[1, 2, 0], [true, 0, 2], [1, NAN, 2], [1, 0, INF]] as $values) {
+        throws(static fn(): array => referenceMinMax(...$values));
+    }
 });
 
 echo PHP_EOL, "Result: $tests tests passed; $assertions assertions passed.", PHP_EOL;

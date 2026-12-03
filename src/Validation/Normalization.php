@@ -54,3 +54,45 @@ function reference_z_score(mixed $value, mixed $mean, mixed $standard_deviation)
 {
     return referenceZScore($value, $mean, $standard_deviation);
 }
+
+/**
+ * Scale to [0, 1] against a fixed reference range, clipping held-out values.
+ */
+function referenceMinMax(mixed $value, mixed $minimum, mixed $maximum): array
+{
+    foreach ([$value, $minimum, $maximum] as $input) {
+        if ((! is_int($input) && ! is_float($input)) || ! is_finite($input)) {
+            throw new InvalidArgumentException('Inputs must be finite numbers');
+        }
+    }
+
+    $x = (float) $value;
+    $lo = (float) $minimum;
+    $hi = (float) $maximum;
+    if ($hi < $lo) {
+        throw new InvalidArgumentException('Reference maximum must be at least the minimum');
+    }
+
+    $clipped = max($lo, min($x, $hi));
+    $scale = is_finite($hi - $lo) ? 1 : 2;
+    $numerator = $clipped / $scale - $lo / $scale;
+    $denominator = $hi / $scale - $lo / $scale;
+
+    return [
+        'kind' => $denominator > 0 ? 'observed' : 'unavailable',
+        'value' => $denominator > 0 ? $numerator / $denominator : null,
+        'reason' => $denominator > 0 ? null : 'Reference range is zero',
+        'input' => $x,
+        'referenceMinimum' => $lo,
+        'referenceMaximum' => $hi,
+        'clipped' => $denominator > 0 ? $clipped !== $x : null,
+        'numerator' => $numerator,
+        'denominator' => $denominator,
+        'differenceScale' => $scale,
+    ];
+}
+
+function reference_min_max(mixed $value, mixed $minimum, mixed $maximum): array
+{
+    return referenceMinMax($value, $minimum, $maximum);
+}
