@@ -1810,6 +1810,7 @@ test('Spearman rho uses shared vectors', static function (): void {
         }
 
         same($result['excludedItems'], $case['excluded']);
+        if ($result['value'] !== null && ($result['value'] < -1 || $result['value'] > 1)) { throw new RuntimeException('Spearman result outside [-1, 1]'); }
         if ($case['value'] === null) { same($result['value'], null); } elseif (abs($result['value'] - $case['value']) > 1e-14) { throw new RuntimeException('Spearman fixture mismatch'); }
     }
 });

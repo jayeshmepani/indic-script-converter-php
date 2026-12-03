@@ -388,7 +388,7 @@ function spearmanRho(array $x, array $y): array
     }
 
     $denominator = sqrt($varianceX) * sqrt($varianceY);
-    $value = $n >= 2 && $denominator !== 0.0 ? $cross / $denominator : null;
+    $value = $n >= 2 && $denominator !== 0.0 ? max(-1.0, min(1.0, $cross / $denominator)) : null;
     $reason = null;
     if ($n < 2) {
         $reason = 'Fewer than two complete pairs';
