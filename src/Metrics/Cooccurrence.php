@@ -147,3 +147,55 @@ function cooccurrenceModularity(array $units, mixed $window, array $labels): arr
     return ['kind' => $m ? 'observed' : 'unavailable', 'value' => $value, 'reason' => $m ? null : 'Graph has no edge weight',
         'graph' => $graph, 'totalEdgeWeight' => $m, 'communities' => $groups, 'selfLoopDegreeContribution' => 2];
 }
+
+/**
+ * Deterministic one-level positive modularity moves; aggregation is excluded.
+ */
+function cooccurrenceLocalMove(array $units, mixed $window, mixed $maxPasses): array
+{
+    if (!is_int($maxPasses) || $maxPasses <= 0 || $maxPasses > 9007199254740991) { throw new InvalidArgumentException('max_passes must be a positive safe integer'); }
+
+    $report = cooccurrenceDegrees($units,$window);$graph = $report['graph'];$m = $graph['totalPairs'];
+    $limit = PHP_INT_SIZE >= 8 ? 33554431 : 16383;
+    if ($m > $limit) { throw new InvalidArgumentException('Graph edge weight exceeds the exact-gain limit'); }
+
+    $n = count($graph['nodes']);$labels = $n ? range(0,$n - 1) : [];
+    $degrees = array_column($report['nodes'],'weightedDegree');$volumes = $degrees;$adjacency = array_fill(0,$n,[]);
+    foreach ($graph['edges'] as $edge) {
+        $a = $edge['source'];$b = $edge['target'];$w = $edge['count'];
+        if ($a !== $b) { $adjacency[$a][] = [$b, $w];$adjacency[$b][] = [$a, $w]; }
+    }
+
+    $initial = $m ? cooccurrenceModularity($units,$window,$labels)['value'] : null;
+    $passes = 0;$moves = 0;$converged = $m === 0;
+    while ($m && $passes < $maxPasses) {
+        $moved = false;
+        for ($node = 0;$node < $n;++$node) {
+            $source = $labels[$node];$weights = [];
+            foreach ($adjacency[$node] as [$neighbor,$weight]) { $target = $labels[$neighbor];$weights[$target] = ($weights[$target] ?? 0) + $weight; }
+
+            $own = $weights[$source] ?? 0;$best = $source;$bestGain = 0;$candidates = array_keys($weights);sort($candidates,SORT_NUMERIC);
+            foreach ($candidates as $target) {
+                if ($target === $source) { continue; }
+
+                $gain = 2 * $m * ($weights[$target] - $own) - $degrees[$node] * ($volumes[$target] - $volumes[$source] + $degrees[$node]);
+                if ($gain > $bestGain) { $best = $target;$bestGain = $gain; }
+            }
+
+            if ($best !== $source) {
+                if ($moves === min(PHP_INT_MAX,9007199254740991)) { throw new InvalidArgumentException('Move count exceeds the safe integer limit'); }
+
+                $labels[$node] = $best;$volumes[$source] -= $degrees[$node];$volumes[$best] += $degrees[$node];++$moves;$moved = true;
+            }
+        }
+
+        ++$passes;
+        if (!$moved) { $converged = true;break; }
+    }
+
+    $final = $m ? cooccurrenceModularity($units,$window,$labels)['value'] : null;
+
+    return ['kind' => $m ? 'observed' : 'unavailable', 'reason' => $m ? null : 'Graph has no edge weight', 'graph' => $graph, 'partition' => $labels,
+        'passes' => $passes, 'moveCount' => $moves, 'converged' => $converged, 'maxPasses' => $maxPasses, 'initialModularity' => $initial,
+        'finalModularity' => $final, 'maxTotalEdgeWeight' => $limit, 'phase' => 'local move only'];
+}

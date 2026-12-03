@@ -5,6 +5,7 @@ declare(strict_types=1);
 use function Lipimala\Metrics\cooccurrenceClustering;
 use function Lipimala\Metrics\cooccurrenceDegrees;
 use function Lipimala\Metrics\cooccurrenceGraph;
+use function Lipimala\Metrics\cooccurrenceLocalMove;
 use function Lipimala\Metrics\cooccurrenceModularity;
 use function Lipimala\Metrics\cooccurrencePmi;
 use function Lipimala\Metrics\likelihoodRatioG2;
@@ -2045,6 +2046,21 @@ test('weighted modularity shared cases and invalid labels', static function (): 
     }
 
     foreach ([[], [-1, 0], [0, true], [0, 9007199254740992]] as $labels) { throws(static fn(): array => cooccurrenceModularity(['a', 'b'],1,$labels)); }
+});
+
+test('deterministic local move shared cases and invalid limits', static function (): void {
+    $cases = json_decode(file_get_contents(__DIR__.'/cooccurrence-local-move.json'),true,512,JSON_THROW_ON_ERROR);
+    foreach ($cases as $c) {
+        $r = cooccurrenceLocalMove($c['units'],$c['window'],$c['maxPasses']);
+        same($r['partition'],$c['partition']);same([$r['passes'], $r['moveCount'], $r['converged']],[$c['passes'], $c['moves'], $c['converged']]);
+        foreach (['initialModularity', 'finalModularity'] as $key) {
+            if ($c[$key] === null) { same($r[$key],null); } else { truthy(abs($r[$key] - $c[$key]) < 1e-12); }
+        }
+
+        same($r['phase'],'local move only');
+    }
+
+    foreach ([0, -1, true, 1.5, 9007199254740992] as $limit) { throws(static fn(): array => cooccurrenceLocalMove([],1,$limit)); }
 });
 
 echo PHP_EOL, "Result: $tests tests passed; $assertions assertions passed.", PHP_EOL;

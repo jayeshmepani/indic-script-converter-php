@@ -1,0 +1,98 @@
+[
+    {
+        "name": "empty",
+        "units": [],
+        "window": 1,
+        "maxPasses": 3,
+        "partition": [],
+        "passes": 0,
+        "moves": 0,
+        "converged": true,
+        "initialModularity": null,
+        "finalModularity": null
+    },
+    {
+        "name": "isolated",
+        "units": ["a"],
+        "window": 1,
+        "maxPasses": 3,
+        "partition": [0],
+        "passes": 0,
+        "moves": 0,
+        "converged": true,
+        "initialModularity": null,
+        "finalModularity": null
+    },
+    {
+        "name": "single edge converged",
+        "units": ["a", "b"],
+        "window": 1,
+        "maxPasses": 3,
+        "partition": [1, 1],
+        "passes": 2,
+        "moves": 1,
+        "converged": true,
+        "initialModularity": -0.5,
+        "finalModularity": 0.0
+    },
+    {
+        "name": "single edge capped",
+        "units": ["a", "b"],
+        "window": 1,
+        "maxPasses": 1,
+        "partition": [1, 1],
+        "passes": 1,
+        "moves": 1,
+        "converged": false,
+        "initialModularity": -0.5,
+        "finalModularity": 0.0
+    },
+    {
+        "name": "loops retained",
+        "units": ["a", "a", "b", "b"],
+        "window": 1,
+        "maxPasses": 4,
+        "partition": [0, 1],
+        "passes": 1,
+        "moves": 0,
+        "converged": true,
+        "initialModularity": 0.16666666666666666,
+        "finalModularity": 0.16666666666666666
+    },
+    {
+        "name": "path",
+        "units": ["a", "b", "c", "d"],
+        "window": 1,
+        "maxPasses": 4,
+        "partition": [1, 1, 3, 3],
+        "passes": 2,
+        "moves": 2,
+        "converged": true,
+        "initialModularity": -0.2777777777777778,
+        "finalModularity": 0.16666666666666666
+    },
+    {
+        "name": "triangle",
+        "units": ["a", "b", "c"],
+        "window": 2,
+        "maxPasses": 5,
+        "partition": [1, 1, 1],
+        "passes": 2,
+        "moves": 2,
+        "converged": true,
+        "initialModularity": -0.3333333333333333,
+        "finalModularity": 0.0
+    },
+    {
+        "name": "repeated sequence",
+        "units": ["a", "b", "a", "c", "b", "c", "d"],
+        "window": 2,
+        "maxPasses": 5,
+        "partition": [1, 3, 3, 3],
+        "passes": 3,
+        "moves": 3,
+        "converged": true,
+        "initialModularity": -0.10330578512396695,
+        "finalModularity": 0.03305785123966942
+    }
+]
