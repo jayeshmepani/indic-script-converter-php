@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use function Lipimala\Metrics\pointwiseMutualInformation;
 use function Lipimala\Phonology\comparePhoneCandidates;
 use function Lipimala\Phonology\weightedPhoneEditDistance;
 use function Lipimala\Validation\referenceMinMax;
@@ -1943,6 +1944,21 @@ test('candidate-template minima use shared cases', static function (): void {
         same($c['decision'], $r['decision']['value'] ?? null);
         same($c['indices'], array_column($r['candidates'], 'templateIndex'));
         foreach ($r['candidates'] as $i => $v) { same((float) $c['costs'][$i], $v['result']['cost']); }
+    }
+});
+
+test('PMI shared cases and invalid tables', static function (): void {
+    $cases = json_decode(file_get_contents(__DIR__.'/pmi.json'), true, 512, JSON_THROW_ON_ERROR);
+    foreach ($cases as $c) {
+        $r = pointwiseMutualInformation($c['joint'], $c['x'], $c['y'], $c['total']);
+        if ($c['value'] === null) { same($r['value'], null); } else { truthy(abs($r['value'] - $c['value']) < 1e-12); }
+
+        same($r['jointCount'], $c['joint']);
+        same($r['smoothing'], 'none');
+    }
+
+    foreach ([[2, 1, 2, 3], [0, 8, 8, 10], [-1, 1, 1, 2], [0, 0, 0, 9007199254740992]] as $c) {
+        throws(static fn(): array => pointwiseMutualInformation(...$c));
     }
 });
 
