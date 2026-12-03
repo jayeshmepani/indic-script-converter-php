@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use function Lipimala\Phonology\weightedPhoneEditDistance;
 use function Lipimala\Validation\referenceMinMax;
 use function Lipimala\Validation\referencePercentileClip;
 use function Lipimala\Validation\referenceZScore;
@@ -1914,6 +1915,22 @@ test('exact decimal ranks use shared vectors', static function (): void {
 
     foreach (['01', '+1', '.1', '1.', '1e2', "1\n", '', 1] as $invalid) {
         throws(static fn(): array => spearmanExactDecimals([$invalid], ['1']));
+    }
+});
+
+test('weighted phone edit uses shared vectors', static function (): void {
+    $cases = json_decode(file_get_contents(__DIR__.'/weighted-phone-edit.json'), true, 512, JSON_THROW_ON_ERROR);
+    foreach ($cases as $c) {
+        $r = weightedPhoneEditDistance($c['source'], $c['target'], $c['ins'], $c['del'], $c['subs'], $c['threshold']);
+        if ($r['cost'] != $c['cost'] || $r['normalizedCost'] != $c['normalized'] || $r['withinThreshold'] !== $c['within'] || $r['trace'] != $c['trace']) {
+            throw new RuntimeException('Weighted phone edit fixture mismatch: '.$c['name']);
+        }
+
+        if (($r['cost'] === null) !== ($c['cost'] === null)) { throw new RuntimeException('Weighted phone edit unavailable mismatch'); }
+    }
+
+    foreach ([[[''], [], 1, 1, [], 0], [[], [], -1, 1, [], 0], [[], [], 1, 1, [['a', 'a', 0]], 0], [[], [], 1, 1, [['a', 'b', 1], ['a', 'b', 2]], 0]] as $args) {
+        throws(static fn(): array => weightedPhoneEditDistance(...$args));
     }
 });
 

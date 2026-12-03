@@ -33,3 +33,5 @@ require_once __DIR__ . '/src/Metrics/Hdd.php';
 require_once __DIR__ . '/src/Metrics/Mtld.php';
 require_once __DIR__ . '/src/Metrics/Ndcg.php';
 require_once __DIR__ . '/src/Metrics/Cosine.php';
+
+require_once __DIR__ . '/src/Phonology/EditDistance.php';

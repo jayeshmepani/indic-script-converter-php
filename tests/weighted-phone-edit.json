@@ -1,0 +1,178 @@
+[
+    {
+        "name": "exact phones",
+        "source": ["k", "a"],
+        "target": ["k", "a"],
+        "ins": 1,
+        "del": 1,
+        "subs": [],
+        "threshold": 0,
+        "cost": 0,
+        "normalized": 0,
+        "within": true,
+        "trace": [
+            {
+                "operation": "match",
+                "sourceIndex": 0,
+                "targetIndex": 0,
+                "cost": 0
+            },
+            {
+                "operation": "match",
+                "sourceIndex": 1,
+                "targetIndex": 1,
+                "cost": 0
+            }
+        ]
+    },
+    {
+        "name": "weighted substitution",
+        "source": ["k", "a"],
+        "target": ["g", "a"],
+        "ins": 1,
+        "del": 1,
+        "subs": [["k", "g", 0.3]],
+        "threshold": 0.3,
+        "cost": 0.3,
+        "normalized": 0.15,
+        "within": true,
+        "trace": [
+            {
+                "operation": "substitute",
+                "sourceIndex": 0,
+                "targetIndex": 0,
+                "cost": 0.3
+            },
+            {
+                "operation": "match",
+                "sourceIndex": 1,
+                "targetIndex": 1,
+                "cost": 0
+            }
+        ]
+    },
+    {
+        "name": "unlicensed substitution uses insert delete",
+        "source": ["p"],
+        "target": ["b"],
+        "ins": 1,
+        "del": 1,
+        "subs": [],
+        "threshold": 1,
+        "cost": 2,
+        "normalized": 2,
+        "within": false,
+        "trace": [
+            {
+                "operation": "insert",
+                "sourceIndex": null,
+                "targetIndex": 0,
+                "cost": 1
+            },
+            {
+                "operation": "delete",
+                "sourceIndex": 0,
+                "targetIndex": null,
+                "cost": 1
+            }
+        ]
+    },
+    {
+        "name": "costly substitution is not chosen",
+        "source": ["p"],
+        "target": ["b"],
+        "ins": 1,
+        "del": 1,
+        "subs": [["p", "b", 3]],
+        "threshold": 2,
+        "cost": 2,
+        "normalized": 2,
+        "within": true,
+        "trace": [
+            {
+                "operation": "insert",
+                "sourceIndex": null,
+                "targetIndex": 0,
+                "cost": 1
+            },
+            {
+                "operation": "delete",
+                "sourceIndex": 0,
+                "targetIndex": null,
+                "cost": 1
+            }
+        ]
+    },
+    {
+        "name": "empty source and target",
+        "source": [],
+        "target": [],
+        "ins": 1,
+        "del": 1,
+        "subs": [],
+        "threshold": 0,
+        "cost": 0,
+        "normalized": null,
+        "within": true,
+        "trace": []
+    },
+    {
+        "name": "weighted insertion",
+        "source": ["a"],
+        "target": ["a", "\u02d0"],
+        "ins": 0.5,
+        "del": 2,
+        "subs": [],
+        "threshold": 0.4,
+        "cost": 0.5,
+        "normalized": 0.25,
+        "within": false,
+        "trace": [
+            {
+                "operation": "match",
+                "sourceIndex": 0,
+                "targetIndex": 0,
+                "cost": 0
+            },
+            {
+                "operation": "insert",
+                "sourceIndex": null,
+                "targetIndex": 1,
+                "cost": 0.5
+            }
+        ]
+    },
+    {
+        "name": "overflow produces unavailable",
+        "source": [],
+        "target": ["a", "b"],
+        "ins": 1e308,
+        "del": 1,
+        "subs": [],
+        "threshold": 1,
+        "cost": null,
+        "normalized": null,
+        "within": null,
+        "trace": null
+    },
+    {
+        "name": "zero cost substitution is still substitution",
+        "source": ["a"],
+        "target": ["b"],
+        "ins": 1,
+        "del": 1,
+        "subs": [["a", "b", 0]],
+        "threshold": 0,
+        "cost": 0,
+        "normalized": 0,
+        "within": true,
+        "trace": [
+            {
+                "operation": "substitute",
+                "sourceIndex": 0,
+                "targetIndex": 0,
+                "cost": 0
+            }
+        ]
+    }
+]
