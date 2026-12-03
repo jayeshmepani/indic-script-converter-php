@@ -89,6 +89,58 @@
         "excluded": 0
     },
     {
+        "name": "small spread around large positive offset",
+        "x": [10000000000000000, 10000000000000002, 10000000000000004],
+        "y": [0, 0, 0],
+        "value": {
+            "bias": 10000000000000002,
+            "sampleSD": 2,
+            "lowerLimit": 9999999999999998,
+            "upperLimit": 10000000000000006
+        },
+        "points": [
+            {
+                "mean": 5000000000000000.0,
+                "difference": 10000000000000000
+            },
+            {
+                "mean": 5000000000000001.0,
+                "difference": 10000000000000002
+            },
+            {
+                "mean": 5000000000000002.0,
+                "difference": 10000000000000004
+            }
+        ],
+        "excluded": 0
+    },
+    {
+        "name": "small spread around large negative offset",
+        "x": [-10000000000000004, -10000000000000002, -10000000000000000],
+        "y": [0, 0, 0],
+        "value": {
+            "bias": -10000000000000002,
+            "sampleSD": 2,
+            "lowerLimit": -10000000000000006,
+            "upperLimit": -9999999999999998
+        },
+        "points": [
+            {
+                "mean": -5000000000000002.0,
+                "difference": -10000000000000004
+            },
+            {
+                "mean": -5000000000000001.0,
+                "difference": -10000000000000002
+            },
+            {
+                "mean": -5000000000000000.0,
+                "difference": -10000000000000000
+            }
+        ],
+        "excluded": 0
+    },
+    {
         "name": "finite mean despite overflow in the naive sum",
         "x": [1e308, 1e308],
         "y": [1e308, 1e308],
@@ -174,6 +226,23 @@
             {
                 "mean": 0,
                 "difference": 0
+            }
+        ],
+        "excluded": 0
+    },
+    {
+        "name": "centering offset overflow falls back safely",
+        "x": [1e308, -1e308],
+        "y": [0, 0],
+        "value": null,
+        "points": [
+            {
+                "mean": 5e307,
+                "difference": 1e308
+            },
+            {
+                "mean": -5e307,
+                "difference": -1e308
             }
         ],
         "excluded": 0

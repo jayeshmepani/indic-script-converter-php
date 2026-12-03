@@ -502,34 +502,35 @@ function blandAltman(array $x, array $y): array
     if ($reason === null && $n < 2) {
         $reason = 'Fewer than two complete pairs';
     } elseif ($reason === null) {
-        $scale = 0.0;
-        foreach ($points as $point) { $scale = max($scale, abs($point['difference'])); }
+        $origin = $points[0]['difference'];
+        $offsets = [];
+        foreach ($points as $point) { $offsets[] = $point['difference'] - $origin; }
 
-        $constant = true;
-        foreach ($points as $point) {
-            if ($point['difference'] != $points[0]['difference']) {
-                $constant = false;
+        foreach ($offsets as $offset) {
+            if (! is_finite($offset)) {
+                $origin = 0.0;
+                $offsets = array_column($points, 'difference');
                 break;
             }
         }
 
-        if ($constant) {
-            $bias = $points[0]['difference'];
-            $sd = 0.0;
-        } elseif ($scale > 0) {
+        $scale = 0.0;
+        foreach ($offsets as $offset) { $scale = max($scale, abs($offset)); }
+
+        if ($scale > 0) {
             $average = 0.0;
-            foreach ($points as $point) { $average += $point['difference'] / $scale / $n; }
+            foreach ($offsets as $offset) { $average += $offset / $scale / $n; }
 
             $squared = 0.0;
-            foreach ($points as $point) {
-                $delta = $point['difference'] / $scale - $average;
+            foreach ($offsets as $offset) {
+                $delta = $offset / $scale - $average;
                 $squared += $delta * $delta;
             }
 
-            $bias = $average * $scale;
+            $bias = $origin + $average * $scale;
             $sd = sqrt($squared / ($n - 1)) * $scale;
         } else {
-            $bias = 0.0;
+            $bias = $origin;
             $sd = 0.0;
         }
 
