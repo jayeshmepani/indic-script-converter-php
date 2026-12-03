@@ -505,7 +505,18 @@ function blandAltman(array $x, array $y): array
         $scale = 0.0;
         foreach ($points as $point) { $scale = max($scale, abs($point['difference'])); }
 
-        if ($scale > 0) {
+        $constant = true;
+        foreach ($points as $point) {
+            if ($point['difference'] != $points[0]['difference']) {
+                $constant = false;
+                break;
+            }
+        }
+
+        if ($constant) {
+            $bias = $points[0]['difference'];
+            $sd = 0.0;
+        } elseif ($scale > 0) {
             $average = 0.0;
             foreach ($points as $point) { $average += $point['difference'] / $scale / $n; }
 
