@@ -5,6 +5,7 @@ declare(strict_types=1);
 use function Lipimala\Metrics\cooccurrenceClustering;
 use function Lipimala\Metrics\cooccurrenceDegrees;
 use function Lipimala\Metrics\cooccurrenceGraph;
+use function Lipimala\Metrics\cooccurrenceModularity;
 use function Lipimala\Metrics\cooccurrencePmi;
 use function Lipimala\Metrics\likelihoodRatioG2;
 use function Lipimala\Metrics\pointwiseMutualInformation;
@@ -2028,6 +2029,22 @@ test('symmetric oriented graph PMI shared cases', static function (): void {
             truthy(abs($p['value'] - $v[6]) < 1e-12);
         }
     }
+});
+
+test('weighted modularity shared cases and invalid labels', static function (): void {
+    $cases = json_decode(file_get_contents(__DIR__.'/cooccurrence-modularity.json'),true,512,JSON_THROW_ON_ERROR);
+    foreach ($cases as $c) {
+        $r = cooccurrenceModularity($c['units'],$c['window'],$c['labels']);
+        if ($c['value'] === null) { same($r['value'],null); } else { truthy(abs($r['value'] - $c['value']) < 1e-12); }
+
+        same(count($r['communities']),count($c['groups']));
+        foreach ($c['groups'] as $i => $v) { $g = $r['communities'][$i];
+            same([$g['label'], $g['nodeCount'], $g['internalWeight'], $g['weightedDegree']],array_slice($v,0,4));
+            if ($v[4] === null) { same($g['contribution'],null); } else { truthy(abs($g['contribution'] - $v[4]) < 1e-12); }
+        }
+    }
+
+    foreach ([[], [-1, 0], [0, true], [0, 9007199254740992]] as $labels) { throws(static fn(): array => cooccurrenceModularity(['a', 'b'],1,$labels)); }
 });
 
 echo PHP_EOL, "Result: $tests tests passed; $assertions assertions passed.", PHP_EOL;

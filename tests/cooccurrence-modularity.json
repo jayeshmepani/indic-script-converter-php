@@ -1,0 +1,67 @@
+[
+    {
+        "name": "empty",
+        "units": [],
+        "window": 1,
+        "labels": [],
+        "value": null,
+        "groups": []
+    },
+    {
+        "name": "isolated",
+        "units": ["a"],
+        "window": 1,
+        "labels": [8],
+        "value": null,
+        "groups": [[8, 1, 0, 0, null]]
+    },
+    {
+        "name": "one community",
+        "units": ["a", "b"],
+        "window": 1,
+        "labels": [3, 3],
+        "value": 0,
+        "groups": [[3, 2, 1, 2, 0]]
+    },
+    {
+        "name": "split edge",
+        "units": ["a", "b"],
+        "window": 1,
+        "labels": [0, 1],
+        "value": -0.5,
+        "groups": [
+            [0, 1, 0, 1, -0.25],
+            [1, 1, 0, 1, -0.25]
+        ]
+    },
+    {
+        "name": "single loop",
+        "units": ["a", "a"],
+        "window": 1,
+        "labels": [9],
+        "value": 0,
+        "groups": [[9, 1, 1, 2, 0]]
+    },
+    {
+        "name": "two internal plus bridge",
+        "units": ["a", "b", "c", "d"],
+        "window": 1,
+        "labels": [5, 5, 8, 8],
+        "value": 0.16666666666666666,
+        "groups": [
+            [5, 2, 1, 3, 0.08333333333333333],
+            [8, 2, 1, 3, 0.08333333333333333]
+        ]
+    },
+    {
+        "name": "loops plus bridge",
+        "units": ["a", "a", "b", "b"],
+        "window": 1,
+        "labels": [0, 1],
+        "value": 0.16666666666666666,
+        "groups": [
+            [0, 1, 1, 3, 0.08333333333333333],
+            [1, 1, 1, 3, 0.08333333333333333]
+        ]
+    }
+]

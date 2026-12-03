@@ -115,3 +115,35 @@ function cooccurrencePmi(array $units, mixed $window): array
     return ['kind' => $total ? 'observed' : 'unavailable', 'reason' => $total ? null : 'No co-occurrence pairs',
         'graph' => $graph, 'sampleCount' => $total, 'orientation' => 'both directions', 'edges' => $edges];
 }
+
+/**
+ * Count-weighted undirected modularity for an explicit node partition.
+ */
+function cooccurrenceModularity(array $units, mixed $window, array $labels): array
+{
+    $report = cooccurrenceDegrees($units,$window);$graph = $report['graph'];
+    if (!array_is_list($labels) || count($labels) !== count($graph['nodes'])) { throw new InvalidArgumentException('One community label is required for each node'); }
+
+    foreach ($labels as $label) { if (!is_int($label) || $label < 0 || $label > 9007199254740991) { throw new InvalidArgumentException('Community labels must be nonnegative safe integers'); } }
+
+    $m = $graph['totalPairs'];$limit = min(PHP_INT_MAX,9007199254740991);
+    if ($m > intdiv($limit,2)) { throw new InvalidArgumentException('Twice the graph weight exceeds the safe integer limit'); }
+
+    $groups = [];$indices = [];
+    foreach ($labels as $i => $label) {
+        $key = ':'.$label;
+        if (!array_key_exists($key,$indices)) { $indices[$key] = count($groups);$groups[] = ['label' => $label, 'nodeCount' => 0, 'internalWeight' => 0, 'weightedDegree' => 0, 'contribution' => null]; }
+
+        $index = $indices[$key];++$groups[$index]['nodeCount'];$groups[$index]['weightedDegree'] += $report['nodes'][$i]['weightedDegree'];
+    }
+
+    foreach ($graph['edges'] as $edge) {
+        if ($labels[$edge['source']] === $labels[$edge['target']]) { $index = $indices[':'.$labels[$edge['source']]];$groups[$index]['internalWeight'] += $edge['count']; }
+    }
+
+    $value = null;
+    if ($m) { $value = 0.0;foreach ($groups as &$group) { $fraction = $group['weightedDegree'] / (2 * $m);$term = $group['internalWeight'] / $m - $fraction * $fraction;$group['contribution'] = $term;$value += $term; } unset($group); }
+
+    return ['kind' => $m ? 'observed' : 'unavailable', 'value' => $value, 'reason' => $m ? null : 'Graph has no edge weight',
+        'graph' => $graph, 'totalEdgeWeight' => $m, 'communities' => $groups, 'selfLoopDegreeContribution' => 2];
+}
