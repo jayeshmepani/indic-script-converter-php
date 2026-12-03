@@ -1897,4 +1897,20 @@ test('reference percentile clipping uses shared vectors', static function (): vo
     }
 });
 
+test('exact decimal ranks use shared vectors', static function (): void {
+    $cases = json_decode(file_get_contents(__DIR__.'/exact-decimal-ranks.json'), true, 512, JSON_THROW_ON_ERROR);
+    foreach ($cases as $case) {
+        foreach (['spearman' => 'Lipimala\\Validation\\spearmanExactDecimals', 'kendall' => 'Lipimala\\Validation\\kendallExactDecimals'] as $key => $function) {
+            $value = $function($case['x'], $case['y'])['value'];
+            if ($case[$key] === null ? $value !== null : $value === null || abs($value - $case[$key]) >= 1e-14) {
+                throw new RuntimeException('Exact decimal rank fixture failed: '.$case['name']);
+            }
+        }
+    }
+
+    foreach (['01', '+1', '.1', '1.', '1e2', "1\n", '', 1] as $invalid) {
+        throws(static fn(): array => spearmanExactDecimals([$invalid], ['1']));
+    }
+});
+
 echo PHP_EOL, "Result: $tests tests passed; $assertions assertions passed.", PHP_EOL;

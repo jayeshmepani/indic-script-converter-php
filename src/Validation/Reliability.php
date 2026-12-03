@@ -608,3 +608,57 @@ function kendallExactIntegers(array $x, array $y): array
 {
     return kendallTauB(exactIntegerOrder($x), exactIntegerOrder($y));
 }
+
+/**
+ * @param list<string|null> $values @return list<string|null>
+ */
+function decimalIntegerStrings(array $values): array
+{
+    if (! array_is_list($values)) {
+        throw new InvalidArgumentException('Expected a list of decimal strings or null');
+    }
+
+    $scale = 0;
+    foreach ($values as $v) {
+        if ($v !== null && (! is_string($v) || ! preg_match('/\A-?(?:0|[1-9][0-9]*)(?:\.[0-9]+)?\z/', $v))) {
+            throw new InvalidArgumentException('Expected plain decimal strings or null');
+        }
+
+        if ($v !== null) {
+            $parts = explode('.', $v, 2);
+            $scale = max($scale, strlen($parts[1] ?? ''));
+        }
+    }
+
+    return array_map(static function (?string $v) use ($scale): ?string {
+        if ($v === null) {
+            return null;
+        }
+
+        $negative = str_starts_with($v, '-');
+        $parts = explode('.', $negative ? substr($v, 1) : $v, 2);
+        $fraction = $parts[1] ?? '';
+        $digits = ltrim($parts[0].$fraction.str_repeat('0', $scale - strlen($fraction)), '0');
+        if ($digits === '') {
+            $digits = '0';
+        }
+
+        return $negative && $digits !== '0' ? '-'.$digits : $digits;
+    }, $values);
+}
+
+/**
+ * @param list<string|null> $x @param list<string|null> $y @return array<string, mixed>
+ */
+function spearmanExactDecimals(array $x, array $y): array
+{
+    return spearmanExactIntegers(decimalIntegerStrings($x), decimalIntegerStrings($y));
+}
+
+/**
+ * @param list<string|null> $x @param list<string|null> $y @return array<string, mixed>
+ */
+function kendallExactDecimals(array $x, array $y): array
+{
+    return kendallExactIntegers(decimalIntegerStrings($x), decimalIntegerStrings($y));
+}
