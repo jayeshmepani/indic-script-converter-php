@@ -99,6 +99,7 @@ use function Lipimala\toPlainEnglishFromGujaratiList;
 use function Lipimala\toPlainEnglishFromGujaratiResult;
 use function Lipimala\toPlainEnglishFromIast;
 use function Lipimala\Validation\adjustPValues;
+use function Lipimala\Validation\aggregateFeatureUtilities;
 use function Lipimala\Validation\binaryClassificationMetrics;
 use function Lipimala\Validation\boundaryMetrics;
 use function Lipimala\Validation\brierScore;
@@ -1679,6 +1680,30 @@ test('reference z-score uses shared vectors', static function (): void {
     }
 
     throws(static fn(): array => referenceZScore(1, 0, -1));
+});
+
+test('weighted aggregation uses shared vectors', static function (): void {
+    $cases = json_decode(file_get_contents(__DIR__ . '/weighted-aggregation.json'), true, 512, JSON_THROW_ON_ERROR);
+    foreach ($cases as $case) {
+        $result = aggregateFeatureUtilities($case['features'], $case['mandatoryConstraints']);
+        foreach ($case['expected'] as $key => $value) {
+            same($result[$key], is_int($value) ? (float) $value : $value);
+        }
+    }
+});
+
+test('weighted aggregation rejects invalid inputs', static function (): void {
+    foreach ([
+        ['kind' => 'observed', 'weight' => -1, 'value' => 0.5],
+        ['kind' => 'observed', 'weight' => 1, 'value' => true],
+        ['kind' => 'observed', 'weight' => 1, 'value' => NAN],
+        ['kind' => 'unavailable', 'weight' => 1, 'value' => 0],
+        ['kind' => 'uncertain', 'weight' => 1],
+    ] as $feature) {
+        throws(static fn(): array => aggregateFeatureUtilities([$feature]));
+    }
+
+    throws(static fn(): array => aggregateFeatureUtilities([], ['invalid']));
 });
 
 echo PHP_EOL, "Result: $tests tests passed; $assertions assertions passed.", PHP_EOL;

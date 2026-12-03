@@ -1,0 +1,248 @@
+[
+  {
+    "name": "weighted mean",
+    "features": [
+      {
+        "kind": "observed",
+        "weight": 2,
+        "value": 0.5
+      },
+      {
+        "kind": "observed",
+        "weight": 6,
+        "value": 0.75
+      }
+    ],
+    "mandatoryConstraints": [
+      "observed"
+    ],
+    "expected": {
+      "kind": "observed",
+      "value": 0.6875,
+      "reason": null,
+      "coverage": 1,
+      "numerator": 5.5,
+      "observedWeight": 8,
+      "applicableWeight": 8,
+      "weightScale": 1,
+      "unevaluatedMandatoryIndices": []
+    }
+  },
+  {
+    "name": "exact cutoff with observed zero and excluded N/A",
+    "features": [
+      {
+        "kind": "observed",
+        "weight": 7,
+        "value": 0
+      },
+      {
+        "kind": "unavailable",
+        "weight": 3,
+        "value": null
+      },
+      {
+        "kind": "N/A",
+        "weight": 100,
+        "value": null
+      }
+    ],
+    "mandatoryConstraints": [],
+    "expected": {
+      "kind": "observed",
+      "value": 0,
+      "reason": null,
+      "coverage": 0.7,
+      "numerator": 0,
+      "observedWeight": 7,
+      "applicableWeight": 10,
+      "weightScale": 1,
+      "unevaluatedMandatoryIndices": []
+    }
+  },
+  {
+    "name": "missing weight is excluded from the score denominator",
+    "features": [
+      {
+        "kind": "observed",
+        "weight": 3,
+        "value": 0.5
+      },
+      {
+        "kind": "observed",
+        "weight": 4,
+        "value": 0.5
+      },
+      {
+        "kind": "unavailable",
+        "weight": 3,
+        "value": null
+      }
+    ],
+    "mandatoryConstraints": [],
+    "expected": {
+      "kind": "observed",
+      "value": 0.5,
+      "reason": null,
+      "coverage": 0.7,
+      "numerator": 3.5,
+      "observedWeight": 7,
+      "applicableWeight": 10,
+      "weightScale": 1,
+      "unevaluatedMandatoryIndices": []
+    }
+  },
+  {
+    "name": "below cutoff with both types of missing applicable evidence",
+    "features": [
+      {
+        "kind": "observed",
+        "weight": 6,
+        "value": 0.5
+      },
+      {
+        "kind": "unavailable",
+        "weight": 3,
+        "value": null
+      },
+      {
+        "kind": "uncertain",
+        "weight": 1,
+        "value": null
+      }
+    ],
+    "mandatoryConstraints": [],
+    "expected": {
+      "kind": "unavailable",
+      "value": null,
+      "reason": "Observed weight coverage is below 70%",
+      "coverage": 0.6,
+      "numerator": 3,
+      "observedWeight": 6,
+      "applicableWeight": 10,
+      "weightScale": 1,
+      "unevaluatedMandatoryIndices": []
+    }
+  },
+  {
+    "name": "mandatory constraints take precedence",
+    "features": [
+      {
+        "kind": "observed",
+        "weight": 4,
+        "value": 1
+      }
+    ],
+    "mandatoryConstraints": [
+      "observed",
+      "uncertain",
+      "N/A"
+    ],
+    "expected": {
+      "kind": "unavailable",
+      "value": null,
+      "reason": "Mandatory constraints could not be evaluated",
+      "coverage": 1,
+      "numerator": 4,
+      "observedWeight": 4,
+      "applicableWeight": 4,
+      "weightScale": 1,
+      "unevaluatedMandatoryIndices": [
+        1,
+        2
+      ]
+    }
+  },
+  {
+    "name": "empty denominator",
+    "features": [],
+    "mandatoryConstraints": [],
+    "expected": {
+      "kind": "unavailable",
+      "value": null,
+      "reason": "No positive applicable weight",
+      "coverage": null,
+      "numerator": 0,
+      "observedWeight": 0,
+      "applicableWeight": 0,
+      "weightScale": 1,
+      "unevaluatedMandatoryIndices": []
+    }
+  },
+  {
+    "name": "zero weight observed and positive N/A",
+    "features": [
+      {
+        "kind": "observed",
+        "weight": 0,
+        "value": 1
+      },
+      {
+        "kind": "N/A",
+        "weight": 5,
+        "value": null
+      }
+    ],
+    "mandatoryConstraints": [],
+    "expected": {
+      "kind": "unavailable",
+      "value": null,
+      "reason": "No positive applicable weight",
+      "coverage": null,
+      "numerator": 0,
+      "observedWeight": 0,
+      "applicableWeight": 0,
+      "weightScale": 1,
+      "unevaluatedMandatoryIndices": []
+    }
+  },
+  {
+    "name": "overflow in weight sum",
+    "features": [
+      {
+        "kind": "observed",
+        "weight": 1e+308,
+        "value": 0.5
+      },
+      {
+        "kind": "observed",
+        "weight": 1e+308,
+        "value": 0.75
+      }
+    ],
+    "mandatoryConstraints": [],
+    "expected": {
+      "kind": "observed",
+      "value": 0.625,
+      "reason": null,
+      "coverage": 1,
+      "numerator": 1.25,
+      "observedWeight": 2,
+      "applicableWeight": 2,
+      "weightScale": 1e+308,
+      "unevaluatedMandatoryIndices": []
+    }
+  },
+  {
+    "name": "subnormal weights",
+    "features": [
+      {
+        "kind": "observed",
+        "weight": 5e-324,
+        "value": 0.5
+      }
+    ],
+    "mandatoryConstraints": [],
+    "expected": {
+      "kind": "observed",
+      "value": 0.5,
+      "reason": null,
+      "coverage": 1,
+      "numerator": 0.5,
+      "observedWeight": 1,
+      "applicableWeight": 1,
+      "weightScale": 5e-324,
+      "unevaluatedMandatoryIndices": []
+    }
+  }
+]

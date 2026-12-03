@@ -46,6 +46,7 @@
       "src/Validation/MultipleTesting.php",
       "src/Validation/Decision.php",
       "src/Validation/Normalization.php",
+      "src/Validation/Aggregation.php",
       "src/Metrics/Jaccard.php",
       "src/Metrics/Ngrams.php",
       "src/Metrics/Constraints.php",
