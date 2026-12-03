@@ -46,5 +46,293 @@
         "counts": [0, 0, 2, 5],
         "value": 0.0,
         "degenerate": true
+    },
+    {
+        "name": "near-reference-0",
+        "counts": [14675716, 6926924, 14675724, 6926927],
+        "value": 2.9528178575277843e-8,
+        "degenerate": false
+    },
+    {
+        "name": "near-reference-1",
+        "counts": [8860504, 4040023, 8860505, 4040027],
+        "value": 1.067663485602992e-6,
+        "degenerate": false
+    },
+    {
+        "name": "near-reference-2",
+        "counts": [11710096, 3216000, 11710094, 3216004],
+        "value": 2.5243599480177664e-6,
+        "degenerate": false
+    },
+    {
+        "name": "near-reference-3",
+        "counts": [13176125, 6677392, 13176119, 6677386],
+        "value": 4.352094212904588e-7,
+        "degenerate": false
+    },
+    {
+        "name": "near-reference-4",
+        "counts": [5583791, 10247965, 5583795, 10247962],
+        "value": 1.8402474092019332e-6,
+        "degenerate": false
+    },
+    {
+        "name": "near-reference-5",
+        "counts": [8556881, 1581428, 8556887, 1581424],
+        "value": 6.965023418970214e-6,
+        "degenerate": false
+    },
+    {
+        "name": "near-reference-6",
+        "counts": [4072558, 12647114, 4072567, 12647117],
+        "value": 5.994108093933618e-6,
+        "degenerate": false
+    },
+    {
+        "name": "near-reference-7",
+        "counts": [7954920, 14791910, 7954915, 14791914],
+        "value": 2.090210091747497e-6,
+        "degenerate": false
+    },
+    {
+        "name": "near-reference-8",
+        "counts": [563268, 5114233, 563270, 5114231],
+        "value": 3.941766912081184e-6,
+        "degenerate": false
+    },
+    {
+        "name": "near-reference-9",
+        "counts": [10854693, 871311, 10854699, 871317],
+        "value": 1.6176526216064465e-5,
+        "degenerate": false
+    },
+    {
+        "name": "near-reference-10",
+        "counts": [14010355, 7859240, 14010347, 7859240],
+        "value": 8.208066241740735e-7,
+        "degenerate": false
+    },
+    {
+        "name": "near-reference-11",
+        "counts": [1548252, 14691616, 1548248, 14691619],
+        "value": 5.442632855176506e-6,
+        "degenerate": false
+    },
+    {
+        "name": "near-reference-12",
+        "counts": [6368101, 5874429, 6368099, 5874423],
+        "value": 7.64354918785442e-7,
+        "degenerate": false
+    },
+    {
+        "name": "near-reference-13",
+        "counts": [6928541, 6214445, 6928534, 6214441],
+        "value": 2.202058650461196e-7,
+        "degenerate": false
+    },
+    {
+        "name": "near-reference-14",
+        "counts": [13470087, 1082853, 13470096, 1082855],
+        "value": 6.963981389274764e-7,
+        "degenerate": false
+    },
+    {
+        "name": "near-reference-15",
+        "counts": [14428454, 10984664, 14428456, 10984657],
+        "value": 1.877125974197109e-6,
+        "degenerate": false
+    },
+    {
+        "name": "near-reference-16",
+        "counts": [7003460, 7670743, 7003451, 7670747],
+        "value": 5.973947924581284e-6,
+        "degenerate": false
+    },
+    {
+        "name": "near-reference-17",
+        "counts": [8105458, 9162500, 8105463, 9162507],
+        "value": 4.6541035559982734e-8,
+        "degenerate": false
+    },
+    {
+        "name": "near-reference-18",
+        "counts": [6796260, 780213, 6796255, 780207],
+        "value": 1.6924707585917765e-5,
+        "degenerate": false
+    },
+    {
+        "name": "near-reference-19",
+        "counts": [5283585, 7095180, 5283586, 7095175],
+        "value": 1.2101245908946632e-6,
+        "degenerate": false
+    },
+    {
+        "name": "near-reference-20",
+        "counts": [6163064, 9801418, 6163072, 9801422],
+        "value": 1.4984174964967654e-6,
+        "degenerate": false
+    },
+    {
+        "name": "near-reference-21",
+        "counts": [13603904, 14641770, 13603907, 14641779],
+        "value": 5.47783162567703e-7,
+        "degenerate": false
+    },
+    {
+        "name": "near-reference-22",
+        "counts": [1419442, 7942727, 1419449, 7942728],
+        "value": 1.3905201904913781e-5,
+        "degenerate": false
+    },
+    {
+        "name": "near-reference-23",
+        "counts": [2826124, 7382120, 2826127, 7382119],
+        "value": 1.4640971387507171e-6,
+        "degenerate": false
+    },
+    {
+        "name": "uneven-reference-24",
+        "counts": [328, 4274473, 7228, 21553432],
+        "value": 1095.6785796679033,
+        "degenerate": false
+    },
+    {
+        "name": "uneven-reference-25",
+        "counts": [810, 9216407, 5820, 7408106],
+        "value": 5439.767981165921,
+        "degenerate": false
+    },
+    {
+        "name": "uneven-reference-26",
+        "counts": [80, 5287649, 2854, 21474302],
+        "value": 781.7333048088618,
+        "degenerate": false
+    },
+    {
+        "name": "uneven-reference-27",
+        "counts": [410, 5481279, 5167, 11815331],
+        "value": 1950.7512323584108,
+        "degenerate": false
+    },
+    {
+        "name": "uneven-reference-28",
+        "counts": [699, 2760449, 7204, 4341190],
+        "value": 3684.066963896458,
+        "degenerate": false
+    },
+    {
+        "name": "uneven-reference-29",
+        "counts": [344, 9993105, 4559, 8001927],
+        "value": 5301.489071586421,
+        "degenerate": false
+    },
+    {
+        "name": "uneven-reference-30",
+        "counts": [389, 597737, 5034, 25418942],
+        "value": 370.2548533758396,
+        "degenerate": false
+    },
+    {
+        "name": "uneven-reference-31",
+        "counts": [352, 7423093, 3233, 11034686],
+        "value": 1665.2337820739065,
+        "degenerate": false
+    },
+    {
+        "name": "uneven-reference-32",
+        "counts": [416, 6334920, 5477, 9434526],
+        "value": 3377.416716227533,
+        "degenerate": false
+    },
+    {
+        "name": "uneven-reference-33",
+        "counts": [897, 6949965, 8499, 4728980],
+        "value": 10371.293261526613,
+        "degenerate": false
+    },
+    {
+        "name": "uneven-reference-34",
+        "counts": [894, 9898690, 4290, 19556587],
+        "value": 696.9385225259775,
+        "degenerate": false
+    },
+    {
+        "name": "uneven-reference-35",
+        "counts": [17, 4196794, 1926, 25549450],
+        "value": 457.4369068461074,
+        "degenerate": false
+    },
+    {
+        "name": "uneven-reference-36",
+        "counts": [36, 6538217, 261, 2922512],
+        "value": 420.4013494137483,
+        "degenerate": false
+    },
+    {
+        "name": "uneven-reference-37",
+        "counts": [213, 8416886, 718, 8589886],
+        "value": 279.0534467446671,
+        "degenerate": false
+    },
+    {
+        "name": "uneven-reference-38",
+        "counts": [649, 5595547, 6595, 16222457],
+        "value": 1305.1757825961415,
+        "degenerate": false
+    },
+    {
+        "name": "uneven-reference-39",
+        "counts": [199, 8539899, 853, 2732419],
+        "value": 1507.5356341158456,
+        "degenerate": false
+    },
+    {
+        "name": "uneven-reference-40",
+        "counts": [689, 7916692, 3616, 20494237],
+        "value": 336.7318888461114,
+        "degenerate": false
+    },
+    {
+        "name": "uneven-reference-41",
+        "counts": [915, 9856033, 3296, 26208984],
+        "value": 69.71604807548623,
+        "degenerate": false
+    },
+    {
+        "name": "uneven-reference-42",
+        "counts": [871, 1134668, 492, 22207366],
+        "value": 3533.3643701590236,
+        "degenerate": false
+    },
+    {
+        "name": "uneven-reference-43",
+        "counts": [953, 6496309, 1344, 5450072],
+        "value": 153.19971319386644,
+        "degenerate": false
+    },
+    {
+        "name": "uneven-reference-44",
+        "counts": [848, 9217886, 7034, 14109918],
+        "value": 3264.2913679072726,
+        "degenerate": false
+    },
+    {
+        "name": "uneven-reference-45",
+        "counts": [697, 9169966, 1209, 18241787],
+        "value": 8.192921446396975,
+        "degenerate": false
+    },
+    {
+        "name": "uneven-reference-46",
+        "counts": [500, 8576723, 6741, 28329924],
+        "value": 1387.195262899953,
+        "degenerate": false
+    },
+    {
+        "name": "uneven-reference-47",
+        "counts": [520, 310196, 239, 4436557],
+        "value": 1923.0265852548168,
+        "degenerate": false
     }
 ]
