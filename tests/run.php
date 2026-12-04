@@ -71,6 +71,7 @@ use Lipimala\UnicodeNormalizationForm;
 
 use function Lipimala\embedExactSourceMetadata;
 use function Lipimala\hasEmbeddedExactSource;
+use function Lipimala\inspectGraphemeFrequencies;
 use function Lipimala\inspectGraphemes;
 use function Lipimala\inspectMovingAverageTtr;
 use function Lipimala\inspectScalarFrequencies;
@@ -1176,6 +1177,19 @@ test('original scalar frequencies shared cases', static function (): void {
     }
 
     $bad = inspectScalarFrequencies("\xFF");
+    same($bad['status'], 'unavailable'); same($bad['frequencies'], null);
+});
+
+test('original grapheme frequencies shared cases', static function (): void {
+    $cases = json_decode(file_get_contents(__DIR__.'/grapheme-frequencies.json'), true, 512, JSON_THROW_ON_ERROR);
+    foreach ($cases as $case) {
+        $r = inspectGraphemeFrequencies($case['text']);
+        same($r['original'], $case['text']); same($r['status'], 'observed');
+        same($r['frequencies'], $case['frequencies']);
+        same($r['graphemeCount'], array_sum(array_column($case['frequencies'], 'count')));
+    }
+
+    $bad = inspectGraphemeFrequencies("\xFF");
     same($bad['status'], 'unavailable'); same($bad['frequencies'], null);
 });
 

@@ -174,6 +174,33 @@ function inspect_graphemes(string $text): array
 }
 
 /**
+ * Count original extended grapheme clusters in first-appearance order.
+ */
+function inspectGraphemeFrequencies(string $text): array
+{
+    $clusters = inspectGraphemes($text)['clusters'];
+    if ($clusters === null) { return ['original' => $text, 'status' => 'unavailable', 'graphemeCount' => null, 'frequencies' => null]; }
+
+    $indices = []; $frequencies = [];
+    foreach ($clusters as $cluster) {
+        $key = 'x'.bin2hex($cluster);
+        if (!array_key_exists($key, $indices)) {
+            $indices[$key] = count($frequencies);
+            $frequencies[] = ['grapheme' => $cluster, 'count' => 0];
+        }
+
+        ++$frequencies[$indices[$key]]['count'];
+    }
+
+    return ['original' => $text, 'status' => 'observed', 'graphemeCount' => count($clusters), 'frequencies' => $frequencies];
+}
+
+function inspect_grapheme_frequencies(string $text): array
+{
+    return inspectGraphemeFrequencies($text);
+}
+
+/**
  * Fixed-order binary64 logarithm for probabilities in (0, 1].
  */
 function deterministicLog2(float $probability): float

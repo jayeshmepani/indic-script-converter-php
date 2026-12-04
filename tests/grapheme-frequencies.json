@@ -1,0 +1,50 @@
+[
+    {
+        "text": "",
+        "frequencies": []
+    },
+    {
+        "text": "a\u0304\u0101a\u0304",
+        "frequencies": [
+            {
+                "grapheme": "a\u0304",
+                "count": 2
+            },
+            {
+                "grapheme": "\u0101",
+                "count": 1
+            }
+        ]
+    },
+    {
+        "text": "\u0915\u093f\u0915\u093f",
+        "frequencies": [
+            {
+                "grapheme": "\u0915\u093f",
+                "count": 2
+            }
+        ]
+    },
+    {
+        "text": "11\u00001",
+        "frequencies": [
+            {
+                "grapheme": "1",
+                "count": 3
+            },
+            {
+                "grapheme": "\u0000",
+                "count": 1
+            }
+        ]
+    },
+    {
+        "text": "\ud83d\ude00\ud83d\ude00",
+        "frequencies": [
+            {
+                "grapheme": "\ud83d\ude00",
+                "count": 2
+            }
+        ]
+    }
+]
