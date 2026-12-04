@@ -145,5 +145,27 @@
         ],
         "value": null,
         "reason": "Scaled nonzero contribution underflows binary64"
+    },
+    {
+        "vectors": [
+            [
+                1e+16
+            ],
+            [
+                1
+            ],
+            [
+                -1e+16
+            ]
+        ],
+        "weights": [
+            1,
+            1,
+            1
+        ],
+        "value": [
+            0.3333333333333333
+        ],
+        "reason": null
     }
 ]

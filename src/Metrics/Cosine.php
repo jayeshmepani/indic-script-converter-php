@@ -33,10 +33,12 @@ function weightedMeanVector(array $vectors, array $weights): array
     if ($reason === null) {
         $value = [];
         for ($j = 0; $j < $dimension; ++$j) {
-            $valueScale = 0.0; $numerator = 0.0;
+            $valueScale = 0.0; $numerator = 0.0; $correction = 0.0;
             foreach ($vectors as $i => $row) { if ($weights[$i] > 0) { $valueScale = max($valueScale, abs((float) $row[$j])); } }
 
-            if ($valueScale) { foreach ($vectors as $i => $row) { if ($weights[$i] > 0 && $row[$j] != 0) { $term = ($weights[$i] / $scale) * ($row[$j] / $valueScale); if ($term == 0) { $reason = 'Scaled nonzero contribution underflows binary64'; } $numerator += $term; } } }
+            if ($valueScale) { foreach ($vectors as $i => $row) { if ($weights[$i] > 0 && $row[$j] != 0) { $term = ($weights[$i] / $scale) * ($row[$j] / $valueScale); if ($term == 0) { $reason = 'Scaled nonzero contribution underflows binary64'; } $updated = $numerator + $term; $correction += abs($numerator) >= abs($term) ? ($numerator - $updated) + $term : ($term - $updated) + $numerator; $numerator = $updated; } } }
+
+            $numerator += $correction;
 
             $mean = ($numerator / $scaledWeightSum) * $valueScale;
             if ($reason !== null || ($numerator != 0 && $mean == 0)) { $value = null; $reason = 'Scaled nonzero contribution underflows binary64'; break; }
