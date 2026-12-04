@@ -7,6 +7,51 @@ namespace Lipimala\Metrics;
 use InvalidArgumentException;
 
 /**
+ * Average finite vectors with nonnegative caller-supplied weights.
+ */
+function weightedMeanVector(array $vectors, array $weights): array
+{
+    if (!array_is_list($vectors) || !array_is_list($weights) || count($vectors) !== count($weights)) { throw new InvalidArgumentException('Expected equally sized vector and weight lists'); }
+
+    foreach ($vectors as $row) { if (!is_array($row) || !array_is_list($row)) { throw new InvalidArgumentException('Vectors must be lists'); } }
+
+    $dimension = $vectors === [] ? 0 : count($vectors[0]);
+    foreach ($vectors as $row) { if (count($row) !== $dimension) { throw new InvalidArgumentException('Vector dimensions must match'); } }
+
+    foreach ($weights as $w) { if ((!is_int($w) && !is_float($w)) || !is_finite((float) $w) || $w < 0) { throw new InvalidArgumentException('Weights must be finite and nonnegative'); } }
+
+    foreach ($vectors as $row) { foreach ($row as $x) { if ((!is_int($x) && !is_float($x)) || !is_finite((float) $x)) { throw new InvalidArgumentException('Vector values must be finite'); } } }
+
+    $scale = 0.0; foreach ($weights as $w) { $scale = max($scale, $w); }
+
+    $scaledWeightSum = 0.0; if ($scale) { foreach ($weights as $w) { $scaledWeightSum += $w / $scale; } }
+
+    $reason = !$scale ? 'No positive weight' : (!$dimension ? 'No vector dimensions' : null);
+    if ($reason === null) { foreach ($weights as $w) { if ($w > 0 && $w / $scale == 0) { $reason = 'Scaled nonzero contribution underflows binary64'; break; } } }
+
+    $value = null; $dimensionScales = []; $scaledNumerators = [];
+    if ($reason === null) {
+        $value = [];
+        for ($j = 0; $j < $dimension; ++$j) {
+            $valueScale = 0.0; $numerator = 0.0;
+            foreach ($vectors as $i => $row) { if ($weights[$i] > 0) { $valueScale = max($valueScale, abs((float) $row[$j])); } }
+
+            if ($valueScale) { foreach ($vectors as $i => $row) { if ($weights[$i] > 0 && $row[$j] != 0) { $term = ($weights[$i] / $scale) * ($row[$j] / $valueScale); if ($term == 0) { $reason = 'Scaled nonzero contribution underflows binary64'; } $numerator += $term; } } }
+
+            $mean = ($numerator / $scaledWeightSum) * $valueScale;
+            if ($reason !== null || ($numerator != 0 && $mean == 0)) { $value = null; $reason = 'Scaled nonzero contribution underflows binary64'; break; }
+
+            $value[] = $mean;
+            $dimensionScales[] = $valueScale; $scaledNumerators[] = $numerator;
+        }
+
+        if ($value !== null) { foreach ($value as $x) { if (!is_finite($x)) { $value = null; $reason = 'Computed result exceeds finite binary64 range'; break; } } }
+    }
+
+    return ['kind' => $reason === null ? 'observed' : 'unavailable', 'reason' => $reason, 'value' => $value, 'vectorCount' => count($vectors), 'dimension' => $dimension, 'weights' => $weights, 'weightScale' => $scale, 'scaledWeightSum' => $scaledWeightSum, 'dimensionScales' => $dimensionScales, 'scaledNumerators' => $scaledNumerators, 'unit' => 'caller-supplied feature vector'];
+}
+
+/**
  * @param list<float|int> $left
  * @param list<float|int> $right
  *

@@ -19,6 +19,7 @@ use function Lipimala\Metrics\smoothedDistribution;
 use function Lipimala\Metrics\surprisalPerplexity;
 use function Lipimala\Metrics\transitionEntropy;
 use function Lipimala\Metrics\transitionEntropyFromStates;
+use function Lipimala\Metrics\weightedMeanVector;
 use function Lipimala\Phonology\comparePhoneCandidates;
 use function Lipimala\Phonology\weightedPhoneEditDistance;
 use function Lipimala\Validation\multiclassConfusionMetrics;
@@ -2141,6 +2142,17 @@ test('multilevel local moves and contraction shared cases', static function (): 
 
     throws(static fn(): array => cooccurrenceLouvain(['a'], 1, 0, 1));
     throws(static fn(): array => cooccurrenceLouvain(['a'], 1, 1, 0));
+});
+
+test('weighted vector means shared cases', static function (): void {
+    $cases = json_decode(file_get_contents(__DIR__.'/weighted-mean-vector.json'), true, 512, JSON_THROW_ON_ERROR);
+    foreach ($cases as $c) {
+        $r = weightedMeanVector($c['vectors'], $c['weights']);
+        same($r['reason'], $c['reason']);
+        if ($c['value'] === null) { same($r['value'], null); } else { foreach ($c['value'] as $i => $x) { truthy($x == 0 ? $r['value'][$i] == 0 : abs($r['value'][$i] / $x - 1) < 1e-12); } }
+    }
+
+    foreach ([[[[1]], []], [[[1], [1, 2]], [1, 1]], [[[true]], [1]], [[[1]], [-1]], [[[NAN]], [1]]] as [$v, $w]) { throws(static fn(): array => weightedMeanVector($v, $w)); }
 });
 
 test('conditional entropy shared cases', static function (): void {
