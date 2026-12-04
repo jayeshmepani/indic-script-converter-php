@@ -124,6 +124,28 @@ function inspect_unicode_scalars(string $text): array
 }
 
 /**
+ * Count original Unicode scalars in first-appearance order.
+ */
+function inspectScalarFrequencies(string $text): array
+{
+    $scalars = inspectUnicodeScalars($text)['scalars'];
+    if ($scalars === null) { return ['original' => $text, 'status' => 'unavailable', 'scalarCount' => null, 'frequencies' => null]; }
+
+    $counts = [];
+    foreach ($scalars as $scalar) { $counts[$scalar] = ($counts[$scalar] ?? 0) + 1; }
+
+    $frequencies = [];
+    foreach ($counts as $scalar => $count) { $frequencies[] = ['scalar' => $scalar, 'count' => $count]; }
+
+    return ['original' => $text, 'status' => 'observed', 'scalarCount' => count($scalars), 'frequencies' => $frequencies];
+}
+
+function inspect_scalar_frequencies(string $text): array
+{
+    return inspectScalarFrequencies($text);
+}
+
+/**
  * @return array{original: string, status: string, count: int|null, boundaries: list<int>|null, clusters: list<string>|null}
  */
 function inspectGraphemes(string $text): array

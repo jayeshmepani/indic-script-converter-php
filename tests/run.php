@@ -73,6 +73,7 @@ use function Lipimala\embedExactSourceMetadata;
 use function Lipimala\hasEmbeddedExactSource;
 use function Lipimala\inspectGraphemes;
 use function Lipimala\inspectMovingAverageTtr;
+use function Lipimala\inspectScalarFrequencies;
 use function Lipimala\inspectTokenStatistics;
 use function Lipimala\inspectUnicodeScalars;
 use function Lipimala\Metrics\adjacentCohesion;
@@ -1163,6 +1164,19 @@ test('perfection audit regressions', static function (): void {
     same($json['schema'], 'indic-script-converter/1');
     $json['schema'] = 'exact round-trip-indic-transliteration/1';
     same(TransliterationResult::fromJson($json)->rendered, $res->rendered);
+});
+
+test('original scalar frequencies shared cases', static function (): void {
+    $cases = json_decode(file_get_contents(__DIR__.'/scalar-frequencies.json'), true, 512, JSON_THROW_ON_ERROR);
+    foreach ($cases as $case) {
+        $r = inspectScalarFrequencies($case['text']);
+        same($r['original'], $case['text']); same($r['status'], 'observed');
+        same($r['frequencies'], $case['frequencies']);
+        same($r['scalarCount'], array_sum(array_column($case['frequencies'], 'count')));
+    }
+
+    $bad = inspectScalarFrequencies("\xFF");
+    same($bad['status'], 'unavailable'); same($bad['frequencies'], null);
 });
 
 test('Unicode scalar inspection', static function (): void {
