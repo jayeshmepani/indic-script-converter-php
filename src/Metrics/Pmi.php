@@ -153,3 +153,26 @@ function transitionEntropyFromStates(array $units): array
     return ['kind' => $total ? 'observed' : 'unavailable', 'value' => $value, 'reason' => $total ? null : 'No transitions supplied',
         'unitCount' => count($units), 'totalCount' => $total, 'states' => $states, 'edges' => $outputEdges, 'unit' => 'bits per transition', 'smoothing' => 'none'];
 }
+
+/**
+ * Additive smoothing of caller-supplied nonnegative cue weights.
+ */
+function smoothedDistribution(array $weights, mixed $alpha): array
+{
+    if (!array_is_list($weights)) { throw new InvalidArgumentException('Weights must be a list'); }
+
+    foreach ([...$weights, $alpha] as $x) { if ((!is_int($x) && !is_float($x)) || !is_finite((float) $x) || $x < 0) { throw new InvalidArgumentException('Weights and alpha must be finite nonnegative numbers'); } }
+
+    $evidenceScale = 0.0;foreach ($weights as $x){$evidenceScale = max($evidenceScale,$x);}
+
+    $evidenceSum = 0.0;if ($evidenceScale){foreach ($weights as $x){$evidenceSum += $x / $evidenceScale;}}
+
+    $scale = max($evidenceScale,$alpha);$probabilities = array_fill(0,count($weights),null);$underflow = [];
+    $denominator = null;$reason = $evidenceScale ? null : 'No cue evidence';
+    if ($evidenceScale){$nums = [];foreach ($weights as $x){$nums[] = $x / $scale + $alpha / $scale;}$denominator = array_sum($nums);
+        foreach ($nums as $i => $num){$p = $num / $denominator;if ($p == 0 && ($weights[$i] > 0 || $alpha > 0)){$underflow[] = $i;} else {$probabilities[$i] = (float) $p;}}
+
+        if ($underflow !== []){$reason = 'Positive probabilities underflow binary64';}}
+
+    return ['kind' => $reason === null ? 'observed' : 'unavailable', 'reason' => $reason, 'probabilities' => $probabilities, 'underflowIndices' => $underflow, 'weights' => $weights, 'alpha' => $alpha, 'classCount' => count($weights), 'evidenceScale' => $evidenceScale, 'scaledEvidenceTotal' => $evidenceSum, 'normalizationScale' => $scale, 'scaledDenominator' => $denominator, 'unit' => 'probability'];
+}

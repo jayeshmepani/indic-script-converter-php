@@ -13,6 +13,7 @@ use function Lipimala\Metrics\cooccurrenceModularity;
 use function Lipimala\Metrics\cooccurrencePmi;
 use function Lipimala\Metrics\likelihoodRatioG2;
 use function Lipimala\Metrics\pointwiseMutualInformation;
+use function Lipimala\Metrics\smoothedDistribution;
 use function Lipimala\Metrics\surprisalPerplexity;
 use function Lipimala\Metrics\transitionEntropy;
 use function Lipimala\Metrics\transitionEntropyFromStates;
@@ -2167,6 +2168,13 @@ test('multiclass confusion shared cases', static function (): void {
     }
 
     foreach ([[[1, 2]], [[-1]], [[true]], [[9007199254740992]]] as $bad){throws(static fn(): array => multiclassConfusionMetrics($bad));}
+});
+
+test('smoothed distribution shared cases', static function (): void {
+    $cases = json_decode(file_get_contents(__DIR__.'/smoothed-distribution.json'),true,512,JSON_THROW_ON_ERROR);
+    foreach ($cases as $c){$r = smoothedDistribution($c['weights'],$c['alpha']);same($r['kind'],$c['kind']);same($r['reason'],$c['reason']);same($r['underflowIndices'],$c['underflow']);foreach ($c['prob'] as $i => $v){if ($v === null){same($r['probabilities'][$i],null);} elseif ($v < 1e-300){truthy($r['probabilities'][$i] == $v);} else {truthy(abs($r['probabilities'][$i] - $v) < 1e-12);}}}
+
+    foreach ([[[-1], 0], [[true], 0], [[1], -1], [[NAN], 0], [[1], INF]] as [$w,$a]){throws(static fn(): array => smoothedDistribution($w,$a));}
 });
 
 echo PHP_EOL, "Result: $tests tests passed; $assertions assertions passed.", PHP_EOL;
