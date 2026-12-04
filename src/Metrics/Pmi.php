@@ -6,6 +6,8 @@ namespace Lipimala\Metrics;
 
 use InvalidArgumentException;
 
+use function Lipimala\inspectUnicodeScalars;
+
 /**
  * Unsmoothed PMI in bits for a caller-declared common event sample.
  */
@@ -105,4 +107,49 @@ function transitionEntropy(array $counts): array
     return ['kind' => $report['kind'], 'value' => $report['value'], 'reason' => $total ? null : 'No transitions supplied',
         'totalCount' => $total, 'rowTotals' => $rows, 'counts' => $counts, 'startProportions' => $starts, 'transitionProbabilities' => $probabilities,
         'unit' => 'bits per transition', 'smoothing' => 'none'];
+}
+
+/**
+ * Count directed adjacent transitions in a caller-supplied state sequence.
+ */
+function transitionEntropyFromStates(array $units): array
+{
+    if (!array_is_list($units)) { throw new InvalidArgumentException('Expected a list of strings'); }
+
+    foreach ($units as $u) {
+        if (!is_string($u)) { throw new InvalidArgumentException('Expected a list of strings'); }
+
+        if (inspectUnicodeScalars($u)['scalarStatus'] !== 'observed') { throw new InvalidArgumentException('States must contain valid Unicode scalars'); }
+    }
+
+    $total = max(0,count($units) - 1);
+    if ($total > min(PHP_INT_MAX,9007199254740991)) { throw new InvalidArgumentException('Transition count exceeds the safe integer limit'); }
+
+    $ids = [];$states = [];$edges = [];$previous = null;
+    foreach ($units as $unit) {
+        $key = ':'.base64_encode($unit);
+        if (!array_key_exists($key,$ids)) { $ids[$key] = count($states);$states[] = ['id' => count($states), 'unit' => $unit, 'outgoingCount' => 0]; }
+
+        $current = $ids[$key];
+        if ($previous !== null) {
+            ++$states[$previous]['outgoingCount'];$edgeKey = $previous.':'.$current;
+            $edges[$edgeKey] ??= ['source' => $previous, 'target' => $current, 'count' => 0];
+
+            ++$edges[$edgeKey]['count'];
+        }
+
+        $previous = $current;
+    }
+
+    $value = $total ? 0.0 : null;$outputEdges = [];
+    foreach ($edges as $edge) {
+        $probability = (float) ($edge['count'] / $states[$edge['source']]['outgoingCount']);
+        $outputEdges[] = $edge + ['probability' => $probability];
+        $value -= ($edge['count'] / $total) * log($probability,2);
+    }
+
+    foreach ($states as &$state) { $state['startProportion'] = $total ? (float) ($state['outgoingCount'] / $total) : null; } unset($state);
+
+    return ['kind' => $total ? 'observed' : 'unavailable', 'value' => $value, 'reason' => $total ? null : 'No transitions supplied',
+        'unitCount' => count($units), 'totalCount' => $total, 'states' => $states, 'edges' => $outputEdges, 'unit' => 'bits per transition', 'smoothing' => 'none'];
 }

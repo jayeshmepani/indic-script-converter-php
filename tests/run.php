@@ -15,6 +15,7 @@ use function Lipimala\Metrics\likelihoodRatioG2;
 use function Lipimala\Metrics\pointwiseMutualInformation;
 use function Lipimala\Metrics\surprisalPerplexity;
 use function Lipimala\Metrics\transitionEntropy;
+use function Lipimala\Metrics\transitionEntropyFromStates;
 use function Lipimala\Phonology\comparePhoneCandidates;
 use function Lipimala\Phonology\weightedPhoneEditDistance;
 use function Lipimala\Validation\referenceMinMax;
@@ -2147,6 +2148,13 @@ test('Burrows delta shared cases', static function (): void {
     foreach ($cases as $c){ $r = burrowsDelta($c['left'],$c['right']); if ($c['value'] === null){same($r['value'],null);same($r['reason'],$c['reason']);} elseif ($c['value'] == 0 || $c['value'] < 1e-300){truthy($r['value'] == $c['value']);} else {truthy(abs($r['value'] / $c['value'] - 1) < 1e-12);} }
 
     foreach ([[[1], []], [[true], [1]], [[INF], [1]]] as [$a,$b]) { throws(static fn(): array => burrowsDelta($a,$b)); }
+});
+
+test('state transition entropy shared cases', static function (): void {
+    $cases = json_decode(file_get_contents(__DIR__.'/state-transition-entropy.json'),true,512,JSON_THROW_ON_ERROR);
+    foreach ($cases as $c){ $r = transitionEntropyFromStates($c['units']); same($r['states'],$c['states']); same($r['edges'],$c['edges']); if ($c['value'] === null){same($r['value'],null);} else {truthy(abs($r['value'] - $c['value']) < 1e-12);} }
+
+    foreach ([[1], ["\xff"]] as $bad) { throws(static fn(): array => transitionEntropyFromStates($bad)); }
 });
 
 echo PHP_EOL, "Result: $tests tests passed; $assertions assertions passed.", PHP_EOL;
