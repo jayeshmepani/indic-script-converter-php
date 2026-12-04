@@ -79,6 +79,32 @@ function mutualInformation(array $counts): array
 }
 
 /**
+ * Jensen–Shannon divergence of two empirical distributions, in bits.
+ */
+function jensenShannonDivergence(array $pCounts, array $qCounts): array
+{
+    $report = conditionalEntropy([$pCounts, $qCounts]);
+    [$pTotal, $qTotal] = $report['rowTotals'];
+    $hp = null;
+    $hq = null;
+    $hm = null;
+    $value = null;
+    if ($pTotal && $qTotal) {
+        $p = array_map(static fn(int $n): float => $n / $pTotal, $pCounts);
+        $q = array_map(static fn(int $n): float => $n / $qTotal, $qCounts);
+        $entropy = static function (array $values): float { $sum = 0.0; foreach ($values as $x) { if ($x > 0) { $sum -= $x * log($x, 2); } }
+
+            return $sum; };
+        $hp = $entropy($p); $hq = $entropy($q);
+        $mixture = []; foreach ($p as $i => $x) { $mixture[] = ($x + $q[$i]) / 2; }
+
+        $hm = $entropy($mixture); $value = $hm - ($hp + $hq) / 2;
+    }
+
+    return ['kind' => $value === null ? 'unavailable' : 'observed', 'reason' => $value === null ? 'Both samples require positive evidence' : null, 'value' => $value, 'pCounts' => $pCounts, 'qCounts' => $qCounts, 'pTotal' => $pTotal, 'qTotal' => $qTotal, 'entropyP' => $hp, 'entropyQ' => $hq, 'entropyMixture' => $hm, 'unit' => 'bits', 'smoothing' => 'none'];
+}
+
+/**
  * Surprisal and perplexity from caller-supplied conditional probabilities.
  */
 function surprisalPerplexity(array $probabilities): array
