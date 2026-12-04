@@ -71,6 +71,7 @@ use function Lipimala\inspectMovingAverageTtr;
 use function Lipimala\inspectTokenStatistics;
 use function Lipimala\inspectUnicodeScalars;
 use function Lipimala\Metrics\adjacentCohesion;
+use function Lipimala\Metrics\burrowsDelta;
 use function Lipimala\Metrics\comparatorNovelty;
 use function Lipimala\Metrics\constraintInformation;
 use function Lipimala\Metrics\constraintSatisfaction;
@@ -2139,6 +2140,13 @@ test('constraint information shared cases', static function (): void {
     }
 
     foreach ([[1, 0], [-1, 1], [true, 1], [1, 9007199254740992]] as $x) { throws(static fn(): array => constraintInformation(...$x)); }
+});
+
+test('Burrows delta shared cases', static function (): void {
+    $cases = json_decode(file_get_contents(__DIR__.'/burrows-delta.json'),true,512,JSON_THROW_ON_ERROR);
+    foreach ($cases as $c){ $r = burrowsDelta($c['left'],$c['right']); if ($c['value'] === null){same($r['value'],null);same($r['reason'],$c['reason']);} elseif ($c['value'] == 0 || $c['value'] < 1e-300){truthy($r['value'] == $c['value']);} else {truthy(abs($r['value'] / $c['value'] - 1) < 1e-12);} }
+
+    foreach ([[[1], []], [[true], [1]], [[INF], [1]]] as [$a,$b]) { throws(static fn(): array => burrowsDelta($a,$b)); }
 });
 
 echo PHP_EOL, "Result: $tests tests passed; $assertions assertions passed.", PHP_EOL;

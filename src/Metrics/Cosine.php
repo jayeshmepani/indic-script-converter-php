@@ -196,3 +196,33 @@ function adjacent_cohesion(array $vectors): array
 {
     return adjacentCohesion($vectors);
 }
+
+/**
+ * Mean absolute difference of equally ordered, already standardized features.
+ */
+function burrowsDelta(array $left, array $right): array
+{
+    if (!array_is_list($left) || !array_is_list($right)) { throw new InvalidArgumentException('Expected two arrays of finite numbers'); }
+
+    if (count($left) !== count($right)) { throw new InvalidArgumentException('Vector dimensions must match'); }
+
+    foreach ([$left, $right] as $list) { foreach ($list as $x) { if ((!is_int($x) && !is_float($x)) || !is_finite((float) $x)) { throw new InvalidArgumentException('Vector elements must be finite binary64 numbers'); } } }
+
+    $n = count($left);
+    if (!$n) { return ['kind' => 'unavailable', 'value' => null, 'reason' => 'No common features', 'dimension' => 0, 'scale' => null, 'scaledMean' => null, 'scaledByHalf' => false, 'unit' => 'standardized feature']; }
+
+    $diffs = []; $half = false;
+    foreach ($left as $i => $x) { $d = abs((float) $x - (float) $right[$i]); $diffs[] = $d; if (!is_finite($d)) { $half = true; } }
+
+    if ($half) { $diffs = []; foreach ($left as $i => $x) { $diffs[] = abs($x / 2 - $right[$i] / 2); } }
+
+    $scale = max($diffs);$mean = 0.0;
+    if ($scale) { foreach ($diffs as $d) { $mean += ($d / $scale) / $n; } }
+
+    $value = $scale * $mean; if ($half) { $value *= 2; }
+
+    if (!is_finite($value)) { $value = null; }
+
+    return ['kind' => $value === null ? 'unavailable' : 'observed', 'value' => $value, 'reason' => $value === null ? 'Delta exceeds the finite numeric range' : null,
+        'dimension' => $n, 'scale' => $scale, 'scaledMean' => $mean, 'scaledByHalf' => $half, 'unit' => 'standardized feature'];
+}
