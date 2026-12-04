@@ -18,6 +18,7 @@ use function Lipimala\Metrics\transitionEntropy;
 use function Lipimala\Metrics\transitionEntropyFromStates;
 use function Lipimala\Phonology\comparePhoneCandidates;
 use function Lipimala\Phonology\weightedPhoneEditDistance;
+use function Lipimala\Validation\multiclassConfusionMetrics;
 use function Lipimala\Validation\referenceMinMax;
 use function Lipimala\Validation\referencePercentileClip;
 use function Lipimala\Validation\referenceZScore;
@@ -2155,6 +2156,17 @@ test('state transition entropy shared cases', static function (): void {
     foreach ($cases as $c){ $r = transitionEntropyFromStates($c['units']); same($r['states'],$c['states']); same($r['edges'],$c['edges']); if ($c['value'] === null){same($r['value'],null);} else {truthy(abs($r['value'] - $c['value']) < 1e-12);} }
 
     foreach ([[1], ["\xff"]] as $bad) { throws(static fn(): array => transitionEntropyFromStates($bad)); }
+});
+
+test('multiclass confusion shared cases', static function (): void {
+    $cases = json_decode(file_get_contents(__DIR__.'/multiclass-confusion.json'),true,512,JSON_THROW_ON_ERROR);
+    foreach ($cases as $c){ $r = multiclassConfusionMetrics($c['matrix']); same($r['totalCount'],$c['total']);same($r['correctCount'],$c['correct']);same(count($r['classes']),count($c['classes']));
+        foreach ($c['classes'] as $i => $expected){foreach ($expected as $key => $v){if ($v === null){same($r['classes'][$i][$key],null);} else {truthy(abs($r['classes'][$i][$key] - $v) < 1e-12);}}}
+
+        foreach (['micro', 'macro'] as $key){$v = $c[$key];if ($v === null){same($r[$key.'F1']['value'],null);} else {truthy(abs($r[$key.'F1']['value'] - $v) < 1e-12);}}
+    }
+
+    foreach ([[[1, 2]], [[-1]], [[true]], [[9007199254740992]]] as $bad){throws(static fn(): array => multiclassConfusionMetrics($bad));}
 });
 
 echo PHP_EOL, "Result: $tests tests passed; $assertions assertions passed.", PHP_EOL;

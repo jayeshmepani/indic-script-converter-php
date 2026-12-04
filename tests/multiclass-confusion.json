@@ -1,0 +1,254 @@
+[
+    {
+        "name": "no classes",
+        "matrix": [],
+        "total": 0,
+        "correct": 0,
+        "classes": [],
+        "micro": null,
+        "macro": null
+    },
+    {
+        "name": "no items",
+        "matrix": [
+            [0, 0],
+            [0, 0]
+        ],
+        "total": 0,
+        "correct": 0,
+        "classes": [
+            {
+                "index": 0,
+                "truePositive": 0,
+                "falsePositive": 0,
+                "falseNegative": 0,
+                "support": 0,
+                "predicted": 0,
+                "precision": null,
+                "recall": null,
+                "f1": null
+            },
+            {
+                "index": 1,
+                "truePositive": 0,
+                "falsePositive": 0,
+                "falseNegative": 0,
+                "support": 0,
+                "predicted": 0,
+                "precision": null,
+                "recall": null,
+                "f1": null
+            }
+        ],
+        "micro": null,
+        "macro": null
+    },
+    {
+        "name": "balanced",
+        "matrix": [
+            [2, 1],
+            [1, 2]
+        ],
+        "total": 6,
+        "correct": 4,
+        "classes": [
+            {
+                "index": 0,
+                "truePositive": 2,
+                "falsePositive": 1,
+                "falseNegative": 1,
+                "support": 3,
+                "predicted": 3,
+                "precision": 0.6666666666666666,
+                "recall": 0.6666666666666666,
+                "f1": 0.6666666666666666
+            },
+            {
+                "index": 1,
+                "truePositive": 2,
+                "falsePositive": 1,
+                "falseNegative": 1,
+                "support": 3,
+                "predicted": 3,
+                "precision": 0.6666666666666666,
+                "recall": 0.6666666666666666,
+                "f1": 0.6666666666666666
+            }
+        ],
+        "micro": 0.6666666666666666,
+        "macro": 0.6666666666666666
+    },
+    {
+        "name": "imbalanced",
+        "matrix": [
+            [5, 1],
+            [2, 2]
+        ],
+        "total": 10,
+        "correct": 7,
+        "classes": [
+            {
+                "index": 0,
+                "truePositive": 5,
+                "falsePositive": 2,
+                "falseNegative": 1,
+                "support": 6,
+                "predicted": 7,
+                "precision": 0.7142857142857143,
+                "recall": 0.8333333333333334,
+                "f1": 0.7692307692307693
+            },
+            {
+                "index": 1,
+                "truePositive": 2,
+                "falsePositive": 1,
+                "falseNegative": 2,
+                "support": 4,
+                "predicted": 3,
+                "precision": 0.6666666666666666,
+                "recall": 0.5,
+                "f1": 0.5714285714285714
+            }
+        ],
+        "micro": 0.7,
+        "macro": 0.6703296703296703
+    },
+    {
+        "name": "absent class",
+        "matrix": [
+            [2, 0],
+            [0, 0]
+        ],
+        "total": 2,
+        "correct": 2,
+        "classes": [
+            {
+                "index": 0,
+                "truePositive": 2,
+                "falsePositive": 0,
+                "falseNegative": 0,
+                "support": 2,
+                "predicted": 2,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+            },
+            {
+                "index": 1,
+                "truePositive": 0,
+                "falsePositive": 0,
+                "falseNegative": 0,
+                "support": 0,
+                "predicted": 0,
+                "precision": null,
+                "recall": null,
+                "f1": null
+            }
+        ],
+        "micro": 1.0,
+        "macro": null
+    },
+    {
+        "name": "unpredicted class",
+        "matrix": [
+            [2, 0],
+            [1, 0]
+        ],
+        "total": 3,
+        "correct": 2,
+        "classes": [
+            {
+                "index": 0,
+                "truePositive": 2,
+                "falsePositive": 1,
+                "falseNegative": 0,
+                "support": 2,
+                "predicted": 3,
+                "precision": 0.6666666666666666,
+                "recall": 1.0,
+                "f1": 0.8
+            },
+            {
+                "index": 1,
+                "truePositive": 0,
+                "falsePositive": 0,
+                "falseNegative": 1,
+                "support": 1,
+                "predicted": 0,
+                "precision": null,
+                "recall": 0.0,
+                "f1": null
+            }
+        ],
+        "micro": 0.6666666666666666,
+        "macro": null
+    },
+    {
+        "name": "three classes",
+        "matrix": [
+            [3, 1, 0],
+            [1, 2, 1],
+            [0, 1, 2]
+        ],
+        "total": 11,
+        "correct": 7,
+        "classes": [
+            {
+                "index": 0,
+                "truePositive": 3,
+                "falsePositive": 1,
+                "falseNegative": 1,
+                "support": 4,
+                "predicted": 4,
+                "precision": 0.75,
+                "recall": 0.75,
+                "f1": 0.75
+            },
+            {
+                "index": 1,
+                "truePositive": 2,
+                "falsePositive": 2,
+                "falseNegative": 2,
+                "support": 4,
+                "predicted": 4,
+                "precision": 0.5,
+                "recall": 0.5,
+                "f1": 0.5
+            },
+            {
+                "index": 2,
+                "truePositive": 2,
+                "falsePositive": 1,
+                "falseNegative": 1,
+                "support": 3,
+                "predicted": 3,
+                "precision": 0.6666666666666666,
+                "recall": 0.6666666666666666,
+                "f1": 0.6666666666666666
+            }
+        ],
+        "micro": 0.6363636363636364,
+        "macro": 0.6388888888888888
+    },
+    {
+        "name": "safe integer boundary",
+        "matrix": [[9007199254740991]],
+        "total": 9007199254740991,
+        "correct": 9007199254740991,
+        "classes": [
+            {
+                "index": 0,
+                "truePositive": 9007199254740991,
+                "falsePositive": 0,
+                "falseNegative": 0,
+                "support": 9007199254740991,
+                "predicted": 9007199254740991,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+            }
+        ],
+        "micro": 1.0,
+        "macro": 1.0
+    }
+]

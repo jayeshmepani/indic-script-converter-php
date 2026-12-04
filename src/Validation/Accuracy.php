@@ -216,3 +216,39 @@ function exact_pattern_match(array $reference, array $predicted): array
 {
     return exactPatternMatch($reference, $predicted);
 }
+
+/**
+ * Micro/macro F1 from a square, unweighted single-label confusion matrix.
+ */
+function multiclassConfusionMetrics(array $matrix): array
+{
+    if (!array_is_list($matrix)) { throw new InvalidArgumentException('Expected a square list of count rows'); }
+
+    $n = count($matrix); $total = 0;$limit = min(PHP_INT_MAX,9007199254740991);
+    $support = array_fill(0,$n,0);$predicted = array_fill(0,$n,0);
+    foreach ($matrix as $i => $row) {
+        if (!is_array($row) || !array_is_list($row) || count($row) !== $n) { throw new InvalidArgumentException('Confusion matrix must be square'); }
+
+        foreach ($row as $j => $count) {
+            if (!is_int($count) || $count < 0 || $count > $limit - $total) { throw new InvalidArgumentException('Counts must be nonnegative safe integers with a safe total'); }
+
+            $total += $count;$support[$i] += $count;$predicted[$j] += $count;
+        }
+    }
+
+    $classes = [];$correct = 0;$complete = $n > 0;
+    for ($i = 0;$i < $n;++$i) {
+        $tp = $matrix[$i][$i];$pred = $predicted[$i];$ref = $support[$i];$correct += $tp;
+        $f1 = $ref && $pred ? (float) ($tp / ($ref / 2 + $pred / 2)) : null;
+        if ($f1 === null){$complete = false;}
+
+        $classes[] = ['index' => $i, 'truePositive' => $tp, 'falsePositive' => $pred - $tp, 'falseNegative' => $ref - $tp, 'support' => $ref, 'predicted' => $pred, 'precision' => $pred ? (float) ($tp / $pred) : null, 'recall' => $ref ? (float) ($tp / $ref) : null, 'f1' => $f1];
+    }
+
+    $macro = null;
+    if ($complete){$macro = 0.0;foreach ($classes as $c){$macro += $c['f1'] / $n;}}
+
+    return ['unit' => 'item', 'matrix' => $matrix, 'classCount' => $n, 'totalCount' => $total, 'correctCount' => $correct, 'classes' => $classes,
+        'microF1' => ['kind' => $total ? 'observed' : 'unavailable', 'value' => $total ? (float) ($correct / $total) : null, 'reason' => $total ? null : 'No evaluated items'],
+        'macroF1' => ['kind' => $complete ? 'observed' : 'unavailable', 'value' => $macro, 'reason' => $complete ? null : ($n === 0 ? 'No declared classes' : 'At least one declared class has undefined F1')]];
+}
