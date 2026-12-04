@@ -1,0 +1,318 @@
+[
+  {
+    "name": "identical bigrams",
+    "candidates": [
+      [
+        "a",
+        "b",
+        "a"
+      ]
+    ],
+    "references": [
+      [
+        [
+          "a",
+          "b",
+          "a"
+        ]
+      ]
+    ],
+    "maxOrder": 2,
+    "kind": "observed",
+    "value": 1.0,
+    "candidateLength": 3,
+    "referenceLength": 3,
+    "brevityPenalty": 1.0,
+    "numerators": [
+      3,
+      2
+    ],
+    "denominators": [
+      3,
+      2
+    ]
+  },
+  {
+    "name": "repeated clipping",
+    "candidates": [
+      [
+        "a",
+        "a",
+        "a",
+        "a"
+      ]
+    ],
+    "references": [
+      [
+        [
+          "a",
+          "a",
+          "b",
+          "b"
+        ]
+      ]
+    ],
+    "maxOrder": 2,
+    "kind": "observed",
+    "value": 0.408248290463863,
+    "candidateLength": 4,
+    "referenceLength": 4,
+    "brevityPenalty": 1.0,
+    "numerators": [
+      2,
+      1
+    ],
+    "denominators": [
+      4,
+      3
+    ]
+  },
+  {
+    "name": "maximum of references and shortest closest tie",
+    "candidates": [
+      [
+        "a",
+        "b",
+        "c"
+      ]
+    ],
+    "references": [
+      [
+        [
+          "a",
+          "b"
+        ],
+        [
+          "a",
+          "b",
+          "c",
+          "d"
+        ]
+      ]
+    ],
+    "maxOrder": 2,
+    "kind": "observed",
+    "value": 1.0,
+    "candidateLength": 3,
+    "referenceLength": 2,
+    "brevityPenalty": 1.0,
+    "numerators": [
+      3,
+      2
+    ],
+    "denominators": [
+      3,
+      2
+    ]
+  },
+  {
+    "name": "brevity penalty",
+    "candidates": [
+      [
+        "a",
+        "b"
+      ]
+    ],
+    "references": [
+      [
+        [
+          "a",
+          "b",
+          "c",
+          "d"
+        ]
+      ]
+    ],
+    "maxOrder": 2,
+    "kind": "observed",
+    "value": 0.36787944117144233,
+    "candidateLength": 2,
+    "referenceLength": 4,
+    "brevityPenalty": 0.36787944117144233,
+    "numerators": [
+      2,
+      1
+    ],
+    "denominators": [
+      2,
+      1
+    ]
+  },
+  {
+    "name": "unmatched order zero",
+    "candidates": [
+      [
+        "a",
+        "b"
+      ]
+    ],
+    "references": [
+      [
+        [
+          "b",
+          "a"
+        ]
+      ]
+    ],
+    "maxOrder": 2,
+    "kind": "observed",
+    "value": 0.0,
+    "candidateLength": 2,
+    "referenceLength": 2,
+    "brevityPenalty": 1.0,
+    "numerators": [
+      2,
+      0
+    ],
+    "denominators": [
+      2,
+      1
+    ]
+  },
+  {
+    "name": "corpus aggregates before averaging",
+    "candidates": [
+      [
+        "a",
+        "b"
+      ],
+      [
+        "a",
+        "c"
+      ]
+    ],
+    "references": [
+      [
+        [
+          "a",
+          "b"
+        ]
+      ],
+      [
+        [
+          "a",
+          "b"
+        ]
+      ]
+    ],
+    "maxOrder": 2,
+    "kind": "observed",
+    "value": 0.6123724356957945,
+    "candidateLength": 4,
+    "referenceLength": 4,
+    "brevityPenalty": 1.0,
+    "numerators": [
+      3,
+      1
+    ],
+    "denominators": [
+      4,
+      2
+    ]
+  },
+  {
+    "name": "insufficient length",
+    "candidates": [
+      [
+        "a"
+      ]
+    ],
+    "references": [
+      [
+        [
+          "a"
+        ]
+      ]
+    ],
+    "maxOrder": 2,
+    "kind": "unavailable",
+    "value": null,
+    "candidateLength": 1,
+    "referenceLength": 1,
+    "brevityPenalty": null,
+    "numerators": null,
+    "denominators": null
+  },
+  {
+    "name": "empty corpus",
+    "candidates": [],
+    "references": [],
+    "maxOrder": 1,
+    "kind": "unavailable",
+    "value": null,
+    "candidateLength": 0,
+    "referenceLength": 0,
+    "brevityPenalty": null,
+    "numerators": null,
+    "denominators": null
+  },
+  {
+    "name": "distinct unicode sequences",
+    "candidates": [
+      [
+        "क",
+        "क़"
+      ]
+    ],
+    "references": [
+      [
+        [
+          "क",
+          "क़"
+        ]
+      ]
+    ],
+    "maxOrder": 2,
+    "kind": "observed",
+    "value": 1.0,
+    "candidateLength": 2,
+    "referenceLength": 2,
+    "brevityPenalty": 1.0,
+    "numerators": [
+      2,
+      1
+    ],
+    "denominators": [
+      2,
+      1
+    ]
+  },
+  {
+    "name": "per-gram maxima across different references",
+    "candidates": [
+      [
+        "a",
+        "b",
+        "c"
+      ]
+    ],
+    "references": [
+      [
+        [
+          "a",
+          "b",
+          "x"
+        ],
+        [
+          "y",
+          "b",
+          "c"
+        ]
+      ]
+    ],
+    "maxOrder": 2,
+    "kind": "observed",
+    "value": 1.0,
+    "candidateLength": 3,
+    "referenceLength": 3,
+    "brevityPenalty": 1.0,
+    "numerators": [
+      3,
+      2
+    ],
+    "denominators": [
+      3,
+      2
+    ]
+  }
+]

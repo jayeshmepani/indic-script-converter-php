@@ -296,3 +296,122 @@ function rouge_n_jackknife_recall(array $candidate, array $references, int $n): 
 {
     return rougeNJackknifeRecall($candidate, $references, $n);
 }
+
+/**
+ * Unsmoothed corpus BLEU over caller-tokenized segments and multiple references.
+ *
+ * @param list<list<string>> $candidates
+ * @param list<list<list<string>>> $references
+ *
+ * @return array<string, mixed>
+ */
+function corpusBleu(array $candidates, array $references, int $maxOrder = 4): array
+{
+    if ($maxOrder <= 0 || $maxOrder > 9007199254740991) {
+        throw new InvalidArgumentException('maxOrder must be a positive safe integer');
+    }
+
+    if (! array_is_list($candidates) || ! array_is_list($references) || count($candidates) !== count($references)) {
+        throw new InvalidArgumentException('Candidates and references must be equally sized lists');
+    }
+
+    $c = 0;
+    $r = 0;
+    $longest = 0;
+    foreach ($candidates as $i => $candidate) {
+        if (! is_array($candidate) || ! array_is_list($candidate)) {
+            throw new InvalidArgumentException('Expected candidate lists of strings');
+        }
+
+        foreach ($candidate as $token) {
+            if (! is_string($token)) {
+                throw new InvalidArgumentException('Expected candidate lists of strings');
+            }
+        }
+
+        $refs = $references[$i];
+        if (! is_array($refs) || ! array_is_list($refs) || count($refs) === 0) {
+            throw new InvalidArgumentException('Each candidate requires at least one reference');
+        }
+
+        $lengths = [];
+        foreach ($refs as $ref) {
+            if (! is_array($ref) || ! array_is_list($ref)) {
+                throw new InvalidArgumentException('Expected reference lists of strings');
+            }
+
+            foreach ($ref as $token) {
+                if (! is_string($token)) {
+                    throw new InvalidArgumentException('Expected reference lists of strings');
+                }
+            }
+
+            $lengths[] = count($ref);
+        }
+
+        $length = count($candidate);
+        usort($lengths, static fn($a, $b): int => (abs($a - $length) <=> abs($b - $length)) ?: ($a <=> $b));
+        $r += $lengths[0];
+        $c += $length;
+        $longest = max($longest, $length);
+    }
+
+    $base = ['maxOrder' => $maxOrder, 'candidateLength' => $c, 'referenceLength' => $r, 'unit' => 'caller-supplied string', 'smoothing' => 'none'];
+    if ($c === 0 || $maxOrder > $longest) {
+        return $base + ['kind' => 'unavailable', 'value' => null, 'reason' => 'No candidate n-grams for at least one order', 'orders' => null, 'brevityPenalty' => null];
+    }
+
+    $counts = static function (array $units, int $n): array {
+        $result = [];
+        $counter = count($units);
+        for ($i = 0; $i + $n <= $counter; $i++) {
+            $key = serialize(array_slice($units, $i, $n));
+            $result[$key] = ($result[$key] ?? 0) + 1;
+        }
+
+        return $result;
+    };
+    $orders = [];
+    $sumLog = 0.0;
+    $zero = false;
+    for ($n = 1; $n <= $maxOrder; $n++) {
+        $numerator = 0;
+        $denominator = 0;
+        foreach ($candidates as $i => $candidate) {
+            $cand = $counts($candidate, $n);
+            $maxima = [];
+            foreach ($references[$i] as $ref) {
+                foreach ($counts($ref, $n) as $key => $count) {
+                    $maxima[$key] = max($maxima[$key] ?? 0, $count);
+                }
+            }
+
+            foreach ($cand as $key => $count) {
+                $numerator += min($count, $maxima[$key] ?? 0);
+            }
+
+            $denominator += max(0, count($candidate) - $n + 1);
+        }
+
+        $precision = $numerator / $denominator;
+        if ($numerator === 0) {
+            $zero = true;
+        } else {
+            $sumLog += log($precision);
+        }
+
+        $orders[] = ['n' => $n, 'numerator' => $numerator, 'denominator' => $denominator, 'precision' => $precision];
+    }
+
+    $bp = exp(min(0.0, 1.0 - $r / $c));
+
+    return $base + ['kind' => 'observed', 'value' => $zero ? 0.0 : $bp * exp($sumLog / $maxOrder), 'reason' => null, 'orders' => $orders, 'brevityPenalty' => $bp];
+}
+
+/**
+ * @param list<list<string>> $candidates @param list<list<list<string>>> $references @return array<string, mixed>
+ */
+function corpus_bleu(array $candidates, array $references, int $maxOrder = 4): array
+{
+    return corpusBleu($candidates, $references, $maxOrder);
+}

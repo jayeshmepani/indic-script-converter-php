@@ -11,6 +11,7 @@ use function Lipimala\Metrics\cooccurrenceLocalMove;
 use function Lipimala\Metrics\cooccurrenceLouvain;
 use function Lipimala\Metrics\cooccurrenceModularity;
 use function Lipimala\Metrics\cooccurrencePmi;
+use function Lipimala\Metrics\corpusBleu;
 use function Lipimala\Metrics\jensenShannonDivergence;
 use function Lipimala\Metrics\likelihoodRatioG2;
 use function Lipimala\Metrics\mutualInformation;
@@ -2254,6 +2255,24 @@ test('smoothed distribution shared cases', static function (): void {
     foreach ($cases as $c){$r = smoothedDistribution($c['weights'],$c['alpha']);same($r['kind'],$c['kind']);same($r['reason'],$c['reason']);same($r['underflowIndices'],$c['underflow']);foreach ($c['prob'] as $i => $v){if ($v === null){same($r['probabilities'][$i],null);} elseif ($v < 1e-300){truthy($r['probabilities'][$i] == $v);} else {truthy(abs($r['probabilities'][$i] - $v) < 1e-12);}}}
 
     foreach ([[[-1], 0], [[true], 0], [[1], -1], [[NAN], 0], [[1], INF]] as [$w,$a]){throws(static fn(): array => smoothedDistribution($w,$a));}
+});
+
+test('corpus BLEU shared vectors', static function (): void {
+    $cases = json_decode(file_get_contents(__DIR__ . '/corpus-bleu.json'), true, 512, JSON_THROW_ON_ERROR);
+    foreach ($cases as $case) {
+        $r = corpusBleu($case['candidates'], $case['references'], $case['maxOrder']);
+        foreach (['kind', 'candidateLength', 'referenceLength'] as $key) { same($r[$key], $case[$key]); }
+
+        foreach (['value', 'brevityPenalty'] as $key) {
+            if ($case[$key] === null) { same($r[$key], null); } elseif (abs($r[$key] - $case[$key]) > 1e-14) { throw new RuntimeException('BLEU mismatch: ' . $case['name']); }
+        }
+
+        same($r['orders'] === null ? null : array_column($r['orders'], 'numerator'), $case['numerators']);
+        same($r['orders'] === null ? null : array_column($r['orders'], 'denominator'), $case['denominators']);
+    }
+
+    throws(static fn(): array => corpusBleu([['a']], [[]], 1));
+    throws(static fn(): array => corpusBleu([], [], 0));
 });
 
 echo PHP_EOL, "Result: $tests tests passed; $assertions assertions passed.", PHP_EOL;
