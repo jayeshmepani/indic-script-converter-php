@@ -169,7 +169,7 @@ function smoothedDistribution(array $weights, mixed $alpha): array
 
     $scale = max($evidenceScale,$alpha);$probabilities = array_fill(0,count($weights),null);$underflow = [];
     $denominator = null;$reason = $evidenceScale ? null : 'No cue evidence';
-    if ($evidenceScale){$nums = [];foreach ($weights as $x){$nums[] = $x / $scale + $alpha / $scale;}$denominator = array_sum($nums);
+    if ($evidenceScale){$nums = [];foreach ($weights as $x){$adjusted = (float) $x + (float) $alpha;$nums[] = is_finite($adjusted) ? $adjusted / $scale : $x / $scale + $alpha / $scale;}$denominator = array_sum($nums);
         foreach ($nums as $i => $num){$p = $num / $denominator;if ($p == 0 && ($weights[$i] > 0 || $alpha > 0)){$underflow[] = $i;} else {$probabilities[$i] = (float) $p;}}
 
         if ($underflow !== []){$reason = 'Positive probabilities underflow binary64';}}
