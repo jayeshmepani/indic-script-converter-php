@@ -14,6 +14,7 @@ use function Lipimala\Metrics\cooccurrencePmi;
 use function Lipimala\Metrics\likelihoodRatioG2;
 use function Lipimala\Metrics\pointwiseMutualInformation;
 use function Lipimala\Metrics\surprisalPerplexity;
+use function Lipimala\Metrics\transitionEntropy;
 use function Lipimala\Phonology\comparePhoneCandidates;
 use function Lipimala\Phonology\weightedPhoneEditDistance;
 use function Lipimala\Validation\referenceMinMax;
@@ -2113,6 +2114,20 @@ test('surprisal and perplexity shared cases', static function (): void {
     }
 
     foreach ([[-1], [1.1], [true], [NAN], [INF]] as $x) { throws(static fn(): array => surprisalPerplexity($x)); }
+});
+
+test('first-order transition entropy shared cases', static function (): void {
+    $cases = json_decode(file_get_contents(__DIR__.'/transition-entropy.json'),true,512,JSON_THROW_ON_ERROR);
+    foreach ($cases as $c) {
+        $r = transitionEntropy($c['counts']); same($r['rowTotals'],$c['rows']);
+        foreach ($c['starts'] as $i => $v) { if ($v === null) { same($r['startProportions'][$i],null); } else { truthy(abs($r['startProportions'][$i] - $v) < 1e-12); } }
+
+        foreach ($c['prob'] as $i => $row) { foreach ($row as $j => $v) { if ($v === null) { same($r['transitionProbabilities'][$i][$j],null); } else { truthy(abs($r['transitionProbabilities'][$i][$j] - $v) < 1e-12); } } }
+
+        if ($c['value'] === null) { same($r['value'],null); } else { truthy(abs($r['value'] - $c['value']) < 1e-12); }
+    }
+
+    foreach ([[[1, 2]], [[-1]], [[true]]] as $x) { throws(static fn(): array => transitionEntropy($x)); }
 });
 
 echo PHP_EOL, "Result: $tests tests passed; $assertions assertions passed.", PHP_EOL;

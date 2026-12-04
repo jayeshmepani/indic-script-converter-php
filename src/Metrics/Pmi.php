@@ -84,3 +84,25 @@ function surprisalPerplexity(array $probabilities): array
 
     return ['kind' => $value === null ? 'unavailable' : 'observed', 'value' => $value, 'reason' => $reason, 'surprisalBits' => $values, 'count' => $count, 'zeroProbabilityCount' => $zeros, 'probabilities' => $probabilities];
 }
+
+/**
+ * First-order transition entropy from a square state-by-state count matrix.
+ */
+function transitionEntropy(array $counts): array
+{
+    $report = conditionalEntropy($counts);
+    foreach ($counts as $row) { if (count($row) !== count($counts)) { throw new InvalidArgumentException('Transition-count matrix must be square'); } }
+
+    $total = $report['totalCount']; $rows = $report['rowTotals']; $starts = []; $probabilities = [];
+    foreach ($rows as $i => $rowTotal) {
+        $starts[] = $total ? $rowTotal / $total : null;
+        $values = [];
+        foreach ($counts[$i] as $n) { $values[] = $rowTotal ? $n / $rowTotal : null; }
+
+        $probabilities[] = $values;
+    }
+
+    return ['kind' => $report['kind'], 'value' => $report['value'], 'reason' => $total ? null : 'No transitions supplied',
+        'totalCount' => $total, 'rowTotals' => $rows, 'counts' => $counts, 'startProportions' => $starts, 'transitionProbabilities' => $probabilities,
+        'unit' => 'bits per transition', 'smoothing' => 'none'];
+}
