@@ -12,6 +12,7 @@ use function Lipimala\Metrics\cooccurrenceLouvain;
 use function Lipimala\Metrics\cooccurrenceModularity;
 use function Lipimala\Metrics\cooccurrencePmi;
 use function Lipimala\Metrics\likelihoodRatioG2;
+use function Lipimala\Metrics\mutualInformation;
 use function Lipimala\Metrics\pointwiseMutualInformation;
 use function Lipimala\Metrics\smoothedDistribution;
 use function Lipimala\Metrics\surprisalPerplexity;
@@ -2107,6 +2108,18 @@ test('conditional entropy shared cases', static function (): void {
     }
 
     foreach ([[[1], [1, 2]], [[-1]], [[true]], [[9007199254740991, 1]]] as $x) { throws(static fn(): array => conditionalEntropy($x)); }
+});
+
+test('mutual information shared cases', static function (): void {
+    $cases = json_decode(file_get_contents(__DIR__.'/mutual-information.json'), true, 512, JSON_THROW_ON_ERROR);
+    foreach ($cases as $c) {
+        $r = mutualInformation($c['counts']);
+        same($r['rowTotals'], $c['rows']); same($r['columnTotals'], $c['columns']);
+        same($r['kind'], $c['value'] === null ? 'unavailable' : 'observed');
+        if ($c['value'] === null) { same($r['value'], null); } else { truthy(abs($r['value'] - $c['value']) < 1e-12); }
+    }
+
+    foreach ([[[1], [1, 2]], [[-1]], [[true]], [[9007199254740991, 1]]] as $x) { throws(static fn(): array => mutualInformation($x)); }
 });
 
 test('surprisal and perplexity shared cases', static function (): void {

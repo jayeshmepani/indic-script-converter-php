@@ -63,6 +63,22 @@ function conditionalEntropy(array $counts): array
 }
 
 /**
+ * Mutual information I(X;Y) = H(Y) - H(Y|X) for joint counts.
+ */
+function mutualInformation(array $counts): array
+{
+    $report = conditionalEntropy($counts);
+    $total = $report['totalCount'];
+    $columns = array_fill(0, $counts === [] ? 0 : count($counts[0]), 0);
+    foreach ($counts as $row) { foreach ($row as $i => $n) { $columns[$i] += $n; } }
+
+    $entropy = null;
+    if ($total) { $entropy = 0.0; foreach ($columns as $n) { if ($n) { $entropy -= ($n / $total) * log($n / $total, 2); } } }
+
+    return ['kind' => $report['kind'], 'value' => $total ? $entropy - $report['value'] : null, 'reason' => $report['reason'], 'totalCount' => $total, 'rowTotals' => $report['rowTotals'], 'columnTotals' => $columns, 'entropyY' => $entropy, 'conditionalEntropyYGivenX' => $report['value'], 'unit' => 'bits', 'smoothing' => 'none'];
+}
+
+/**
  * Surprisal and perplexity from caller-supplied conditional probabilities.
  */
 function surprisalPerplexity(array $probabilities): array
