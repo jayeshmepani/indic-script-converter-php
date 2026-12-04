@@ -73,6 +73,7 @@ use function Lipimala\embedExactSourceMetadata;
 use function Lipimala\hasEmbeddedExactSource;
 use function Lipimala\inspectGraphemeFrequencies;
 use function Lipimala\inspectGraphemes;
+use function Lipimala\inspectLfLines;
 use function Lipimala\inspectMovingAverageTtr;
 use function Lipimala\inspectScalarFrequencies;
 use function Lipimala\inspectTokenStatistics;
@@ -1191,6 +1192,19 @@ test('original grapheme frequencies shared cases', static function (): void {
 
     $bad = inspectGraphemeFrequencies("\xFF");
     same($bad['status'], 'unavailable'); same($bad['frequencies'], null);
+});
+
+test('LF-separated line fields shared cases', static function (): void {
+    $cases = json_decode(file_get_contents(__DIR__.'/lf-lines.json'), true, 512, JSON_THROW_ON_ERROR);
+    foreach ($cases as $case) {
+        $r = inspectLfLines($case['text']);
+        same($r['original'], $case['text']); same($r['status'], 'observed');
+        same($r['lineCount'], $case['lines']); same($r['lfCount'], $case['lf']);
+        same($r['separator'], 'U+000A');
+    }
+
+    $bad = inspectLfLines("\xFF");
+    same($bad['status'], 'unavailable'); same($bad['lineCount'], null);
 });
 
 test('Unicode scalar inspection', static function (): void {

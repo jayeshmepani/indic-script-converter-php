@@ -1,0 +1,37 @@
+[
+    {
+        "text": "",
+        "lines": 1,
+        "lf": 0
+    },
+    {
+        "text": "\u0930\u093e\u092e",
+        "lines": 1,
+        "lf": 0
+    },
+    {
+        "text": "a\nb",
+        "lines": 2,
+        "lf": 1
+    },
+    {
+        "text": "a\n",
+        "lines": 2,
+        "lf": 1
+    },
+    {
+        "text": "\n\n",
+        "lines": 3,
+        "lf": 2
+    },
+    {
+        "text": "a\r\nb\r",
+        "lines": 2,
+        "lf": 1
+    },
+    {
+        "text": "a\u2028b\u2029c",
+        "lines": 1,
+        "lf": 0
+    }
+]

@@ -146,6 +146,25 @@ function inspect_scalar_frequencies(string $text): array
 }
 
 /**
+ * Count U+000A-separated fields, preserving the final empty field.
+ */
+function inspectLfLines(string $text): array
+{
+    $scalars = inspectUnicodeScalars($text)['scalars'];
+    if ($scalars === null) { return ['original' => $text, 'status' => 'unavailable', 'lineCount' => null, 'lfCount' => null, 'separator' => 'U+000A']; }
+
+    $lfCount = 0;
+    foreach ($scalars as $scalar) { if ($scalar === 10) { ++$lfCount; } }
+
+    return ['original' => $text, 'status' => 'observed', 'lineCount' => $lfCount + 1, 'lfCount' => $lfCount, 'separator' => 'U+000A'];
+}
+
+function inspect_lf_lines(string $text): array
+{
+    return inspectLfLines($text);
+}
+
+/**
  * @return array{original: string, status: string, count: int|null, boundaries: list<int>|null, clusters: list<string>|null}
  */
 function inspectGraphemes(string $text): array
