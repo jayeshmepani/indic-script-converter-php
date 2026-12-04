@@ -72,6 +72,7 @@ use function Lipimala\inspectTokenStatistics;
 use function Lipimala\inspectUnicodeScalars;
 use function Lipimala\Metrics\adjacentCohesion;
 use function Lipimala\Metrics\comparatorNovelty;
+use function Lipimala\Metrics\constraintInformation;
 use function Lipimala\Metrics\constraintSatisfaction;
 use function Lipimala\Metrics\cosineSimilarity;
 use function Lipimala\Metrics\hdD;
@@ -2128,6 +2129,16 @@ test('first-order transition entropy shared cases', static function (): void {
     }
 
     foreach ([[[1, 2]], [[-1]], [[true]]] as $x) { throws(static fn(): array => transitionEntropy($x)); }
+});
+
+test('constraint information shared cases', static function (): void {
+    $cases = json_decode(file_get_contents(__DIR__.'/constraint-information.json'),true,512,JSON_THROW_ON_ERROR);
+    foreach ($cases as $c) {
+        $r = constraintInformation($c['valid'],$c['total']); same($r['feasibility'],$c['feasibility']);
+        if ($c['value'] === null) { same($r['value'],null); } elseif ($c['value'] == 0) { truthy($r['value'] == 0); } else { truthy(abs($r['value'] / $c['value'] - 1) < 1e-12); }
+    }
+
+    foreach ([[1, 0], [-1, 1], [true, 1], [1, 9007199254740992]] as $x) { throws(static fn(): array => constraintInformation(...$x)); }
 });
 
 echo PHP_EOL, "Result: $tests tests passed; $assertions assertions passed.", PHP_EOL;

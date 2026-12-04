@@ -1,0 +1,56 @@
+[
+    {
+        "valid": 0,
+        "total": 0,
+        "value": null,
+        "feasibility": "unavailable"
+    },
+    {
+        "valid": 0,
+        "total": 8,
+        "value": null,
+        "feasibility": "infeasible"
+    },
+    {
+        "valid": 8,
+        "total": 8,
+        "value": 0.0,
+        "feasibility": "feasible"
+    },
+    {
+        "valid": 2,
+        "total": 16,
+        "value": 3.0,
+        "feasibility": "feasible"
+    },
+    {
+        "valid": 1,
+        "total": 3,
+        "value": 1.584962500721156,
+        "feasibility": "feasible"
+    },
+    {
+        "valid": 3,
+        "total": 8,
+        "value": 1.415037499278844,
+        "feasibility": "feasible"
+    },
+    {
+        "valid": 9007199254740990,
+        "total": 9007199254740991,
+        "value": 1.601713251907459e-16,
+        "feasibility": "feasible"
+    },
+    {
+        "valid": 9007199254740991,
+        "total": 9007199254740991,
+        "value": 0.0,
+        "feasibility": "feasible"
+    },
+    {
+        "valid": 1,
+        "total": 9007199254740991,
+        "value": 53.0,
+        "feasibility": "feasible"
+    }
+]
