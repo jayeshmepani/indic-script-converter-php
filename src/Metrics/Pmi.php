@@ -59,3 +59,28 @@ function conditionalEntropy(array $counts): array
 
     return ['kind' => $total ? 'observed' : 'unavailable', 'value' => $value, 'reason' => $total ? null : 'Joint sample is empty', 'totalCount' => $total, 'rowTotals' => $rowTotals, 'unit' => 'bits', 'smoothing' => 'none'];
 }
+
+/**
+ * Surprisal and perplexity from caller-supplied conditional probabilities.
+ */
+function surprisalPerplexity(array $probabilities): array
+{
+    if (!array_is_list($probabilities)) { throw new InvalidArgumentException('Probabilities must be a list'); }
+
+    foreach ($probabilities as $p) {
+        if ((!is_float($p) && !is_int($p)) || !is_finite((float) $p) || $p < 0 || $p > 1) { throw new InvalidArgumentException('Probabilities must be finite numbers in [0, 1]'); }
+    }
+
+    $values = []; $zeros = 0;
+    foreach ($probabilities as $p) { if ($p == 0) { $values[] = null; ++$zeros; } else { $values[] = -log($p, 2); } }
+
+    $count = count($probabilities); $value = null; $reason = $count ? null : 'No conditional probabilities supplied';
+    if ($zeros) { $reason = 'Zero probability implies infinite perplexity'; } elseif ($count) {
+        $sum = 0.0; foreach ($probabilities as $p) { $sum -= log($p) / $count; }
+
+        $value = exp($sum);
+        if (!is_finite($value)) { $value = null; $reason = 'Perplexity exceeds the finite numeric range'; }
+    }
+
+    return ['kind' => $value === null ? 'unavailable' : 'observed', 'value' => $value, 'reason' => $reason, 'surprisalBits' => $values, 'count' => $count, 'zeroProbabilityCount' => $zeros, 'probabilities' => $probabilities];
+}
