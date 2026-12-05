@@ -25,6 +25,7 @@ use function Lipimala\Metrics\transitionEntropyFromStates;
 use function Lipimala\Metrics\weightedMeanVector;
 use function Lipimala\Phonology\comparePhoneCandidates;
 use function Lipimala\Phonology\weightedPhoneEditDistance;
+use function Lipimala\Validation\cliffsDelta;
 use function Lipimala\Validation\exactPairedSignFlip;
 use function Lipimala\Validation\multiclassConfusionMetrics;
 use function Lipimala\Validation\pairedRankBiserial;
@@ -2354,6 +2355,20 @@ test('directional exact sign flips use shared cases', static function (): void {
     }
 
     throws(static fn(): array => exactPairedSignFlip([], 'invalid'));
+});
+
+test('Cliff delta shared cases', static function (): void {
+    $cases = json_decode(file_get_contents(__DIR__ . '/cliffs-delta.json'), true, 512, JSON_THROW_ON_ERROR);
+    foreach ($cases as $case) {
+        $r = cliffsDelta($case['first'], $case['second']);
+        foreach ($case as $key => $value) {
+            if ($key === 'first' || $key === 'second') { continue; }
+
+            if ($key === 'value' && $value !== null) { same($r[$key], (float) $value); } else { same($r[$key], $value); }
+        }
+    }
+
+    foreach ([[true], [1.5], [9007199254740992]] as $bad) { throws(static fn(): array => cliffsDelta($bad, [])); }
 });
 
 echo PHP_EOL, "Result: $tests tests passed; $assertions assertions passed.", PHP_EOL;

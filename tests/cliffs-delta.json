@@ -1,0 +1,12 @@
+[
+ {"first":[],"second":[1],"kind":"unavailable","value":null,"wins":0,"losses":0,"ties":0,"numerator":0,"denominator":0},
+ {"first":[1],"second":[],"kind":"unavailable","value":null,"wins":0,"losses":0,"ties":0,"numerator":0,"denominator":0},
+ {"first":[3,4],"second":[1,2],"kind":"observed","value":1,"wins":4,"losses":0,"ties":0,"numerator":4,"denominator":4},
+ {"first":[1,2],"second":[3,4],"kind":"observed","value":-1,"wins":0,"losses":4,"ties":0,"numerator":-4,"denominator":4},
+ {"first":[1,2],"second":[2,3],"kind":"observed","value":-0.75,"wins":0,"losses":3,"ties":1,"numerator":-3,"denominator":4},
+ {"first":[2,3],"second":[1,2],"kind":"observed","value":0.75,"wins":3,"losses":0,"ties":1,"numerator":3,"denominator":4},
+ {"first":[2,2],"second":[2,2,2],"kind":"observed","value":0,"wins":0,"losses":0,"ties":6,"numerator":0,"denominator":6},
+ {"first":[1,2,2],"second":[2,2,3],"kind":"observed","value":-0.5555555555555556,"wins":0,"losses":5,"ties":4,"numerator":-5,"denominator":9},
+ {"first":[3,1],"second":[1,2],"kind":"observed","value":0.25,"wins":2,"losses":1,"ties":1,"numerator":1,"denominator":4},
+ {"first":[9007199254740991,-9007199254740991],"second":[9007199254740990,-9007199254740990],"kind":"observed","value":0,"wins":2,"losses":2,"ties":0,"numerator":0,"denominator":4}
+]

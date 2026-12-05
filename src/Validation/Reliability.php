@@ -728,3 +728,71 @@ function paired_rank_biserial(array $differences): array
 {
     return pairedRankBiserial($differences);
 }
+
+/**
+ * Cliff's delta for two independent samples of safe integer observations.
+ *
+ * @param list<int> $first
+ * @param list<int> $second
+ *
+ * @return array<string, mixed>
+ */
+function cliffsDelta(array $first, array $second): array
+{
+    if (! array_is_list($first) || ! array_is_list($second)) {
+        throw new InvalidArgumentException('Expected two lists of integer observations');
+    }
+
+    $limit = min(PHP_INT_MAX, 9007199254740991);
+    foreach ([$first, $second] as $sample) { foreach ($sample as $x) { if (! is_int($x) || $x < -$limit || $x > $limit) {
+        throw new InvalidArgumentException('Observations must be safe integers');
+    } } }
+
+    $n = count($first);
+    $m = count($second);
+    if ($m > 0 && $n > intdiv($limit,$m)) {
+        throw new InvalidArgumentException('Pair count exceeds safe integer range');
+    }
+
+    $base = ['firstCount' => $n, 'secondCount' => $m, 'orientation' => 'first compared with second'];
+    if ($n === 0 || $m === 0) {
+        return $base + ['kind' => 'unavailable', 'value' => null, 'reason' => 'An independent sample is empty', 'wins' => 0, 'losses' => 0, 'ties' => 0, 'numerator' => 0, 'denominator' => 0];
+    }
+
+    $sorted = $second;
+    sort($sorted,SORT_NUMERIC);
+    $wins = 0;
+    $losses = 0;
+    $ties = 0;
+    foreach ($first as $x) {
+        $bound = static function (bool $upper) use ($sorted,$m,$x): int {
+            $low = 0;
+            $high = $m;
+            while ($low < $high) {
+                $mid = $low + intdiv($high - $low,2);
+                if ($sorted[$mid] < $x || ($upper && $sorted[$mid] === $x)) { $low = $mid + 1; } else { $high = $mid; }
+            }
+
+            return $low;
+        };
+        $low = $bound(false);
+        $high = $bound(true);
+        $wins += $low;
+        $ties += $high - $low;
+        $losses += $m - $high;
+    }
+
+    $numerator = $wins - $losses;
+    $denominator = $n * $m;
+
+    return $base + ['kind' => 'observed', 'value' => (float) ($numerator / $denominator), 'reason' => null,
+        'wins' => $wins, 'losses' => $losses, 'ties' => $ties, 'numerator' => $numerator, 'denominator' => $denominator];
+}
+
+/**
+ * @param list<int> $first @param list<int> $second @return array<string, mixed>
+ */
+function cliffs_delta(array $first, array $second): array
+{
+    return cliffsDelta($first,$second);
+}
