@@ -25,6 +25,7 @@ use function Lipimala\Metrics\transitionEntropyFromStates;
 use function Lipimala\Metrics\weightedMeanVector;
 use function Lipimala\Phonology\comparePhoneCandidates;
 use function Lipimala\Phonology\weightedPhoneEditDistance;
+use function Lipimala\Validation\exactPairedSignFlip;
 use function Lipimala\Validation\multiclassConfusionMetrics;
 use function Lipimala\Validation\referenceMinMax;
 use function Lipimala\Validation\referencePercentileClip;
@@ -2312,6 +2313,20 @@ test('Self-BLEU shared cases', static function (): void {
 
     throws(static fn(): array => selfBleu([], 0));
     throws(static fn(): array => selfBleu([[1]], 1));
+});
+
+test('exact paired sign flips use shared cases', static function (): void {
+    $cases = json_decode(file_get_contents(__DIR__ . '/paired-sign-flip.json'), true, 512, JSON_THROW_ON_ERROR);
+    foreach ($cases as $case) {
+        $r = exactPairedSignFlip($case['differences']);
+        foreach (['kind', 'observedSum', 'extremeCount', 'assignmentCount'] as $key) { same($r[$key], $case[$key]); }
+
+        if ($case['value'] === null) { same($r['value'], null); } else { same($r['value'], (float) $case['value']); }
+    }
+
+    foreach ([[true], [1.5], [9007199254740992], [9007199254740991, 1], array_fill(0, 21, 0)] as $bad) {
+        throws(static fn(): array => exactPairedSignFlip($bad));
+    }
 });
 
 echo PHP_EOL, "Result: $tests tests passed; $assertions assertions passed.", PHP_EOL;

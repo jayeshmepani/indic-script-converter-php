@@ -57,3 +57,64 @@ function adjust_p_values(array $values, string $method): array
 {
     return adjustPValues($values, $method);
 }
+
+/**
+ * Exact two-sided sign-flip test for up to 20 integer paired differences.
+ *
+ * @param list<int> $differences
+ *
+ * @return array<string, mixed>
+ */
+function exactPairedSignFlip(array $differences): array
+{
+    if (! array_is_list($differences)) {
+        throw new InvalidArgumentException('Expected a list of integer paired differences');
+    }
+
+    if (count($differences) > 20) {
+        throw new InvalidArgumentException('At most 20 paired differences are supported');
+    }
+
+    $limit = min(PHP_INT_MAX, 9007199254740991);
+    $magnitude = 0;
+    foreach ($differences as $d) {
+        if (! is_int($d) || $d < -$limit || $d > $limit) {
+            throw new InvalidArgumentException('Differences must be safe integers');
+        }
+
+        if (abs($d) > $limit - $magnitude) {
+            throw new InvalidArgumentException('Sum of absolute differences exceeds safe integer range');
+        }
+
+        $magnitude += abs($d);
+    }
+
+    $n = count($differences);
+    $base = ['pairCount' => $n, 'alternative' => 'two-sided absolute sum', 'method' => 'exact sign flips'];
+    if ($n === 0) {
+        return $base + ['kind' => 'unavailable', 'value' => null, 'reason' => 'No paired differences', 'observedSum' => null, 'extremeCount' => 0, 'assignmentCount' => 0];
+    }
+
+    $observed = array_sum($differences);
+    $assignments = 1 << $n;
+    $extreme = 0;
+    for ($mask = 0; $mask < $assignments; $mask++) {
+        $total = 0;
+        foreach ($differences as $i => $d) { $total += (($mask >> $i) & 1) === 1 ? $d : -$d; }
+
+        if (abs($total) >= abs($observed)) {
+            $extreme++;
+        }
+    }
+
+    return $base + ['kind' => 'observed', 'value' => (float) ($extreme / $assignments), 'reason' => null,
+        'observedSum' => $observed, 'extremeCount' => $extreme, 'assignmentCount' => $assignments];
+}
+
+/**
+ * @param list<int> $differences @return array<string, mixed>
+ */
+function exact_paired_sign_flip(array $differences): array
+{
+    return exactPairedSignFlip($differences);
+}

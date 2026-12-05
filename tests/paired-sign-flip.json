@@ -1,0 +1,176 @@
+[
+  {
+    "differences": [],
+    "kind": "unavailable",
+    "observedSum": null,
+    "extremeCount": 0,
+    "assignmentCount": 0,
+    "value": null
+  },
+  {
+    "differences": [
+      1
+    ],
+    "kind": "observed",
+    "observedSum": 1,
+    "extremeCount": 2,
+    "assignmentCount": 2,
+    "value": 1.0
+  },
+  {
+    "differences": [
+      0
+    ],
+    "kind": "observed",
+    "observedSum": 0,
+    "extremeCount": 2,
+    "assignmentCount": 2,
+    "value": 1.0
+  },
+  {
+    "differences": [
+      1,
+      1
+    ],
+    "kind": "observed",
+    "observedSum": 2,
+    "extremeCount": 2,
+    "assignmentCount": 4,
+    "value": 0.5
+  },
+  {
+    "differences": [
+      1,
+      2,
+      3
+    ],
+    "kind": "observed",
+    "observedSum": 6,
+    "extremeCount": 2,
+    "assignmentCount": 8,
+    "value": 0.25
+  },
+  {
+    "differences": [
+      1,
+      -1
+    ],
+    "kind": "observed",
+    "observedSum": 0,
+    "extremeCount": 4,
+    "assignmentCount": 4,
+    "value": 1.0
+  },
+  {
+    "differences": [
+      3,
+      1,
+      1
+    ],
+    "kind": "observed",
+    "observedSum": 5,
+    "extremeCount": 2,
+    "assignmentCount": 8,
+    "value": 0.25
+  },
+  {
+    "differences": [
+      1,
+      2,
+      -3
+    ],
+    "kind": "observed",
+    "observedSum": 0,
+    "extremeCount": 8,
+    "assignmentCount": 8,
+    "value": 1.0
+  },
+  {
+    "differences": [
+      1,
+      2,
+      -1
+    ],
+    "kind": "observed",
+    "observedSum": 2,
+    "extremeCount": 6,
+    "assignmentCount": 8,
+    "value": 0.75
+  },
+  {
+    "differences": [
+      2,
+      2,
+      -1,
+      0
+    ],
+    "kind": "observed",
+    "observedSum": 3,
+    "extremeCount": 8,
+    "assignmentCount": 16,
+    "value": 0.5
+  },
+  {
+    "differences": [
+      9007199254740991,
+      0
+    ],
+    "kind": "observed",
+    "observedSum": 9007199254740991,
+    "extremeCount": 4,
+    "assignmentCount": 4,
+    "value": 1.0
+  },
+  {
+    "differences": [
+      -9007199254740991
+    ],
+    "kind": "observed",
+    "observedSum": -9007199254740991,
+    "extremeCount": 2,
+    "assignmentCount": 2,
+    "value": 1.0
+  },
+  {
+    "differences": [
+      1,
+      -3,
+      4,
+      -2
+    ],
+    "kind": "observed",
+    "observedSum": 0,
+    "extremeCount": 16,
+    "assignmentCount": 16,
+    "value": 1.0
+  },
+  {
+    "differences": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "kind": "observed",
+    "observedSum": 20,
+    "extremeCount": 2,
+    "assignmentCount": 1048576,
+    "value": 1.9073486328125e-06
+  }
+]
