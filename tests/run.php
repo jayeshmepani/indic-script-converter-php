@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use function Lipimala\Metrics\chrf;
 use function Lipimala\Metrics\conditionalEntropy;
 use function Lipimala\Metrics\cooccurrenceAggregate;
 use function Lipimala\Metrics\cooccurrenceClustering;
@@ -2273,6 +2274,24 @@ test('corpus BLEU shared vectors', static function (): void {
 
     throws(static fn(): array => corpusBleu([['a']], [[]], 1));
     throws(static fn(): array => corpusBleu([], [], 0));
+});
+
+test('single-reference chrF shared cases', static function (): void {
+    $cases = json_decode(file_get_contents(__DIR__ . '/chrf.json'), true, 512, JSON_THROW_ON_ERROR);
+    foreach ($cases as $case) {
+        $r = chrf($case['candidate'], $case['reference'], $case['maxOrder'], $case['beta']);
+        same($r['kind'], $case['kind']);
+        foreach (['value', 'meanPrecision', 'meanRecall'] as $key) {
+            if ($case[$key] === null) { same($r[$key], null); } elseif (abs($r[$key] - $case[$key]) > 1e-14) { throw new RuntimeException('chrF mismatch: ' . $case['name']); }
+        }
+
+        same($r['orders'] === null ? null : array_column($r['orders'], 'overlap'), $case['overlaps']);
+    }
+
+    foreach ([0, -1, true, INF, NAN] as $beta) { throws(static fn(): array => chrf([], [], 1, $beta)); }
+
+    throws(static fn(): array => chrf([], [], 0));
+    throws(static fn(): array => chrf([1], [], 1));
 });
 
 echo PHP_EOL, "Result: $tests tests passed; $assertions assertions passed.", PHP_EOL;

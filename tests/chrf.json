@@ -1,0 +1,13 @@
+[
+ {"name":"identity","candidate":["a","b","a"],"reference":["a","b","a"],"maxOrder":2,"beta":2,"kind":"observed","value":1,"meanPrecision":1,"meanRecall":1,"overlaps":[3,2]},
+ {"name":"clipping and recall weight","candidate":["a","b","a"],"reference":["a","b"],"maxOrder":2,"beta":2,"kind":"observed","value":0.875,"meanPrecision":0.5833333333333334,"meanRecall":1,"overlaps":[2,1]},
+ {"name":"balanced beta","candidate":["a","b","a"],"reference":["a","b"],"maxOrder":2,"beta":1,"kind":"observed","value":0.7368421052631579,"meanPrecision":0.5833333333333334,"meanRecall":1,"overlaps":[2,1]},
+ {"name":"reverse precision recall","candidate":["a","b"],"reference":["a","b","a"],"maxOrder":2,"beta":2,"kind":"observed","value":0.6363636363636364,"meanPrecision":1,"meanRecall":0.5833333333333334,"overlaps":[2,1]},
+ {"name":"no shared units","candidate":["x","x"],"reference":["a","b"],"maxOrder":2,"beta":2,"kind":"observed","value":0,"meanPrecision":0,"meanRecall":0,"overlaps":[0,0]},
+ {"name":"space retained","candidate":["a"," ","b"],"reference":["a","b"],"maxOrder":1,"beta":2,"kind":"observed","value":0.9090909090909091,"meanPrecision":0.6666666666666666,"meanRecall":1,"overlaps":[2]},
+ {"name":"combining signs are supplied units","candidate":["क","़","a"],"reference":["क","़","b"],"maxOrder":2,"beta":1,"kind":"observed","value":0.5833333333333334,"meanPrecision":0.5833333333333334,"meanRecall":0.5833333333333334,"overlaps":[2,1]},
+ {"name":"insufficient order","candidate":["a"],"reference":["a","b"],"maxOrder":2,"beta":2,"kind":"unavailable","value":null,"meanPrecision":null,"meanRecall":null,"overlaps":null},
+ {"name":"empty inputs","candidate":[],"reference":[],"maxOrder":1,"beta":2,"kind":"unavailable","value":null,"meanPrecision":null,"meanRecall":null,"overlaps":null},
+ {"name":"extreme recall weight","candidate":["a","b","a"],"reference":["a","b"],"maxOrder":2,"beta":1e200,"kind":"observed","value":1,"meanPrecision":0.5833333333333334,"meanRecall":1,"overlaps":[2,1]},
+ {"name":"extreme precision weight","candidate":["a","b","a"],"reference":["a","b"],"maxOrder":2,"beta":1e-200,"kind":"observed","value":0.5833333333333334,"meanPrecision":0.5833333333333334,"meanRecall":1,"overlaps":[2,1]}
+]

@@ -415,3 +415,57 @@ function corpus_bleu(array $candidates, array $references, int $maxOrder = 4): a
 {
     return corpusBleu($candidates, $references, $maxOrder);
 }
+
+/**
+ * Single-reference chrF over caller-supplied character units, without smoothing.
+ *
+ * @param list<string> $candidate
+ * @param list<string> $reference
+ *
+ * @return array<string, mixed>
+ */
+function chrf(array $candidate, array $reference, int $maxOrder = 6, mixed $beta = 2.0): array
+{
+    if ($maxOrder <= 0 || $maxOrder > 9007199254740991) {
+        throw new InvalidArgumentException('maxOrder must be a positive safe integer');
+    }
+
+    if ((! is_int($beta) && ! is_float($beta)) || ! is_finite((float) $beta) || $beta <= 0) {
+        throw new InvalidArgumentException('beta must be a positive finite number');
+    }
+
+    $beta = (float) $beta;
+    if (! array_is_list($candidate) || ! array_is_list($reference)) {
+        throw new InvalidArgumentException('Expected two lists of strings');
+    }
+
+    rougeN($candidate, $reference, 1);
+    $base = ['maxOrder' => $maxOrder, 'beta' => $beta, 'unit' => 'caller-supplied character unit', 'whitespace' => 'as supplied', 'smoothing' => 'none'];
+    if ($maxOrder > min(count($candidate), count($reference))) {
+        return $base + ['kind' => 'unavailable', 'value' => null, 'reason' => 'An n-gram order is unavailable', 'orders' => null, 'meanPrecision' => null, 'meanRecall' => null];
+    }
+
+    $orders = [];
+    $p = 0.0;
+    $r = 0.0;
+    for ($n = 1; $n <= $maxOrder; $n++) {
+        $score = rougeN($candidate, $reference, $n);
+        $overlap = $score['numerator'];
+        $ct = $score['candidateNgramCount'];
+        $rt = $score['denominator'];
+        $precision = $overlap / $ct;
+        $recall = $overlap / $rt;
+        $p += $precision;
+        $r += $recall;
+        $orders[] = ['n' => $n, 'overlap' => $overlap, 'candidateCount' => $ct, 'referenceCount' => $rt, 'precision' => $precision, 'recall' => $recall];
+    }
+
+    $p /= $maxOrder;
+    $r /= $maxOrder;
+    $inv = $beta > 1 ? 1 / $beta : $beta;
+    $square = $inv * $inv;
+    $weight = $beta > 1 ? 1 / (1 + $square) : $square / (1 + $square);
+    $value = $p > 0 && $r > 0 ? $p * $r / ($weight * $p + (1 - $weight) * $r) : 0.0;
+
+    return $base + ['kind' => 'observed', 'value' => $value, 'reason' => null, 'orders' => $orders, 'meanPrecision' => $p, 'meanRecall' => $r];
+}
