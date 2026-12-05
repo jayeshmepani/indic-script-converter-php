@@ -27,6 +27,7 @@ use function Lipimala\Phonology\comparePhoneCandidates;
 use function Lipimala\Phonology\weightedPhoneEditDistance;
 use function Lipimala\Validation\exactPairedSignFlip;
 use function Lipimala\Validation\multiclassConfusionMetrics;
+use function Lipimala\Validation\pairedRankBiserial;
 use function Lipimala\Validation\referenceMinMax;
 use function Lipimala\Validation\referencePercentileClip;
 use function Lipimala\Validation\referenceZScore;
@@ -2327,6 +2328,20 @@ test('exact paired sign flips use shared cases', static function (): void {
     foreach ([[true], [1.5], [9007199254740992], [9007199254740991, 1], array_fill(0, 21, 0)] as $bad) {
         throws(static fn(): array => exactPairedSignFlip($bad));
     }
+});
+
+test('paired rank-biserial shared cases', static function (): void {
+    $cases = json_decode(file_get_contents(__DIR__ . '/paired-rank-biserial.json'), true, 512, JSON_THROW_ON_ERROR);
+    foreach ($cases as $case) {
+        $r = pairedRankBiserial($case['differences']);
+        foreach ($case as $key => $value) {
+            if ($key === 'differences') { continue; }
+
+            if ($key === 'value' && $value !== null) { same($r[$key], (float) $value); } else { same($r[$key], $value); }
+        }
+    }
+
+    foreach ([[true], [1.5], [9007199254740992]] as $bad) { throws(static fn(): array => pairedRankBiserial($bad)); }
 });
 
 echo PHP_EOL, "Result: $tests tests passed; $assertions assertions passed.", PHP_EOL;

@@ -662,3 +662,69 @@ function kendallExactDecimals(array $x, array $y): array
 {
     return kendallExactIntegers(decimalIntegerStrings($x), decimalIntegerStrings($y));
 }
+
+/**
+ * Matched-pairs rank-biserial effect for safe integer differences.
+ *
+ * @param list<int> $differences
+ *
+ * @return array<string, mixed>
+ */
+function pairedRankBiserial(array $differences): array
+{
+    if (! array_is_list($differences)) {
+        throw new InvalidArgumentException('Expected a list of integer differences');
+    }
+
+    $limit = min(PHP_INT_MAX, 9007199254740991);
+    foreach ($differences as $x) { if (! is_int($x) || $x < -$limit || $x > $limit) {
+        throw new InvalidArgumentException('Differences must be safe integers');
+    } }
+
+    $values = array_values(array_filter($differences, static fn(int $x): bool => $x !== 0));
+    usort($values, static fn(int $a, int $b): int => abs($a) <=> abs($b));
+    $n = count($values);
+    if ($n > 94906265 || ($n > 0 && $n > intdiv($limit, $n + 1))) {
+        throw new InvalidArgumentException('Doubled rank sum exceeds safe integer range');
+    }
+
+    $base = ['pairCount' => count($differences), 'nonzeroCount' => $n, 'zeroCount' => count($differences) - $n,
+        'tiePolicy' => 'absolute-value midranks', 'zeroPolicy' => 'exclude'];
+    if ($n === 0) {
+        return $base + ['kind' => 'unavailable', 'value' => null, 'reason' => 'No nonzero differences',
+            'positiveRankSumTimesTwo' => 0, 'negativeRankSumTimesTwo' => 0, 'numerator' => 0, 'denominator' => 0, 'tiedGroups' => 0];
+    }
+
+    $pos = 0;
+    $neg = 0;
+    $ties = 0;
+    $i = 0;
+    while ($i < $n) {
+        $j = $i + 1;
+        while ($j < $n && abs($values[$j]) === abs($values[$i])) { $j++; }
+
+        $rank2 = $i + 1 + $j;
+        if ($j - $i > 1) {
+            $ties++;
+        }
+
+        for ($k = $i;$k < $j;$k++) { if ($values[$k] > 0) { $pos += $rank2; } else { $neg += $rank2; } }
+
+        $i = $j;
+    }
+
+    $numerator = $pos - $neg;
+    $denominator = $pos + $neg;
+
+    return $base + ['kind' => 'observed', 'value' => (float) ($numerator / $denominator), 'reason' => null,
+        'positiveRankSumTimesTwo' => $pos, 'negativeRankSumTimesTwo' => $neg, 'numerator' => $numerator,
+        'denominator' => $denominator, 'tiedGroups' => $ties];
+}
+
+/**
+ * @param list<int> $differences @return array<string, mixed>
+ */
+function paired_rank_biserial(array $differences): array
+{
+    return pairedRankBiserial($differences);
+}
