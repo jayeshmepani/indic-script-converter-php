@@ -1,0 +1,133 @@
+[
+  {
+    "name": "linear penalties",
+    "raterA": [
+      "low",
+      "low",
+      "mid",
+      "high"
+    ],
+    "raterB": [
+      "low",
+      "mid",
+      "high",
+      "high"
+    ],
+    "order": [
+      "low",
+      "mid",
+      "high"
+    ],
+    "weighting": "linear",
+    "expected": {
+      "kind": "observed",
+      "value": 0.5,
+      "reason": null,
+      "observedDisagreement": 0.25,
+      "expectedDisagreement": 0.5
+    },
+    "evaluatedItems": 4
+  },
+  {
+    "name": "quadratic penalties",
+    "raterA": [
+      "low",
+      "low",
+      "mid",
+      "high"
+    ],
+    "raterB": [
+      "low",
+      "mid",
+      "high",
+      "high"
+    ],
+    "order": [
+      "low",
+      "mid",
+      "high"
+    ],
+    "weighting": "quadratic",
+    "expected": {
+      "kind": "observed",
+      "value": 0.6923076923076923,
+      "reason": null,
+      "observedDisagreement": 0.125,
+      "expectedDisagreement": 0.40625
+    },
+    "evaluatedItems": 4
+  },
+  {
+    "name": "missing pair and absent middle level",
+    "raterA": [
+      "low",
+      "high",
+      "ignored"
+    ],
+    "raterB": [
+      "high",
+      "high",
+      null
+    ],
+    "order": [
+      "low",
+      "mid",
+      "high"
+    ],
+    "weighting": "linear",
+    "expected": {
+      "kind": "observed",
+      "value": 0,
+      "reason": null,
+      "observedDisagreement": 0.5,
+      "expectedDisagreement": 0.5
+    },
+    "evaluatedItems": 2
+  },
+  {
+    "name": "constant agreement",
+    "raterA": [
+      "low"
+    ],
+    "raterB": [
+      "low"
+    ],
+    "order": [
+      "low",
+      "mid",
+      "high"
+    ],
+    "weighting": "linear",
+    "expected": {
+      "kind": "unavailable",
+      "value": null,
+      "reason": "Expected weighted disagreement is zero",
+      "observedDisagreement": 0,
+      "expectedDisagreement": 0
+    },
+    "evaluatedItems": 1
+  },
+  {
+    "name": "no complete ratings",
+    "raterA": [
+      "low"
+    ],
+    "raterB": [
+      null
+    ],
+    "order": [
+      "low",
+      "mid",
+      "high"
+    ],
+    "weighting": "quadratic",
+    "expected": {
+      "kind": "unavailable",
+      "value": null,
+      "reason": "No complete rating pairs",
+      "observedDisagreement": null,
+      "expectedDisagreement": null
+    },
+    "evaluatedItems": 0
+  }
+]

@@ -1,0 +1,38 @@
+[
+  {
+    "value": 10,
+    "mean": 5,
+    "sd": 5,
+    "expected": 1
+  },
+  {
+    "value": 2,
+    "mean": 5,
+    "sd": 2,
+    "expected": -1.5
+  },
+  {
+    "value": 5,
+    "mean": 5,
+    "sd": 2,
+    "expected": 0
+  },
+  {
+    "value": 10,
+    "mean": 0,
+    "sd": 0,
+    "expected": null
+  },
+  {
+    "value": 1e+308,
+    "mean": -1e+308,
+    "sd": 1e+308,
+    "expected": 2
+  },
+  {
+    "value": 1e+308,
+    "mean": 0,
+    "sd": 1e-308,
+    "expected": null
+  }
+]

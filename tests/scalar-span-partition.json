@@ -1,0 +1,17 @@
+[
+ {"name":"empty","source":"","target":"","spans":[],"kind":"observed","valid":true,"sourceScalarCount":0,"targetScalarCount":0,"issue":null},
+ {"name":"conjunct atomic group","source":"क्ष","target":"kṣa","spans":[[0,3,0,3]],"kind":"observed","valid":true,"sourceScalarCount":3,"targetScalarCount":3,"issue":null},
+ {"name":"vedic grouped accent","source":"कि॑","target":"kí","spans":[[0,3,0,3]],"kind":"observed","valid":true,"sourceScalarCount":3,"targetScalarCount":3,"issue":null},
+ {"name":"supplementary scalar","source":"😀क","target":"xक","spans":[[0,1,0,1],[1,2,1,2]],"kind":"observed","valid":true,"sourceScalarCount":2,"targetScalarCount":2,"issue":null},
+ {"name":"insert then delete","source":"ab","target":"aX","spans":[[0,1,0,1],[1,1,1,2],[1,2,2,2]],"kind":"observed","valid":true,"sourceScalarCount":2,"targetScalarCount":2,"issue":null},
+ {"name":"whole insertion","source":"","target":"x","spans":[[0,0,0,1]],"kind":"observed","valid":true,"sourceScalarCount":0,"targetScalarCount":1,"issue":null},
+ {"name":"whole deletion","source":"x","target":"","spans":[[0,1,0,0]],"kind":"observed","valid":true,"sourceScalarCount":1,"targetScalarCount":0,"issue":null},
+ {"name":"gap in source","source":"ab","target":"xy","spans":[[0,1,0,1],[2,2,1,2]],"kind":"observed","valid":false,"sourceScalarCount":2,"targetScalarCount":2,"issue":{"code":"noncontiguous","index":1}},
+ {"name":"overlapping target","source":"ab","target":"xy","spans":[[0,1,0,1],[1,2,0,2]],"kind":"observed","valid":false,"sourceScalarCount":2,"targetScalarCount":2,"issue":{"code":"noncontiguous","index":1}},
+ {"name":"reversed interval","source":"ab","target":"xy","spans":[[0,1,0,1],[1,0,1,2]],"kind":"observed","valid":false,"sourceScalarCount":2,"targetScalarCount":2,"issue":{"code":"reversed","index":1}},
+ {"name":"end outside text","source":"a","target":"x","spans":[[0,2,0,1]],"kind":"observed","valid":false,"sourceScalarCount":1,"targetScalarCount":1,"issue":{"code":"out-of-bounds","index":0}},
+ {"name":"empty on both sides","source":"a","target":"x","spans":[[0,0,0,0],[0,1,0,1]],"kind":"observed","valid":false,"sourceScalarCount":1,"targetScalarCount":1,"issue":{"code":"empty-span","index":0}},
+ {"name":"uncovered suffix","source":"ab","target":"xy","spans":[[0,1,0,1]],"kind":"observed","valid":false,"sourceScalarCount":2,"targetScalarCount":2,"issue":{"code":"incomplete","index":null}},
+ {"name":"empty partition of nonempty text","source":"a","target":"","spans":[],"kind":"observed","valid":false,"sourceScalarCount":1,"targetScalarCount":0,"issue":{"code":"incomplete","index":null}},
+ {"name":"Khoja modifier grouping","source":"કુ૽","target":"qu","spans":[[0,3,0,2]],"kind":"observed","valid":true,"sourceScalarCount":3,"targetScalarCount":2,"issue":null}
+]

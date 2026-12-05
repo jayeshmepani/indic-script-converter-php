@@ -1,0 +1,219 @@
+[
+    {
+        "candidate": ["a"],
+        "references": [["a"], ["b"], ["a", "b"]],
+        "n": 1,
+        "result": {
+            "kind": "observed",
+            "value": 0.8333333333333334,
+            "reason": null,
+            "n": 1,
+            "unit": "caller-supplied string",
+            "policy": "jackknife-mean-best-pairwise-recall",
+            "referenceCount": 3,
+            "evaluatedReferenceCount": 3,
+            "leaveOneOutScores": [0.5, 1, 1],
+            "pairwise": [
+                {
+                    "kind": "observed",
+                    "value": 1.0,
+                    "reason": null,
+                    "n": 1,
+                    "unit": "caller-supplied string",
+                    "numerator": 1,
+                    "denominator": 1,
+                    "candidateNgramCount": 1
+                },
+                {
+                    "kind": "observed",
+                    "value": 0.0,
+                    "reason": null,
+                    "n": 1,
+                    "unit": "caller-supplied string",
+                    "numerator": 0,
+                    "denominator": 1,
+                    "candidateNgramCount": 1
+                },
+                {
+                    "kind": "observed",
+                    "value": 0.5,
+                    "reason": null,
+                    "n": 1,
+                    "unit": "caller-supplied string",
+                    "numerator": 1,
+                    "denominator": 2,
+                    "candidateNgramCount": 1
+                }
+            ]
+        }
+    },
+    {
+        "candidate": ["a"],
+        "references": [["a"], ["a"], ["b"]],
+        "n": 1,
+        "result": {
+            "kind": "observed",
+            "value": 1,
+            "reason": null,
+            "n": 1,
+            "unit": "caller-supplied string",
+            "policy": "jackknife-mean-best-pairwise-recall",
+            "referenceCount": 3,
+            "evaluatedReferenceCount": 3,
+            "leaveOneOutScores": [1, 1, 1],
+            "pairwise": [
+                {
+                    "kind": "observed",
+                    "value": 1.0,
+                    "reason": null,
+                    "n": 1,
+                    "unit": "caller-supplied string",
+                    "numerator": 1,
+                    "denominator": 1,
+                    "candidateNgramCount": 1
+                },
+                {
+                    "kind": "observed",
+                    "value": 1.0,
+                    "reason": null,
+                    "n": 1,
+                    "unit": "caller-supplied string",
+                    "numerator": 1,
+                    "denominator": 1,
+                    "candidateNgramCount": 1
+                },
+                {
+                    "kind": "observed",
+                    "value": 0.0,
+                    "reason": null,
+                    "n": 1,
+                    "unit": "caller-supplied string",
+                    "numerator": 0,
+                    "denominator": 1,
+                    "candidateNgramCount": 1
+                }
+            ]
+        }
+    },
+    {
+        "candidate": [],
+        "references": [["a"], ["b"]],
+        "n": 1,
+        "result": {
+            "kind": "observed",
+            "value": 0,
+            "reason": null,
+            "n": 1,
+            "unit": "caller-supplied string",
+            "policy": "jackknife-mean-best-pairwise-recall",
+            "referenceCount": 2,
+            "evaluatedReferenceCount": 2,
+            "leaveOneOutScores": [0, 0],
+            "pairwise": [
+                {
+                    "kind": "observed",
+                    "value": 0.0,
+                    "reason": null,
+                    "n": 1,
+                    "unit": "caller-supplied string",
+                    "numerator": 0,
+                    "denominator": 1,
+                    "candidateNgramCount": 0
+                },
+                {
+                    "kind": "observed",
+                    "value": 0.0,
+                    "reason": null,
+                    "n": 1,
+                    "unit": "caller-supplied string",
+                    "numerator": 0,
+                    "denominator": 1,
+                    "candidateNgramCount": 0
+                }
+            ]
+        }
+    },
+    {
+        "candidate": ["a"],
+        "references": [["a"], []],
+        "n": 1,
+        "result": {
+            "kind": "unavailable",
+            "value": null,
+            "reason": "Reference n-grams unavailable",
+            "n": 1,
+            "unit": "caller-supplied string",
+            "policy": "jackknife-mean-best-pairwise-recall",
+            "referenceCount": 2,
+            "evaluatedReferenceCount": 1,
+            "leaveOneOutScores": null,
+            "pairwise": [
+                {
+                    "kind": "observed",
+                    "value": 1.0,
+                    "reason": null,
+                    "n": 1,
+                    "unit": "caller-supplied string",
+                    "numerator": 1,
+                    "denominator": 1,
+                    "candidateNgramCount": 1
+                },
+                {
+                    "kind": "unavailable",
+                    "value": null,
+                    "reason": "No reference n-grams available",
+                    "n": 1,
+                    "unit": "caller-supplied string",
+                    "numerator": 0,
+                    "denominator": 0,
+                    "candidateNgramCount": 1
+                }
+            ]
+        }
+    },
+    {
+        "candidate": ["a"],
+        "references": [["a"]],
+        "n": 1,
+        "result": {
+            "kind": "unavailable",
+            "value": null,
+            "reason": "At least two references required",
+            "n": 1,
+            "unit": "caller-supplied string",
+            "policy": "jackknife-mean-best-pairwise-recall",
+            "referenceCount": 1,
+            "evaluatedReferenceCount": 1,
+            "leaveOneOutScores": null,
+            "pairwise": [
+                {
+                    "kind": "observed",
+                    "value": 1.0,
+                    "reason": null,
+                    "n": 1,
+                    "unit": "caller-supplied string",
+                    "numerator": 1,
+                    "denominator": 1,
+                    "candidateNgramCount": 1
+                }
+            ]
+        }
+    },
+    {
+        "candidate": [],
+        "references": [],
+        "n": 1,
+        "result": {
+            "kind": "unavailable",
+            "value": null,
+            "reason": "No references supplied",
+            "n": 1,
+            "unit": "caller-supplied string",
+            "policy": "jackknife-mean-best-pairwise-recall",
+            "referenceCount": 0,
+            "evaluatedReferenceCount": 0,
+            "leaveOneOutScores": null,
+            "pairwise": []
+        }
+    }
+]

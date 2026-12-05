@@ -1,0 +1,68 @@
+[
+    {
+        "expected": [true, false, true, false],
+        "probabilities": [0.75, 0.25, 0.5, 0],
+        "kind": "observed",
+        "value": 0.09375,
+        "reason": null,
+        "numerator": 0.375,
+        "denominator": 4,
+        "totalItems": 4,
+        "excludedItems": 0
+    },
+    {
+        "expected": [true, false],
+        "probabilities": [1, 0],
+        "kind": "observed",
+        "value": 0,
+        "reason": null,
+        "numerator": 0,
+        "denominator": 2,
+        "totalItems": 2,
+        "excludedItems": 0
+    },
+    {
+        "expected": [true, false],
+        "probabilities": [0, 1],
+        "kind": "observed",
+        "value": 1,
+        "reason": null,
+        "numerator": 2,
+        "denominator": 2,
+        "totalItems": 2,
+        "excludedItems": 0
+    },
+    {
+        "expected": [true, null, false],
+        "probabilities": [0.5, 0.9, null],
+        "kind": "observed",
+        "value": 0.25,
+        "reason": null,
+        "numerator": 0.25,
+        "denominator": 1,
+        "totalItems": 3,
+        "excludedItems": 2
+    },
+    {
+        "expected": [null],
+        "probabilities": [0.5],
+        "kind": "unavailable",
+        "value": null,
+        "reason": "No evaluable items",
+        "numerator": 0,
+        "denominator": 0,
+        "totalItems": 1,
+        "excludedItems": 1
+    },
+    {
+        "expected": [],
+        "probabilities": [],
+        "kind": "unavailable",
+        "value": null,
+        "reason": "No evaluable items",
+        "numerator": 0,
+        "denominator": 0,
+        "totalItems": 0,
+        "excludedItems": 0
+    }
+]

@@ -1,0 +1,72 @@
+[
+    {
+        "name": "interior linear interpolation",
+        "input": 6,
+        "reference": [12, 0, 8, 4],
+        "lower": 0.25,
+        "upper": 0.75,
+        "bounds": [3, 9],
+        "value": 0.5,
+        "clipped": false
+    },
+    {
+        "name": "held out below",
+        "input": -1,
+        "reference": [0, 4, 8, 12],
+        "lower": 0.25,
+        "upper": 0.75,
+        "bounds": [3, 9],
+        "value": 0,
+        "clipped": true
+    },
+    {
+        "name": "held out above",
+        "input": 15,
+        "reference": [0, 4, 8, 12],
+        "lower": 0.25,
+        "upper": 0.75,
+        "bounds": [3, 9],
+        "value": 1,
+        "clipped": true
+    },
+    {
+        "name": "quantile endpoints",
+        "input": 3,
+        "reference": [0, 4, 8, 12],
+        "lower": 0,
+        "upper": 1,
+        "bounds": [0, 12],
+        "value": 0.25,
+        "clipped": false
+    },
+    {
+        "name": "tied reference gives coincident bounds",
+        "input": 5,
+        "reference": [5, 5, 5],
+        "lower": 0.25,
+        "upper": 0.75,
+        "bounds": [5, 5],
+        "value": null,
+        "clipped": null
+    },
+    {
+        "name": "opposite extremes",
+        "input": 0,
+        "reference": [-1e308, 1e308],
+        "lower": 0.25,
+        "upper": 0.75,
+        "bounds": [-5e307, 5e307],
+        "value": 0.5,
+        "clipped": false
+    },
+    {
+        "name": "subnormal halfway rounds to even",
+        "input": 5e-324,
+        "reference": [5e-324, 1e-323],
+        "lower": 0.5,
+        "upper": 1,
+        "bounds": [1e-323, 1e-323],
+        "value": null,
+        "clipped": null
+    }
+]

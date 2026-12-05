@@ -1,0 +1,422 @@
+[
+  {
+    "differences": [],
+    "inputAlternative": "two-sided",
+    "kind": "unavailable",
+    "alternative": "two-sided absolute sum",
+    "observedSum": null,
+    "extremeCount": 0,
+    "assignmentCount": 0,
+    "value": null
+  },
+  {
+    "differences": [],
+    "inputAlternative": "greater",
+    "kind": "unavailable",
+    "alternative": "greater signed sum",
+    "observedSum": null,
+    "extremeCount": 0,
+    "assignmentCount": 0,
+    "value": null
+  },
+  {
+    "differences": [],
+    "inputAlternative": "less",
+    "kind": "unavailable",
+    "alternative": "less signed sum",
+    "observedSum": null,
+    "extremeCount": 0,
+    "assignmentCount": 0,
+    "value": null
+  },
+  {
+    "differences": [
+      1
+    ],
+    "inputAlternative": "two-sided",
+    "kind": "observed",
+    "alternative": "two-sided absolute sum",
+    "observedSum": 1,
+    "extremeCount": 2,
+    "assignmentCount": 2,
+    "value": 1.0
+  },
+  {
+    "differences": [
+      1
+    ],
+    "inputAlternative": "greater",
+    "kind": "observed",
+    "alternative": "greater signed sum",
+    "observedSum": 1,
+    "extremeCount": 1,
+    "assignmentCount": 2,
+    "value": 0.5
+  },
+  {
+    "differences": [
+      1
+    ],
+    "inputAlternative": "less",
+    "kind": "observed",
+    "alternative": "less signed sum",
+    "observedSum": 1,
+    "extremeCount": 2,
+    "assignmentCount": 2,
+    "value": 1.0
+  },
+  {
+    "differences": [
+      -1
+    ],
+    "inputAlternative": "two-sided",
+    "kind": "observed",
+    "alternative": "two-sided absolute sum",
+    "observedSum": -1,
+    "extremeCount": 2,
+    "assignmentCount": 2,
+    "value": 1.0
+  },
+  {
+    "differences": [
+      -1
+    ],
+    "inputAlternative": "greater",
+    "kind": "observed",
+    "alternative": "greater signed sum",
+    "observedSum": -1,
+    "extremeCount": 2,
+    "assignmentCount": 2,
+    "value": 1.0
+  },
+  {
+    "differences": [
+      -1
+    ],
+    "inputAlternative": "less",
+    "kind": "observed",
+    "alternative": "less signed sum",
+    "observedSum": -1,
+    "extremeCount": 1,
+    "assignmentCount": 2,
+    "value": 0.5
+  },
+  {
+    "differences": [
+      0
+    ],
+    "inputAlternative": "two-sided",
+    "kind": "observed",
+    "alternative": "two-sided absolute sum",
+    "observedSum": 0,
+    "extremeCount": 2,
+    "assignmentCount": 2,
+    "value": 1.0
+  },
+  {
+    "differences": [
+      0
+    ],
+    "inputAlternative": "greater",
+    "kind": "observed",
+    "alternative": "greater signed sum",
+    "observedSum": 0,
+    "extremeCount": 2,
+    "assignmentCount": 2,
+    "value": 1.0
+  },
+  {
+    "differences": [
+      0
+    ],
+    "inputAlternative": "less",
+    "kind": "observed",
+    "alternative": "less signed sum",
+    "observedSum": 0,
+    "extremeCount": 2,
+    "assignmentCount": 2,
+    "value": 1.0
+  },
+  {
+    "differences": [
+      1,
+      1
+    ],
+    "inputAlternative": "two-sided",
+    "kind": "observed",
+    "alternative": "two-sided absolute sum",
+    "observedSum": 2,
+    "extremeCount": 2,
+    "assignmentCount": 4,
+    "value": 0.5
+  },
+  {
+    "differences": [
+      1,
+      1
+    ],
+    "inputAlternative": "greater",
+    "kind": "observed",
+    "alternative": "greater signed sum",
+    "observedSum": 2,
+    "extremeCount": 1,
+    "assignmentCount": 4,
+    "value": 0.25
+  },
+  {
+    "differences": [
+      1,
+      1
+    ],
+    "inputAlternative": "less",
+    "kind": "observed",
+    "alternative": "less signed sum",
+    "observedSum": 2,
+    "extremeCount": 4,
+    "assignmentCount": 4,
+    "value": 1.0
+  },
+  {
+    "differences": [
+      1,
+      2,
+      3
+    ],
+    "inputAlternative": "two-sided",
+    "kind": "observed",
+    "alternative": "two-sided absolute sum",
+    "observedSum": 6,
+    "extremeCount": 2,
+    "assignmentCount": 8,
+    "value": 0.25
+  },
+  {
+    "differences": [
+      1,
+      2,
+      3
+    ],
+    "inputAlternative": "greater",
+    "kind": "observed",
+    "alternative": "greater signed sum",
+    "observedSum": 6,
+    "extremeCount": 1,
+    "assignmentCount": 8,
+    "value": 0.125
+  },
+  {
+    "differences": [
+      1,
+      2,
+      3
+    ],
+    "inputAlternative": "less",
+    "kind": "observed",
+    "alternative": "less signed sum",
+    "observedSum": 6,
+    "extremeCount": 8,
+    "assignmentCount": 8,
+    "value": 1.0
+  },
+  {
+    "differences": [
+      1,
+      -2,
+      3
+    ],
+    "inputAlternative": "two-sided",
+    "kind": "observed",
+    "alternative": "two-sided absolute sum",
+    "observedSum": 2,
+    "extremeCount": 6,
+    "assignmentCount": 8,
+    "value": 0.75
+  },
+  {
+    "differences": [
+      1,
+      -2,
+      3
+    ],
+    "inputAlternative": "greater",
+    "kind": "observed",
+    "alternative": "greater signed sum",
+    "observedSum": 2,
+    "extremeCount": 3,
+    "assignmentCount": 8,
+    "value": 0.375
+  },
+  {
+    "differences": [
+      1,
+      -2,
+      3
+    ],
+    "inputAlternative": "less",
+    "kind": "observed",
+    "alternative": "less signed sum",
+    "observedSum": 2,
+    "extremeCount": 6,
+    "assignmentCount": 8,
+    "value": 0.75
+  },
+  {
+    "differences": [
+      0,
+      0
+    ],
+    "inputAlternative": "two-sided",
+    "kind": "observed",
+    "alternative": "two-sided absolute sum",
+    "observedSum": 0,
+    "extremeCount": 4,
+    "assignmentCount": 4,
+    "value": 1.0
+  },
+  {
+    "differences": [
+      0,
+      0
+    ],
+    "inputAlternative": "greater",
+    "kind": "observed",
+    "alternative": "greater signed sum",
+    "observedSum": 0,
+    "extremeCount": 4,
+    "assignmentCount": 4,
+    "value": 1.0
+  },
+  {
+    "differences": [
+      0,
+      0
+    ],
+    "inputAlternative": "less",
+    "kind": "observed",
+    "alternative": "less signed sum",
+    "observedSum": 0,
+    "extremeCount": 4,
+    "assignmentCount": 4,
+    "value": 1.0
+  },
+  {
+    "differences": [
+      2,
+      2,
+      -1,
+      0
+    ],
+    "inputAlternative": "two-sided",
+    "kind": "observed",
+    "alternative": "two-sided absolute sum",
+    "observedSum": 3,
+    "extremeCount": 8,
+    "assignmentCount": 16,
+    "value": 0.5
+  },
+  {
+    "differences": [
+      2,
+      2,
+      -1,
+      0
+    ],
+    "inputAlternative": "greater",
+    "kind": "observed",
+    "alternative": "greater signed sum",
+    "observedSum": 3,
+    "extremeCount": 4,
+    "assignmentCount": 16,
+    "value": 0.25
+  },
+  {
+    "differences": [
+      2,
+      2,
+      -1,
+      0
+    ],
+    "inputAlternative": "less",
+    "kind": "observed",
+    "alternative": "less signed sum",
+    "observedSum": 3,
+    "extremeCount": 14,
+    "assignmentCount": 16,
+    "value": 0.875
+  },
+  {
+    "differences": [
+      9007199254740991,
+      0
+    ],
+    "inputAlternative": "two-sided",
+    "kind": "observed",
+    "alternative": "two-sided absolute sum",
+    "observedSum": 9007199254740991,
+    "extremeCount": 4,
+    "assignmentCount": 4,
+    "value": 1.0
+  },
+  {
+    "differences": [
+      9007199254740991,
+      0
+    ],
+    "inputAlternative": "greater",
+    "kind": "observed",
+    "alternative": "greater signed sum",
+    "observedSum": 9007199254740991,
+    "extremeCount": 2,
+    "assignmentCount": 4,
+    "value": 0.5
+  },
+  {
+    "differences": [
+      9007199254740991,
+      0
+    ],
+    "inputAlternative": "less",
+    "kind": "observed",
+    "alternative": "less signed sum",
+    "observedSum": 9007199254740991,
+    "extremeCount": 4,
+    "assignmentCount": 4,
+    "value": 1.0
+  },
+  {
+    "differences": [
+      -9007199254740991
+    ],
+    "inputAlternative": "two-sided",
+    "kind": "observed",
+    "alternative": "two-sided absolute sum",
+    "observedSum": -9007199254740991,
+    "extremeCount": 2,
+    "assignmentCount": 2,
+    "value": 1.0
+  },
+  {
+    "differences": [
+      -9007199254740991
+    ],
+    "inputAlternative": "greater",
+    "kind": "observed",
+    "alternative": "greater signed sum",
+    "observedSum": -9007199254740991,
+    "extremeCount": 2,
+    "assignmentCount": 2,
+    "value": 1.0
+  },
+  {
+    "differences": [
+      -9007199254740991
+    ],
+    "inputAlternative": "less",
+    "kind": "observed",
+    "alternative": "less signed sum",
+    "observedSum": -9007199254740991,
+    "extremeCount": 1,
+    "assignmentCount": 2,
+    "value": 0.5
+  }
+]

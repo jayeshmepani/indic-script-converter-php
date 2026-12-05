@@ -1,0 +1,62 @@
+[
+    {
+        "name": "agreement",
+        "candidates": [["a"], ["b"]],
+        "templates": [["b"], ["a"]],
+        "subs": [],
+        "kind": "observed",
+        "decision": "pass",
+        "indices": [1, 0],
+        "costs": [0, 0]
+    },
+    {
+        "name": "disagreement",
+        "candidates": [["a"], ["c"]],
+        "templates": [["a"]],
+        "subs": [],
+        "kind": "observed",
+        "decision": null,
+        "indices": [0, 0],
+        "costs": [0, 2]
+    },
+    {
+        "name": "first tie",
+        "candidates": [["x"]],
+        "templates": [["a"], ["b"]],
+        "subs": [],
+        "kind": "observed",
+        "decision": "fail",
+        "indices": [0],
+        "costs": [2]
+    },
+    {
+        "name": "licensed zero substitution",
+        "candidates": [["x"]],
+        "templates": [["a"]],
+        "subs": [["x", "a", 0]],
+        "kind": "observed",
+        "decision": "pass",
+        "indices": [0],
+        "costs": [0]
+    },
+    {
+        "name": "no candidates",
+        "candidates": [],
+        "templates": [["a"]],
+        "subs": [],
+        "kind": "unavailable",
+        "decision": null,
+        "indices": [],
+        "costs": []
+    },
+    {
+        "name": "no templates",
+        "candidates": [["a"]],
+        "templates": [],
+        "subs": [],
+        "kind": "unavailable",
+        "decision": null,
+        "indices": [],
+        "costs": []
+    }
+]

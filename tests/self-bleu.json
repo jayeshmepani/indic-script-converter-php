@@ -1,0 +1,11 @@
+[
+ {"name":"two identical","segments":[["a","b"],["a","b"]],"maxOrder":2,"kind":"observed","value":1.0,"evaluatedCount":2,"individual":[1,1]},
+ {"name":"no shared units","segments":[["a"],["b"]],"maxOrder":1,"kind":"observed","value":0,"evaluatedCount":2,"individual":[0,0]},
+ {"name":"leave one out and arithmetic mean","segments":[["a","b"],["a","c"],["x","y"]],"maxOrder":1,"kind":"observed","value":0.3333333333333333,"evaluatedCount":3,"individual":[0.5,0.5,0]},
+ {"name":"duplicates remain separate references","segments":[["a"],["a"],["b"]],"maxOrder":1,"kind":"observed","value":0.6666666666666666,"evaluatedCount":3,"individual":[1,1,0]},
+ {"name":"per-segment brevity","segments":[["a"],["a","b"]],"maxOrder":1,"kind":"observed","value":0.43393972058572117,"evaluatedCount":2,"individual":[0.36787944117144233,0.5]},
+ {"name":"not enough segments","segments":[["a"]],"maxOrder":1,"kind":"unavailable","value":null,"evaluatedCount":0,"individual":[]},
+ {"name":"empty input","segments":[],"maxOrder":1,"kind":"unavailable","value":null,"evaluatedCount":0,"individual":[]},
+ {"name":"one too short makes total unavailable","segments":[["a"],["a","b"]],"maxOrder":2,"kind":"unavailable","value":null,"evaluatedCount":1,"individual":[null,0]},
+ {"name":"indic tokens","segments":[["क","॑"],["क","॑"]],"maxOrder":2,"kind":"observed","value":1,"evaluatedCount":2,"individual":[1,1]}
+]

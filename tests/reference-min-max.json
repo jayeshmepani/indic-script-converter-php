@@ -1,0 +1,146 @@
+[
+  {
+    "name": "interior",
+    "input": 5,
+    "minimum": 2,
+    "maximum": 14,
+    "expected": {
+      "kind": "observed",
+      "value": 0.25,
+      "reason": null,
+      "input": 5,
+      "referenceMinimum": 2,
+      "referenceMaximum": 14,
+      "clipped": false,
+      "numerator": 3,
+      "denominator": 12,
+      "differenceScale": 1
+    }
+  },
+  {
+    "name": "lower endpoint",
+    "input": 2,
+    "minimum": 2,
+    "maximum": 14,
+    "expected": {
+      "kind": "observed",
+      "value": 0,
+      "reason": null,
+      "input": 2,
+      "referenceMinimum": 2,
+      "referenceMaximum": 14,
+      "clipped": false,
+      "numerator": 0,
+      "denominator": 12,
+      "differenceScale": 1
+    }
+  },
+  {
+    "name": "upper endpoint",
+    "input": 14,
+    "minimum": 2,
+    "maximum": 14,
+    "expected": {
+      "kind": "observed",
+      "value": 1,
+      "reason": null,
+      "input": 14,
+      "referenceMinimum": 2,
+      "referenceMaximum": 14,
+      "clipped": false,
+      "numerator": 12,
+      "denominator": 12,
+      "differenceScale": 1
+    }
+  },
+  {
+    "name": "below range",
+    "input": -2,
+    "minimum": 2,
+    "maximum": 14,
+    "expected": {
+      "kind": "observed",
+      "value": 0,
+      "reason": null,
+      "input": -2,
+      "referenceMinimum": 2,
+      "referenceMaximum": 14,
+      "clipped": true,
+      "numerator": 0,
+      "denominator": 12,
+      "differenceScale": 1
+    }
+  },
+  {
+    "name": "above range",
+    "input": 18,
+    "minimum": 2,
+    "maximum": 14,
+    "expected": {
+      "kind": "observed",
+      "value": 1,
+      "reason": null,
+      "input": 18,
+      "referenceMinimum": 2,
+      "referenceMaximum": 14,
+      "clipped": true,
+      "numerator": 12,
+      "denominator": 12,
+      "differenceScale": 1
+    }
+  },
+  {
+    "name": "constant reference",
+    "input": 3,
+    "minimum": 2,
+    "maximum": 2,
+    "expected": {
+      "kind": "unavailable",
+      "value": null,
+      "reason": "Reference range is zero",
+      "input": 3,
+      "referenceMinimum": 2,
+      "referenceMaximum": 2,
+      "clipped": null,
+      "numerator": 0,
+      "denominator": 0,
+      "differenceScale": 1
+    }
+  },
+  {
+    "name": "overflowing range",
+    "input": 0,
+    "minimum": -1e+308,
+    "maximum": 1e+308,
+    "expected": {
+      "kind": "observed",
+      "value": 0.5,
+      "reason": null,
+      "input": 0,
+      "referenceMinimum": -1e+308,
+      "referenceMaximum": 1e+308,
+      "clipped": false,
+      "numerator": 5e+307,
+      "denominator": 1e+308,
+      "differenceScale": 2
+    }
+  },
+  {
+    "name": "smallest positive range",
+    "input": 5e-324,
+    "minimum": 0,
+    "maximum": 5e-324,
+    "expected": {
+      "kind": "observed",
+      "value": 1,
+      "reason": null,
+      "input": 5e-324,
+      "referenceMinimum": 0,
+      "referenceMaximum": 5e-324,
+      "clipped": false,
+      "numerator": 5e-324,
+      "denominator": 5e-324,
+      "differenceScale": 1
+    }
+  }
+]

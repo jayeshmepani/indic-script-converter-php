@@ -1,0 +1,12 @@
+[
+ {"name":"forward full with interior insertion","source":"ab","target":"aX","spans":[[0,1,0,1],[1,1,1,2],[1,2,2,2]],"start":0,"end":2,"direction":"forward","kind":"observed","outputInterval":[0,2],"spanIndices":[0,1,2],"issue":null},
+ {"name":"exclude end insertion","source":"ab","target":"aX","spans":[[0,1,0,1],[1,1,1,2],[1,2,2,2]],"start":0,"end":1,"direction":"forward","kind":"observed","outputInterval":[0,1],"spanIndices":[0],"issue":null},
+ {"name":"deletion excludes boundary insertion","source":"ab","target":"aX","spans":[[0,1,0,1],[1,1,1,2],[1,2,2,2]],"start":1,"end":2,"direction":"forward","kind":"observed","outputInterval":[2,2],"spanIndices":[2],"issue":null},
+ {"name":"reverse insertion maps empty source","source":"ab","target":"aX","spans":[[0,1,0,1],[1,1,1,2],[1,2,2,2]],"start":1,"end":2,"direction":"reverse","kind":"observed","outputInterval":[1,1],"spanIndices":[1],"issue":null},
+ {"name":"reverse excludes boundary deletion","source":"ab","target":"aX","spans":[[0,1,0,1],[1,1,1,2],[1,2,2,2]],"start":0,"end":2,"direction":"reverse","kind":"observed","outputInterval":[0,1],"spanIndices":[0,1],"issue":null},
+ {"name":"vedic whole group","source":"कि॑","target":"kí","spans":[[0,3,0,3]],"start":0,"end":3,"direction":"forward","kind":"observed","outputInterval":[0,3],"spanIndices":[0],"issue":null},
+ {"name":"vedic partial group uncertain","source":"कि॑","target":"kí","spans":[[0,3,0,3]],"start":1,"end":2,"direction":"forward","kind":"uncertain","outputInterval":[0,3],"spanIndices":[0],"issue":null},
+ {"name":"reverse partial group uncertain","source":"કુ૽","target":"qu","spans":[[0,3,0,2]],"start":0,"end":1,"direction":"reverse","kind":"uncertain","outputInterval":[0,3],"spanIndices":[0],"issue":null},
+ {"name":"supplementary scalar","source":"😀क","target":"xक","spans":[[0,1,0,1],[1,2,1,2]],"start":1,"end":2,"direction":"forward","kind":"observed","outputInterval":[1,2],"spanIndices":[1],"issue":null},
+ {"name":"invalid partition","source":"ab","target":"xy","spans":[[0,1,0,1]],"start":0,"end":1,"direction":"forward","kind":"unavailable","outputInterval":null,"spanIndices":null,"issue":{"code":"incomplete","index":null}}
+]

@@ -1,0 +1,145 @@
+[
+  {
+    "target": [
+      1,
+      0
+    ],
+    "comparators": [],
+    "kind": "unavailable",
+    "reason": "No comparator vectors supplied",
+    "maximum": null,
+    "raw": null,
+    "bounded": null
+  },
+  {
+    "target": [
+      0,
+      0
+    ],
+    "comparators": [
+      [
+        1,
+        0
+      ]
+    ],
+    "kind": "unavailable",
+    "reason": "A vector has zero norm",
+    "maximum": null,
+    "raw": null,
+    "bounded": null
+  },
+  {
+    "target": [
+      1,
+      0
+    ],
+    "comparators": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        0
+      ]
+    ],
+    "kind": "unavailable",
+    "reason": "A vector has zero norm",
+    "maximum": null,
+    "raw": null,
+    "bounded": null
+  },
+  {
+    "target": [
+      1,
+      0
+    ],
+    "comparators": [
+      [
+        1,
+        0
+      ],
+      [
+        0,
+        1
+      ]
+    ],
+    "kind": "observed",
+    "reason": null,
+    "maximum": 1,
+    "raw": 0,
+    "bounded": 0
+  },
+  {
+    "target": [
+      1,
+      0
+    ],
+    "comparators": [
+      [
+        -1,
+        0
+      ],
+      [
+        0,
+        1
+      ]
+    ],
+    "kind": "observed",
+    "reason": null,
+    "maximum": 0,
+    "raw": 1,
+    "bounded": 0.5
+  },
+  {
+    "target": [
+      1,
+      0
+    ],
+    "comparators": [
+      [
+        -1,
+        0
+      ]
+    ],
+    "kind": "observed",
+    "reason": null,
+    "maximum": -1,
+    "raw": 2,
+    "bounded": 1
+  },
+  {
+    "target": [
+      3,
+      4
+    ],
+    "comparators": [
+      [
+        4,
+        3
+      ]
+    ],
+    "kind": "observed",
+    "reason": null,
+    "maximum": 0.96,
+    "raw": 0.04,
+    "bounded": 0.02
+  },
+  {
+    "target": [
+      1e+308,
+      1e+308
+    ],
+    "comparators": [
+      [
+        1e+308,
+        -1e+308
+      ]
+    ],
+    "kind": "observed",
+    "reason": null,
+    "maximum": 0,
+    "raw": 1,
+    "bounded": 0.5
+  }
+]

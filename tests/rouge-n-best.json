@@ -1,0 +1,143 @@
+[
+    {
+        "candidate": ["a", "a"],
+        "references": [["a", "b", "b"], ["a", "a"], ["a"]],
+        "n": 1,
+        "result": {
+            "kind": "observed",
+            "value": 1,
+            "reason": null,
+            "n": 1,
+            "unit": "caller-supplied string",
+            "policy": "maximum-pairwise-recall",
+            "referenceCount": 3,
+            "evaluatedReferenceCount": 3,
+            "bestReferenceIndices": [1, 2],
+            "pairwise": [
+                {
+                    "kind": "observed",
+                    "value": 0.3333333333333333,
+                    "reason": null,
+                    "n": 1,
+                    "unit": "caller-supplied string",
+                    "numerator": 1,
+                    "denominator": 3,
+                    "candidateNgramCount": 2
+                },
+                {
+                    "kind": "observed",
+                    "value": 1.0,
+                    "reason": null,
+                    "n": 1,
+                    "unit": "caller-supplied string",
+                    "numerator": 2,
+                    "denominator": 2,
+                    "candidateNgramCount": 2
+                },
+                {
+                    "kind": "observed",
+                    "value": 1.0,
+                    "reason": null,
+                    "n": 1,
+                    "unit": "caller-supplied string",
+                    "numerator": 1,
+                    "denominator": 1,
+                    "candidateNgramCount": 2
+                }
+            ]
+        }
+    },
+    {
+        "candidate": [],
+        "references": [["a"], ["b"]],
+        "n": 1,
+        "result": {
+            "kind": "observed",
+            "value": 0,
+            "reason": null,
+            "n": 1,
+            "unit": "caller-supplied string",
+            "policy": "maximum-pairwise-recall",
+            "referenceCount": 2,
+            "evaluatedReferenceCount": 2,
+            "bestReferenceIndices": [0, 1],
+            "pairwise": [
+                {
+                    "kind": "observed",
+                    "value": 0.0,
+                    "reason": null,
+                    "n": 1,
+                    "unit": "caller-supplied string",
+                    "numerator": 0,
+                    "denominator": 1,
+                    "candidateNgramCount": 0
+                },
+                {
+                    "kind": "observed",
+                    "value": 0.0,
+                    "reason": null,
+                    "n": 1,
+                    "unit": "caller-supplied string",
+                    "numerator": 0,
+                    "denominator": 1,
+                    "candidateNgramCount": 0
+                }
+            ]
+        }
+    },
+    {
+        "candidate": ["a"],
+        "references": [["a"], []],
+        "n": 1,
+        "result": {
+            "kind": "unavailable",
+            "value": null,
+            "reason": "Reference n-grams unavailable",
+            "n": 1,
+            "unit": "caller-supplied string",
+            "policy": "maximum-pairwise-recall",
+            "referenceCount": 2,
+            "evaluatedReferenceCount": 1,
+            "bestReferenceIndices": null,
+            "pairwise": [
+                {
+                    "kind": "observed",
+                    "value": 1.0,
+                    "reason": null,
+                    "n": 1,
+                    "unit": "caller-supplied string",
+                    "numerator": 1,
+                    "denominator": 1,
+                    "candidateNgramCount": 1
+                },
+                {
+                    "kind": "unavailable",
+                    "value": null,
+                    "reason": "No reference n-grams available",
+                    "n": 1,
+                    "unit": "caller-supplied string",
+                    "numerator": 0,
+                    "denominator": 0,
+                    "candidateNgramCount": 1
+                }
+            ]
+        }
+    },
+    {
+        "candidate": [],
+        "references": [],
+        "n": 1,
+        "result": {
+            "kind": "unavailable",
+            "value": null,
+            "reason": "No references supplied",
+            "n": 1,
+            "unit": "caller-supplied string",
+            "policy": "maximum-pairwise-recall",
+            "referenceCount": 0,
+            "evaluatedReferenceCount": 0,
+            "bestReferenceIndices": null,
+            "pairwise": []
+        }
+    }
+]

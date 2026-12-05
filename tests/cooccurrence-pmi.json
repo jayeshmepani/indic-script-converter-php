@@ -1,0 +1,61 @@
+[
+    {
+        "name": "empty",
+        "units": [],
+        "window": 1,
+        "sample": 0,
+        "edges": []
+    },
+    {
+        "name": "singleton",
+        "units": ["a"],
+        "window": 1,
+        "sample": 0,
+        "edges": []
+    },
+    {
+        "name": "one off-diagonal",
+        "units": ["a", "b"],
+        "window": 1,
+        "sample": 2,
+        "edges": [[0, 1, 1, 1, 1, 1, 1.0]]
+    },
+    {
+        "name": "one self-loop",
+        "units": ["a", "a"],
+        "window": 1,
+        "sample": 2,
+        "edges": [[0, 0, 1, 2, 2, 2, 0.0]]
+    },
+    {
+        "name": "mixed self loop",
+        "units": ["a", "a", "b"],
+        "window": 1,
+        "sample": 4,
+        "edges": [
+            [0, 0, 1, 2, 3, 3, -0.16992500144231237],
+            [0, 1, 1, 1, 3, 1, 0.4150374992788438]
+        ]
+    },
+    {
+        "name": "two distances",
+        "units": ["a", "b", "a"],
+        "window": 2,
+        "sample": 6,
+        "edges": [
+            [0, 1, 2, 2, 4, 2, 0.5849625007211562],
+            [0, 0, 1, 2, 4, 4, -0.4150374992788438]
+        ]
+    },
+    {
+        "name": "triangle",
+        "units": ["a", "b", "c"],
+        "window": 2,
+        "sample": 6,
+        "edges": [
+            [0, 1, 1, 1, 2, 2, 0.5849625007211562],
+            [0, 2, 1, 1, 2, 2, 0.5849625007211562],
+            [1, 2, 1, 1, 2, 2, 0.5849625007211562]
+        ]
+    }
+]

@@ -1,0 +1,9 @@
+[
+  {"units": [], "n": 1, "total": 0, "unique": 0, "kind": "unavailable", "distinctN": null, "repeatRate": null},
+  {"units": ["राम"], "n": 2, "total": 0, "unique": 0, "kind": "unavailable", "distinctN": null, "repeatRate": null},
+  {"units": ["राम", "राम", "શિવ", "राम"], "n": 1, "total": 4, "unique": 2, "kind": "observed", "distinctN": 0.5, "repeatRate": 0.5},
+  {"units": ["a", "b", "a", "b"], "n": 2, "total": 3, "unique": 2, "kind": "observed", "distinctN": 0.6666666666666666, "repeatRate": 0.33333333333333337},
+  {"units": ["a", "bc", "ab", "c"], "n": 2, "total": 3, "unique": 3, "kind": "observed", "distinctN": 1.0, "repeatRate": 0.0},
+  {"units": ["ā", "ā"], "n": 1, "total": 2, "unique": 2, "kind": "observed", "distinctN": 1.0, "repeatRate": 0.0},
+  {"units": ["", "0", ""], "n": 2, "total": 2, "unique": 2, "kind": "observed", "distinctN": 1.0, "repeatRate": 0.0}
+]

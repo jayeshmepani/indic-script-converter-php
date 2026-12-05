@@ -1,0 +1,65 @@
+[
+    {
+        "name": "empty",
+        "units": [],
+        "window": 1,
+        "neighbors": [],
+        "closed": [],
+        "possible": [],
+        "values": []
+    },
+    {
+        "name": "isolated",
+        "units": ["a"],
+        "window": 1,
+        "neighbors": [0],
+        "closed": [0],
+        "possible": [0],
+        "values": [null]
+    },
+    {
+        "name": "path",
+        "units": ["a", "b", "c", "d"],
+        "window": 1,
+        "neighbors": [1, 2, 2, 1],
+        "closed": [0, 0, 0, 0],
+        "possible": [0, 1, 1, 0],
+        "values": [null, 0, 0, null]
+    },
+    {
+        "name": "triangle",
+        "units": ["a", "b", "c"],
+        "window": 2,
+        "neighbors": [2, 2, 2],
+        "closed": [1, 1, 1],
+        "possible": [1, 1, 1],
+        "values": [1, 1, 1]
+    },
+    {
+        "name": "triangle plus tail",
+        "units": ["a", "b", "c", "a", "d"],
+        "window": 1,
+        "neighbors": [3, 2, 2, 1],
+        "closed": [1, 1, 1, 0],
+        "possible": [3, 1, 1, 0],
+        "values": [0.3333333333333333, 1, 1, null]
+    },
+    {
+        "name": "self loops excluded",
+        "units": ["a", "a", "b", "b"],
+        "window": 1,
+        "neighbors": [1, 1],
+        "closed": [0, 0],
+        "possible": [0, 0],
+        "values": [null, null]
+    },
+    {
+        "name": "triangle with self loop",
+        "units": ["a", "a", "b", "c", "a"],
+        "window": 1,
+        "neighbors": [2, 2, 2],
+        "closed": [1, 1, 1],
+        "possible": [1, 1, 1],
+        "values": [1, 1, 1]
+    }
+]

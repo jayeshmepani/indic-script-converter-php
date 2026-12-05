@@ -1,0 +1,120 @@
+[
+  {
+    "vectors": [],
+    "kind": "unavailable",
+    "reason": "At least two vectors required",
+    "value": null,
+    "numerator": null,
+    "denominator": 0
+  },
+  {
+    "vectors": [
+      [
+        1,
+        0
+      ]
+    ],
+    "kind": "unavailable",
+    "reason": "At least two vectors required",
+    "value": null,
+    "numerator": null,
+    "denominator": 0
+  },
+  {
+    "vectors": [
+      [
+        1,
+        0
+      ],
+      [
+        0,
+        0
+      ]
+    ],
+    "kind": "unavailable",
+    "reason": "A vector has zero norm",
+    "value": null,
+    "numerator": null,
+    "denominator": 1
+  },
+  {
+    "vectors": [
+      [
+        1,
+        0
+      ],
+      [
+        1,
+        0
+      ]
+    ],
+    "kind": "observed",
+    "reason": null,
+    "value": 1,
+    "numerator": 1,
+    "denominator": 1
+  },
+  {
+    "vectors": [
+      [
+        1,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        -1,
+        0
+      ]
+    ],
+    "kind": "observed",
+    "reason": null,
+    "value": 0,
+    "numerator": 0,
+    "denominator": 2
+  },
+  {
+    "vectors": [
+      [
+        1,
+        0
+      ],
+      [
+        -1,
+        0
+      ],
+      [
+        1,
+        0
+      ]
+    ],
+    "kind": "observed",
+    "reason": null,
+    "value": -1,
+    "numerator": -2,
+    "denominator": 2
+  },
+  {
+    "vectors": [
+      [
+        3,
+        4
+      ],
+      [
+        4,
+        3
+      ],
+      [
+        4,
+        3
+      ]
+    ],
+    "kind": "observed",
+    "reason": null,
+    "value": 0.98,
+    "numerator": 1.96,
+    "denominator": 2
+  }
+]

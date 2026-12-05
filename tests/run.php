@@ -2,6 +2,40 @@
 
 declare(strict_types=1);
 
+use function Lipimala\Metrics\chrf;
+use function Lipimala\Metrics\conditionalEntropy;
+use function Lipimala\Metrics\cooccurrenceAggregate;
+use function Lipimala\Metrics\cooccurrenceClustering;
+use function Lipimala\Metrics\cooccurrenceDegrees;
+use function Lipimala\Metrics\cooccurrenceGraph;
+use function Lipimala\Metrics\cooccurrenceLocalMove;
+use function Lipimala\Metrics\cooccurrenceLouvain;
+use function Lipimala\Metrics\cooccurrenceModularity;
+use function Lipimala\Metrics\cooccurrencePmi;
+use function Lipimala\Metrics\corpusBleu;
+use function Lipimala\Metrics\jensenShannonDivergence;
+use function Lipimala\Metrics\likelihoodRatioG2;
+use function Lipimala\Metrics\mutualInformation;
+use function Lipimala\Metrics\pointwiseMutualInformation;
+use function Lipimala\Metrics\selfBleu;
+use function Lipimala\Metrics\smoothedDistribution;
+use function Lipimala\Metrics\surprisalPerplexity;
+use function Lipimala\Metrics\transitionEntropy;
+use function Lipimala\Metrics\transitionEntropyFromStates;
+use function Lipimala\Metrics\weightedMeanVector;
+use function Lipimala\Phonology\comparePhoneCandidates;
+use function Lipimala\Phonology\weightedPhoneEditDistance;
+use function Lipimala\projectScalarSpan;
+use function Lipimala\validateScalarSpanPartition;
+use function Lipimala\Validation\cliffsDelta;
+use function Lipimala\Validation\exactPairedSignFlip;
+use function Lipimala\Validation\multiclassConfusionMetrics;
+use function Lipimala\Validation\pairedRankBiserial;
+use function Lipimala\Validation\referenceMinMax;
+use function Lipimala\Validation\referencePercentileClip;
+use function Lipimala\Validation\referenceZScore;
+use function Lipimala\Validation\spearmanExactIntegers;
+
 require_once __DIR__ . '/../autoload.php';
 require_once __DIR__ . '/../tools/latn_iast_transliteration_verification/example_latn_iast.php';
 require_once __DIR__ . '/../tools/latn_iast_transliteration_verification/example_deva.php';
@@ -46,6 +80,35 @@ use Lipimala\UnicodeNormalizationForm;
 
 use function Lipimala\embedExactSourceMetadata;
 use function Lipimala\hasEmbeddedExactSource;
+use function Lipimala\inspectGraphemeFrequencies;
+use function Lipimala\inspectGraphemes;
+use function Lipimala\inspectLfLines;
+use function Lipimala\inspectMovingAverageTtr;
+use function Lipimala\inspectScalarFrequencies;
+use function Lipimala\inspectTokenStatistics;
+use function Lipimala\inspectUnicodeScalars;
+use function Lipimala\Metrics\adjacentCohesion;
+use function Lipimala\Metrics\burrowsDelta;
+use function Lipimala\Metrics\comparatorNovelty;
+use function Lipimala\Metrics\constraintInformation;
+use function Lipimala\Metrics\constraintSatisfaction;
+use function Lipimala\Metrics\cosineSimilarity;
+use function Lipimala\Metrics\hdD;
+use function Lipimala\Metrics\herdanC;
+use function Lipimala\Metrics\honoreR;
+use function Lipimala\Metrics\jaccardSimilarity;
+use function Lipimala\Metrics\lengthDispersion;
+use function Lipimala\Metrics\maasASquared;
+use function Lipimala\Metrics\mtld;
+use function Lipimala\Metrics\ndcgAtK;
+use function Lipimala\Metrics\ngramNovelty;
+use function Lipimala\Metrics\ngramStatistics;
+use function Lipimala\Metrics\precisionAtK;
+use function Lipimala\Metrics\rougeN;
+use function Lipimala\Metrics\rougeNBestReference;
+use function Lipimala\Metrics\rougeNJackknifeRecall;
+use function Lipimala\Metrics\rougeNPooledRecall;
+use function Lipimala\Metrics\rougeNScores;
 use function Lipimala\recoverEmbeddedExactSource;
 use function Lipimala\stripExactSourceMetadata;
 use function Lipimala\toCanonicalDevanagariFromGujarati;
@@ -72,6 +135,20 @@ use function Lipimala\toPlainEnglishFromGujarati;
 use function Lipimala\toPlainEnglishFromGujaratiList;
 use function Lipimala\toPlainEnglishFromGujaratiResult;
 use function Lipimala\toPlainEnglishFromIast;
+use function Lipimala\Validation\adjustPValues;
+use function Lipimala\Validation\aggregateFeatureUtilities;
+use function Lipimala\Validation\binaryClassificationMetrics;
+use function Lipimala\Validation\blandAltman;
+use function Lipimala\Validation\boundaryMetrics;
+use function Lipimala\Validation\brierScore;
+use function Lipimala\Validation\candidateDecision;
+use function Lipimala\Validation\cohenKappa;
+use function Lipimala\Validation\exactPatternMatch;
+use function Lipimala\Validation\fleissKappa;
+use function Lipimala\Validation\kendallTauB;
+use function Lipimala\Validation\observed;
+use function Lipimala\Validation\spearmanRho;
+use function Lipimala\Validation\weightedCohenKappa;
 
 use const Lipimala\Verification\DEVANAGARI_SMOKE_SAMPLES;
 use const Lipimala\Verification\GUJARATI_SMOKE_SAMPLES;
@@ -1098,6 +1175,1231 @@ test('perfection audit regressions', static function (): void {
     same($json['schema'], 'indic-script-converter/1');
     $json['schema'] = 'exact round-trip-indic-transliteration/1';
     same(TransliterationResult::fromJson($json)->rendered, $res->rendered);
+});
+
+test('original scalar frequencies shared cases', static function (): void {
+    $cases = json_decode(file_get_contents(__DIR__.'/scalar-frequencies.json'), true, 512, JSON_THROW_ON_ERROR);
+    foreach ($cases as $case) {
+        $r = inspectScalarFrequencies($case['text']);
+        same($r['original'], $case['text']); same($r['status'], 'observed');
+        same($r['frequencies'], $case['frequencies']);
+        same($r['scalarCount'], array_sum(array_column($case['frequencies'], 'count')));
+    }
+
+    $bad = inspectScalarFrequencies("\xFF");
+    same($bad['status'], 'unavailable'); same($bad['frequencies'], null);
+});
+
+test('original grapheme frequencies shared cases', static function (): void {
+    $cases = json_decode(file_get_contents(__DIR__.'/grapheme-frequencies.json'), true, 512, JSON_THROW_ON_ERROR);
+    foreach ($cases as $case) {
+        $r = inspectGraphemeFrequencies($case['text']);
+        same($r['original'], $case['text']); same($r['status'], 'observed');
+        same($r['frequencies'], $case['frequencies']);
+        same($r['graphemeCount'], array_sum(array_column($case['frequencies'], 'count')));
+    }
+
+    $bad = inspectGraphemeFrequencies("\xFF");
+    same($bad['status'], 'unavailable'); same($bad['frequencies'], null);
+});
+
+test('LF-separated line fields shared cases', static function (): void {
+    $cases = json_decode(file_get_contents(__DIR__.'/lf-lines.json'), true, 512, JSON_THROW_ON_ERROR);
+    foreach ($cases as $case) {
+        $r = inspectLfLines($case['text']);
+        same($r['original'], $case['text']); same($r['status'], 'observed');
+        same($r['lineCount'], $case['lines']); same($r['lfCount'], $case['lf']);
+        same($r['separator'], 'U+000A');
+    }
+
+    $bad = inspectLfLines("\xFF");
+    same($bad['status'], 'unavailable'); same($bad['lineCount'], null);
+});
+
+test('Unicode scalar inspection', static function (): void {
+    same(inspectUnicodeScalars('कि𑬀'), [
+        'original' => 'कि𑬀',
+        'scalarStatus' => 'observed',
+        'scalarCount' => 3,
+        'scalars' => [0x915, 0x93F, 0x11B00],
+    ]);
+
+    same(inspectUnicodeScalars(''), ['original' => '', 'scalarStatus' => 'observed', 'scalarCount' => 0, 'scalars' => []]);
+    same(inspectUnicodeScalars("a\u{0304}॑\u{E0001}")['scalars'], [0x61, 0x304, 0x951, 0xE0001]);
+    foreach (["\xED\xA0\x80", "\xED\xBF\xBF", "\xFF"] as $text) {
+        same(inspectUnicodeScalars($text), ['original' => $text, 'scalarStatus' => 'unavailable', 'scalarCount' => null, 'scalars' => null]);
+        same(inspectGraphemes($text), ['original' => $text, 'status' => 'unavailable', 'count' => null, 'boundaries' => null, 'clusters' => null]);
+    }
+});
+
+test('Unicode 18 extended grapheme break conformance', static function (): void {
+    $cases = json_decode(file_get_contents(__DIR__ . '/grapheme-break-test.txt'), true, 512, JSON_THROW_ON_ERROR);
+    foreach ($cases as [$scalars, $expected]) {
+        $text = Unicode::fromCodePoints($scalars);
+        $result = inspectGraphemes($text);
+        same($result['boundaries'], $expected);
+        same(implode('', $result['clusters']), $text);
+    }
+
+    same(count($cases), 853);
+    same(inspectGraphemes(str_repeat('🇮', 2049))['count'], 1025);
+});
+
+test('type-token ratio and entropy retain supplied tokens', static function (): void {
+    $tokens = ['राम', 'राम', 'कृष्ण', 'શિવ'];
+    same(inspectTokenStatistics($tokens), ['original' => $tokens, 'tokenCount' => 4, 'typeCount' => 3, 'status' => 'observed', 'typeTokenRatio' => 0.75, 'entropyBits' => 1.5, 'hapaxCount' => 2, 'dislegomenaCount' => 1, 'hapaxTypeRatio' => 2 / 3, 'hapaxTokenRatio' => 0.5, 'dislegomenaTypeRatio' => 1 / 3, 'yuleK' => 1250.0, 'simpsonConcentration' => 1 / 6, 'simpsonDiversity' => 1 - 1 / 6]);
+    same(inspectTokenStatistics([]), ['original' => [], 'tokenCount' => 0, 'typeCount' => 0, 'status' => 'unavailable', 'typeTokenRatio' => null, 'entropyBits' => null, 'hapaxCount' => 0, 'dislegomenaCount' => 0, 'hapaxTypeRatio' => null, 'hapaxTokenRatio' => null, 'dislegomenaTypeRatio' => null, 'yuleK' => null, 'simpsonConcentration' => null, 'simpsonDiversity' => null]);
+    throws(static fn(): array => inspectTokenStatistics([1]));
+    same(inspectTokenStatistics(['a'])['typeTokenRatio'], 1.0);
+    same(inspectTokenStatistics(['a'])['simpsonConcentration'], null);
+    same(inspectTokenStatistics(['a', 'b', 'b', 'c', 'c', 'c', 'c'])['entropyBits'], 1.3787834934861753);
+});
+
+test('entropy matches cross-runtime binary64 vectors', static function (): void {
+    $cases = json_decode(file_get_contents(__DIR__ . '/entropy-parity.txt'), true, 512, JSON_THROW_ON_ERROR);
+    foreach ($cases as [$a, $b, $expected]) {
+        $tokens = array_merge(array_fill(0, $a, 'a'), array_fill(0, $b, 'b'));
+        same(inspectTokenStatistics($tokens)['entropyBits'], (float) $expected);
+    }
+
+    same(count($cases), 144);
+});
+
+test('moving average TTR uses exact token windows', static function (): void {
+    $tokens = ['rain', 'rain', 'falls', 'softly'];
+    same(inspectMovingAverageTtr($tokens, 2), ['original' => $tokens, 'windowSize' => 2, 'windowCount' => 3, 'status' => 'observed', 'movingAverageTtr' => 5 / 6]);
+    same(inspectMovingAverageTtr($tokens, 1)['movingAverageTtr'], 1.0);
+    same(inspectMovingAverageTtr($tokens, 4)['movingAverageTtr'], 0.75);
+    same(inspectMovingAverageTtr($tokens, 5)['status'], 'unavailable');
+    throws(static fn(): array => inspectMovingAverageTtr($tokens, 0));
+});
+
+test('four-way result semantics preserves valid falsy observations', static function (): void {
+    foreach ([0, false, ''] as $value) {
+        same(observed($value), ['kind' => 'observed', 'value' => $value, 'reason' => null]);
+    }
+
+    throws(static fn(): array => observed(null));
+    foreach (['notApplicable' => 'N/A', 'not_applicable' => 'N/A', 'unavailable' => 'unavailable', 'uncertain' => 'uncertain'] as $name => $kind) {
+        $fn = 'Lipimala\\Validation\\' . $name;
+        same($fn(), ['kind' => $kind, 'value' => null, 'reason' => null]);
+        same($fn('needs evidence'), ['kind' => $kind, 'value' => null, 'reason' => 'needs evidence']);
+    }
+});
+
+test('Jaccard shared vectors', static function (): void {
+    $cases = json_decode(file_get_contents(__DIR__ . '/jaccard.json'), true, 512, JSON_THROW_ON_ERROR);
+    foreach ($cases as $case) {
+        $result = jaccardSimilarity($case['left'], $case['right']);
+        foreach (['kind', 'numerator', 'denominator'] as $key) {
+            same($result[$key], $case[$key]);
+        }
+
+        same($result['value'], $case['value'] === null ? null : (float) $case['value']);
+        same($result['reason'], $case['kind'] === 'unavailable' ? 'The union is empty' : null);
+    }
+});
+
+test('n-gram statistics use shared vectors', static function (): void {
+    $cases = json_decode(file_get_contents(__DIR__ . '/ngrams.json'), true, 512, JSON_THROW_ON_ERROR);
+    foreach ($cases as $case) {
+        $result = ngramStatistics($case['units'], $case['n']);
+        foreach (['n', 'total', 'unique', 'kind'] as $key) {
+            same($result[$key], $case[$key]);
+        }
+
+        foreach (['distinctN', 'repeatRate'] as $key) {
+            same($result[$key], $case[$key] === null ? null : (float) $case[$key]);
+        }
+
+        same($result['unit'], 'caller-supplied string');
+        same($result['reason'], $case['total'] === 0 ? 'No n-grams available' : null);
+    }
+
+    throws(static fn(): array => ngramStatistics(['a'], 0));
+    throws(static fn(): array => ngramStatistics(['a', 1], 1));
+});
+
+test('n-gram novelty uses shared vectors', static function (): void {
+    $cases = json_decode(file_get_contents(__DIR__ . '/ngram-novelty.json'), true, 512, JSON_THROW_ON_ERROR);
+    foreach ($cases as $case) {
+        $result = ngramNovelty($case['generated'], $case['reference'], $case['n']);
+        foreach (['n', 'kind', 'numerator', 'denominator', 'referenceNgramCount', 'reason'] as $key) {
+            same($result[$key], $case[$key]);
+        }
+
+        same($result['value'], $case['value'] === null ? null : (float) $case['value']);
+        same($result['unit'], 'caller-supplied string');
+    }
+
+    throws(static fn(): array => ngramNovelty(['a'], ['a'], 0));
+    throws(static fn(): array => ngramNovelty(['a'], [1], 1));
+});
+
+test('constraint satisfaction uses shared vectors', static function (): void {
+    $cases = json_decode(file_get_contents(__DIR__ . '/constraints.json'), true, 512, JSON_THROW_ON_ERROR);
+    foreach ($cases as $case) {
+        $result = constraintSatisfaction($case['passed'], $case['tested']);
+        foreach (['kind', 'reason', 'violations'] as $key) {
+            same($result[$key], $case[$key]);
+        }
+
+        same($result['value'], $case['value'] === null ? null : (float) $case['value']);
+        same($result['numerator'], $case['passed']);
+        same($result['denominator'], $case['tested']);
+        same($result['unit'], 'constraint');
+    }
+
+    throws(static fn(): array => constraintSatisfaction(-1, 1));
+    throws(static fn(): array => constraintSatisfaction(1, 0));
+});
+
+test('precision at k uses shared vectors', static function (): void {
+    $cases = json_decode(file_get_contents(__DIR__ . '/precision-at-k.json'), true, 512, JSON_THROW_ON_ERROR);
+    foreach ($cases as $case) {
+        $result = precisionAtK($case['judgments'], $case['k']);
+        foreach (['kind', 'reason', 'numerator', 'denominator', 'retrievedCount', 'judgedCount'] as $key) {
+            same($result[$key], $case[$key]);
+        }
+
+        same($result['value'], $case['value'] === null ? null : (float) $case['value']);
+        same($result['unit'], 'ranked item');
+    }
+
+    throws(static fn(): array => precisionAtK([true], 0));
+    throws(static fn(): array => precisionAtK([1], 1));
+});
+
+test('binary classification uses shared vectors', static function (): void {
+    $cases = json_decode(file_get_contents(__DIR__ . '/binary-classification.json'), true, 512, JSON_THROW_ON_ERROR);
+    foreach ($cases as $case) {
+        $result = binaryClassificationMetrics($case['expected'], $case['predicted']);
+        $expected = $case['result'];
+        foreach (['accuracy', 'precision', 'recall', 'f1'] as $metric) {
+            if ($expected[$metric]['value'] !== null) {
+                $expected[$metric]['value'] = (float) $expected[$metric]['value'];
+            }
+        }
+
+        same($result, $expected);
+    }
+
+    throws(static fn(): array => binaryClassificationMetrics([true], []));
+    throws(static fn(): array => binaryClassificationMetrics([1], [true]));
+});
+
+test('boundary metrics use shared vectors', static function (): void {
+    $cases = json_decode(file_get_contents(__DIR__ . '/boundary-metrics.json'), true, 512, JSON_THROW_ON_ERROR);
+    foreach ($cases as $case) {
+        $result = boundaryMetrics($case['reference'], $case['predicted']);
+        $expected = $case['result'];
+        foreach (['precision', 'recall', 'f1'] as $metric) {
+            if ($expected[$metric]['value'] !== null) {
+                $expected[$metric]['value'] = (float) $expected[$metric]['value'];
+            }
+        }
+
+        same($result, $expected);
+    }
+
+    throws(static fn(): array => boundaryMetrics([1, 1], []));
+    throws(static fn(): array => boundaryMetrics([-1], []));
+    throws(static fn(): array => boundaryMetrics([true], []));
+});
+
+test('Brier score uses shared vectors', static function (): void {
+    $cases = json_decode(file_get_contents(__DIR__ . '/brier-score.json'), true, 512, JSON_THROW_ON_ERROR);
+    foreach ($cases as $case) {
+        $result = brierScore($case['expected'], $case['probabilities']);
+        foreach (['kind', 'reason', 'denominator', 'totalItems', 'excludedItems'] as $key) {
+            same($result[$key], $case[$key]);
+        }
+
+        same($result['value'], $case['value'] === null ? null : (float) $case['value']);
+        same($result['numerator'], (float) $case['numerator']);
+        same($result['unit'], 'item');
+    }
+
+    foreach ([-0.01, 1.01, NAN, INF, true] as $value) {
+        throws(static fn(): array => brierScore([true], [$value]));
+    }
+
+    throws(static fn(): array => brierScore([1], [0.5]));
+    throws(static fn(): array => brierScore([true], []));
+});
+
+test('exact pattern matching uses shared vectors', static function (): void {
+    $cases = json_decode(file_get_contents(__DIR__ . '/exact-pattern-match.json'), true, 512, JSON_THROW_ON_ERROR);
+    foreach ($cases as $case) {
+        $expected = $case['result'];
+        if ($expected['value'] !== null) { $expected['value'] = (float) $expected['value']; }
+
+        same(exactPatternMatch($case['reference'], $case['predicted']), $expected);
+    }
+
+    throws(static fn(): array => exactPatternMatch(['a'], []));
+    throws(static fn(): array => exactPatternMatch([1], ['1']));
+});
+
+test('p-value adjustments use shared vectors', static function (): void {
+    $cases = json_decode(file_get_contents(__DIR__ . '/multiple-testing.json'), true, 512, JSON_THROW_ON_ERROR);
+    foreach ($cases as $case) {
+        $result = adjustPValues($case['values'], $case['method']);
+        same($result['familySize'], count($case['values']));
+        same($result['method'], $case['method']);
+        if ($case['expected'] === null) {
+            same($result['kind'], 'unavailable');
+            same($result['value'], null);
+        } else {
+            same($result['kind'], 'observed');
+            foreach ($case['expected'] as $i => $expected) {
+                if (abs($result['value'][$i] - $expected) >= 1e-14) { throw new RuntimeException('Incorrect adjusted p-value'); }
+            }
+        }
+    }
+
+    foreach ([-0.1, 1.1, NAN, INF, true, null] as $bad) {
+        throws(static fn(): array => adjustPValues([$bad], 'bonferroni'));
+    }
+
+    throws(static fn(): array => adjustPValues([0.5], 'unknown'));
+});
+
+test('candidate decisions use shared vectors', static function (): void {
+    $cases = json_decode(file_get_contents(__DIR__ . '/candidate-decision.json'), true, 512, JSON_THROW_ON_ERROR);
+    foreach ($cases as $case) {
+        same(candidateDecision($case['costs']), $case['result']);
+    }
+
+    foreach ([-0.1, NAN, INF, true, null] as $bad) {
+        throws(static fn(): array => candidateDecision([$bad]));
+    }
+});
+
+test('length dispersion uses shared vectors', static function (): void {
+    $cases = json_decode(file_get_contents(__DIR__ . '/dispersion.json'), true, 512, JSON_THROW_ON_ERROR);
+    foreach ($cases as $case) {
+        $result = lengthDispersion($case['lengths']);
+        same($result['kind'], $case['kind']);
+        same($result['count'], count($case['lengths']));
+        foreach (['mean', 'median', 'variance', 'standardDeviation', 'coefficientOfVariation', 'histogramEntropyBits', 'cvReason'] as $key) {
+            if (is_int($case[$key]) || is_float($case[$key])) {
+                if (abs($result[$key] - $case[$key]) >= 1e-14) { throw new RuntimeException('Incorrect dispersion result'); }
+            } else { same($result[$key], $case[$key]); }
+        }
+    }
+
+    foreach ([-1, 1.5, true, 9007199254740992] as $bad) {
+        throws(static fn(): array => lengthDispersion([$bad]));
+    }
+});
+
+test('ROUGE-N uses shared vectors', static function (): void {
+    $cases = json_decode(file_get_contents(__DIR__ . '/rouge-n.json'), true, 512, JSON_THROW_ON_ERROR);
+    foreach ($cases as $case) {
+        $expected = $case['result'];
+        if ($expected['value'] !== null) { $expected['value'] = (float) $expected['value']; }
+
+        same(rougeN($case['candidate'], $case['reference'], $case['n']), $expected);
+    }
+
+    throws(static fn(): array => rougeN([], [], 0));
+    throws(static fn(): array => rougeN([1], [], 1));
+});
+
+test('ROUGE-N scores use shared vectors', static function (): void {
+    $cases = json_decode(file_get_contents(__DIR__ . '/rouge-n-scores.json'), true, 512, JSON_THROW_ON_ERROR);
+    foreach ($cases as $case) {
+        $expected = $case['result'];
+        foreach (['precision', 'recall', 'f1'] as $key) {
+            if ($expected[$key]['value'] !== null) { $expected[$key]['value'] = (float) $expected[$key]['value']; }
+        }
+
+        same(rougeNScores($case['candidate'], $case['reference'], $case['n']), $expected);
+    }
+
+    throws(static fn(): array => rougeNScores([], [], 0));
+    throws(static fn(): array => rougeNScores([1], [], 1));
+});
+
+test('best-reference ROUGE-N uses shared vectors', static function (): void {
+    $cases = json_decode(file_get_contents(__DIR__ . '/rouge-n-best.json'), true, 512, JSON_THROW_ON_ERROR);
+    foreach ($cases as $case) {
+        $expected = $case['result'];
+        if ($expected['value'] !== null) { $expected['value'] = (float) $expected['value']; }
+
+        foreach ($expected['pairwise'] as &$score) { if ($score['value'] !== null) { $score['value'] = (float) $score['value']; } }
+
+        unset($score);
+        same(rougeNBestReference($case['candidate'], $case['references'], $case['n']), $expected);
+    }
+
+    throws(static fn(): array => rougeNBestReference([], [], 0));
+    throws(static fn(): array => rougeNBestReference([], [null], 1));
+});
+
+test('pooled-reference ROUGE-N uses shared vectors', static function (): void {
+    $cases = json_decode(file_get_contents(__DIR__ . '/rouge-n-pooled.json'), true, 512, JSON_THROW_ON_ERROR);
+    foreach ($cases as $case) {
+        $expected = $case['result'];
+        if ($expected['value'] !== null) { $expected['value'] = (float) $expected['value']; }
+
+        foreach ($expected['pairwise'] as &$score) { if ($score['value'] !== null) { $score['value'] = (float) $score['value']; } }
+
+        unset($score);
+        same(rougeNPooledRecall($case['candidate'], $case['references'], $case['n']), $expected);
+    }
+
+    throws(static fn(): array => rougeNPooledRecall([], [], 0));
+    throws(static fn(): array => rougeNPooledRecall([], [null], 1));
+});
+
+test('jackknife ROUGE-N uses shared vectors', static function (): void {
+    $cases = json_decode(file_get_contents(__DIR__ . '/rouge-n-jackknife.json'), true, 512, JSON_THROW_ON_ERROR);
+    foreach ($cases as $case) {
+        $expected = $case['result'];
+        if ($expected['value'] !== null) { $expected['value'] = (float) $expected['value']; }
+
+        if ($expected['leaveOneOutScores'] !== null) { $expected['leaveOneOutScores'] = array_map(floatval(...), $expected['leaveOneOutScores']); }
+
+        foreach ($expected['pairwise'] as &$score) { if ($score['value'] !== null) { $score['value'] = (float) $score['value']; } }
+
+        unset($score);
+        same(rougeNJackknifeRecall($case['candidate'], $case['references'], $case['n']), $expected);
+    }
+
+    throws(static fn(): array => rougeNJackknifeRecall([], [], 0));
+    throws(static fn(): array => rougeNJackknifeRecall([], [null], 1));
+});
+
+test('Herdan C shared examples', static function (): void {
+    $cases = json_decode(file_get_contents(__DIR__ . '/herdan.json'), true, 512, JSON_THROW_ON_ERROR);
+    foreach ($cases as $case) {
+        $result = herdanC($case['tokens']);
+        same($result['tokenCount'], $case['n']);
+        same($result['typeCount'], $case['v']);
+        same($result['kind'], $case['expected'] === null ? 'unavailable' : 'observed');
+        if ($case['expected'] === null) {
+            same($result['value'], null);
+        } elseif (abs($result['value'] - $case['expected']) > 1e-14) {
+            throw new RuntimeException('Herdan score differs from fixture');
+        }
+    }
+
+    throws(static fn(): array => herdanC(['a', 1]));
+});
+
+test('Maas a² shared examples', static function (): void {
+    $cases = json_decode(file_get_contents(__DIR__ . '/maas.json'), true, 512, JSON_THROW_ON_ERROR);
+    foreach ($cases as $case) {
+        $result = maasASquared($case['tokens']);
+        same($result['tokenCount'], $case['n']);
+        same($result['typeCount'], $case['v']);
+        same($result['kind'], $case['expected'] === null ? 'unavailable' : 'observed');
+        if ($case['expected'] === null) {
+            same($result['value'], null);
+        } elseif (abs($result['value'] - $case['expected']) > 1e-14) {
+            throw new RuntimeException('Maas score differs from fixture');
+        }
+    }
+
+    throws(static fn(): array => maasASquared(['a', 1]));
+});
+
+test('Honoré R shared examples', static function (): void {
+    $cases = json_decode(file_get_contents(__DIR__ . '/honore.json'), true, 512, JSON_THROW_ON_ERROR);
+    foreach ($cases as $case) {
+        $result = honoreR($case['tokens']);
+        same($result['tokenCount'], $case['n']);
+        same($result['typeCount'], $case['v']);
+        same($result['hapaxCount'], $case['v1']);
+        same($result['kind'], $case['expected'] === null ? 'unavailable' : 'observed');
+        if ($case['expected'] === null) {
+            same($result['value'], null);
+        } elseif (abs($result['value'] - $case['expected']) > 1e-12) {
+            throw new RuntimeException('Honoré score differs from fixture');
+        }
+    }
+
+    throws(static fn(): array => honoreR(['a', 1]));
+});
+
+test('HD-D shared examples', static function (): void {
+    $cases = json_decode(file_get_contents(__DIR__ . '/hdd.json'), true, 512, JSON_THROW_ON_ERROR);
+    foreach ($cases as $case) {
+        $result = hdD($case['tokens'], $case['sampleSize']);
+        same($result['tokenCount'], $case['n']);
+        same($result['typeCount'], $case['v']);
+        same($result['sampleSize'], $case['sampleSize']);
+        same($result['kind'], $case['value'] === null ? 'unavailable' : 'observed');
+        if ($case['value'] === null) {
+            same($result['value'], null);
+            same($result['expectedTypes'], null);
+        } elseif (abs($result['value'] - $case['value']) > 1e-14 || abs($result['expectedTypes'] - $case['expected']) > 1e-14) {
+            throw new RuntimeException('HD-D score differs from fixture');
+        }
+    }
+
+    throws(static fn(): array => hdD(['a'], 0));
+    throws(static fn(): array => hdD(['a'], 9007199254740992));
+    throws(static fn(): array => hdD(['a', 2], 1));
+});
+
+test('MTLD shared examples', static function (): void {
+    $cases = json_decode(file_get_contents(__DIR__ . '/mtld.json'), true, 512, JSON_THROW_ON_ERROR);
+    foreach ($cases as $case) {
+        $result = mtld($case['tokens']);
+        same($result['kind'], $case['kind']);
+        same($result['forwardCompleteFactors'], $case['fc']);
+        same($result['reverseCompleteFactors'], $case['rc']);
+        foreach (['forwardPartialFactor' => 'fp', 'reversePartialFactor' => 'rp', 'forwardValue' => 'fv', 'reverseValue' => 'rv', 'value' => 'value'] as $key => $expected) {
+            if ($case[$expected] === null) {
+                same($result[$key], null);
+            } elseif (abs($result[$key] - $case[$expected]) > 1e-12) {
+                throw new RuntimeException('MTLD differs from fixture');
+            }
+        }
+    }
+
+    throws(static fn(): array => mtld(['a', 1]));
+});
+
+test('NDCG shared examples', static function (): void {
+    $cases = json_decode(file_get_contents(__DIR__ . '/ndcg.json'), true, 512, JSON_THROW_ON_ERROR);
+    foreach ($cases as $case) {
+        $result = ndcgAtK($case['judgments'], $case['k']);
+        same($result['kind'], $case['kind']);
+        same($result['reason'], $case['reason']);
+        foreach (['dcg', 'idealDcg', 'value'] as $key) {
+            if ($case[$key] === null) {
+                same($result[$key], null);
+            } elseif (abs($result[$key] - $case[$key]) > 1e-14 * max(1, abs($case[$key]))) {
+                throw new RuntimeException('NDCG differs from fixture');
+            }
+        }
+    }
+
+    throws(static fn(): array => ndcgAtK([1], 0));
+    throws(static fn(): array => ndcgAtK([53], 1));
+    throws(static fn(): array => ndcgAtK([2 => 1], 1));
+});
+
+test('cosine shared examples', static function (): void {
+    $cases = json_decode(file_get_contents(__DIR__ . '/cosine.json'), true, 512, JSON_THROW_ON_ERROR);
+    foreach ($cases as $case) {
+        $result = cosineSimilarity($case['left'], $case['right']);
+        same($result['dimension'], count($case['left']));
+        if ($case['value'] === null) {
+            same($result['kind'], 'unavailable');
+            same($result['value'], null);
+        } else {
+            same($result['kind'], 'observed');
+            if (abs($result['value'] - $case['value']) > 1e-14) {
+                throw new RuntimeException('Cosine differs from fixture');
+            }
+        }
+    }
+
+    throws(static fn(): array => cosineSimilarity([1], []));
+    throws(static fn(): array => cosineSimilarity([INF], [1]));
+    throws(static fn(): array => cosineSimilarity([true], [1]));
+});
+
+test('comparator novelty shared examples', static function (): void {
+    $cases = json_decode(file_get_contents(__DIR__ . '/comparator.json'), true, 512, JSON_THROW_ON_ERROR);
+    foreach ($cases as $case) {
+        $result = comparatorNovelty($case['target'], $case['comparators']);
+        same($result['kind'], $case['kind']);
+        same($result['reason'], $case['reason']);
+        same($result['comparatorCount'], count($case['comparators']));
+        foreach (['maximumSimilarity' => 'maximum', 'rawDistance' => 'raw', 'boundedNovelty' => 'bounded'] as $key => $expected) {
+            if ($case[$expected] === null) {
+                same($result[$key], null);
+            } elseif (abs($result[$key] - $case[$expected]) > 1e-14) {
+                throw new RuntimeException('Comparator differs from fixture');
+            }
+        }
+    }
+
+    throws(static fn(): array => comparatorNovelty([1], [[1, 2]]));
+    throws(static fn(): array => comparatorNovelty([1], [null]));
+});
+
+test('adjacent cohesion shared examples', static function (): void {
+    $cases = json_decode(file_get_contents(__DIR__ . '/cohesion.json'), true, 512, JSON_THROW_ON_ERROR);
+    foreach ($cases as $case) {
+        $result = adjacentCohesion($case['vectors']);
+        same($result['kind'], $case['kind']);
+        same($result['reason'], $case['reason']);
+        same($result['denominator'], $case['denominator']);
+        foreach (['value', 'numerator'] as $key) {
+            if ($case[$key] === null) {
+                same($result[$key], null);
+            } elseif (abs($result[$key] - $case[$key]) > 1e-14) {
+                throw new RuntimeException('Cohesion differs from fixture');
+            }
+        }
+    }
+
+    throws(static fn(): array => adjacentCohesion([[1], [1, 2]]));
+    throws(static fn(): array => adjacentCohesion([null]));
+});
+
+test('reference z-score uses shared vectors', static function (): void {
+    $cases = json_decode(file_get_contents(__DIR__ . '/reference-z-score.json'), true, 512, JSON_THROW_ON_ERROR);
+    foreach ($cases as $case) {
+        $result = referenceZScore($case['value'], $case['mean'], $case['sd']);
+        same($result['kind'], $case['expected'] === null ? 'unavailable' : 'observed');
+        if ($case['expected'] === null) {
+            same($result['value'], null);
+        } elseif (abs($result['value'] - $case['expected']) > 1e-14) {
+            throw new RuntimeException('Z-score differs from fixture');
+        }
+    }
+
+    foreach ([true, null, NAN, INF] as $bad) {
+        throws(static fn(): array => referenceZScore($bad, 0, 1));
+    }
+
+    throws(static fn(): array => referenceZScore(1, 0, -1));
+});
+
+test('weighted aggregation uses shared vectors', static function (): void {
+    $cases = json_decode(file_get_contents(__DIR__ . '/weighted-aggregation.json'), true, 512, JSON_THROW_ON_ERROR);
+    foreach ($cases as $case) {
+        $result = aggregateFeatureUtilities($case['features'], $case['mandatoryConstraints']);
+        foreach ($case['expected'] as $key => $value) {
+            same($result[$key], is_int($value) ? (float) $value : $value);
+        }
+    }
+});
+
+test('weighted aggregation rejects invalid inputs', static function (): void {
+    foreach ([
+        ['kind' => 'observed', 'weight' => -1, 'value' => 0.5],
+        ['kind' => 'observed', 'weight' => 1, 'value' => true],
+        ['kind' => 'observed', 'weight' => 1, 'value' => NAN],
+        ['kind' => 'unavailable', 'weight' => 1, 'value' => 0],
+        ['kind' => 'uncertain', 'weight' => 1],
+    ] as $feature) {
+        throws(static fn(): array => aggregateFeatureUtilities([$feature]));
+    }
+
+    throws(static fn(): array => aggregateFeatureUtilities([], ['invalid']));
+});
+
+test('reference min/max uses shared vectors', static function (): void {
+    $cases = json_decode(file_get_contents(__DIR__ . '/reference-min-max.json'), true, 512, JSON_THROW_ON_ERROR);
+    foreach ($cases as $case) {
+        $result = referenceMinMax($case['input'], $case['minimum'], $case['maximum']);
+        foreach ($case['expected'] as $key => $value) {
+            same($result[$key], is_int($value) && $key !== 'differenceScale' ? (float) $value : $value);
+        }
+    }
+});
+
+test('reference min/max rejects invalid bounds and values', static function (): void {
+    foreach ([[1, 2, 0], [true, 0, 2], [1, NAN, 2], [1, 0, INF]] as $values) {
+        throws(static fn(): array => referenceMinMax(...$values));
+    }
+});
+
+test('Cohen kappa uses shared vectors', static function (): void {
+    $cases = json_decode(file_get_contents(__DIR__ . '/cohen-kappa.json'), true, 512, JSON_THROW_ON_ERROR);
+    foreach ($cases as $case) {
+        $expected = $case['expected'];
+        foreach (['value', 'coverage', 'observedAgreement', 'expectedAgreement', 'numerator', 'denominator'] as $key) {
+            if ($expected[$key] !== null) {
+                $expected[$key] = (float) $expected[$key];
+            }
+        }
+
+        same(cohenKappa($case['raterA'], $case['raterB']), $expected);
+    }
+});
+
+test('Cohen kappa rejects invalid ratings', static function (): void {
+    throws(static fn(): array => cohenKappa(['a'], []));
+    throws(static fn(): array => cohenKappa([null], [7]));
+});
+
+test('weighted Cohen kappa uses shared vectors', static function (): void {
+    $cases = json_decode(file_get_contents(__DIR__ . '/weighted-cohen-kappa.json'), true, 512, JSON_THROW_ON_ERROR);
+    foreach ($cases as $case) {
+        $result = weightedCohenKappa($case['raterA'], $case['raterB'], $case['order'], $case['weighting']);
+        foreach ($case['expected'] as $key => $expected) {
+            if (is_int($expected) || is_float($expected)) {
+                if (! is_float($result[$key]) || abs($result[$key] - $expected) > 1e-14) {
+                    throw new RuntimeException('Weighted kappa differs from fixture: ' . $case['name']);
+                }
+            } else {
+                same($result[$key], $expected);
+            }
+        }
+
+        same($result['categoryOrder'], $case['order']);
+        same($result['weighting'], $case['weighting']);
+        same($result['nominal']['evaluatedItems'], $case['evaluatedItems']);
+    }
+});
+
+test('weighted Cohen kappa rejects invalid scales', static function (): void {
+    throws(static fn(): array => weightedCohenKappa(['unknown'], ['low'], ['low', 'high'], 'linear'));
+    throws(static fn(): array => weightedCohenKappa([], [], ['low', 'low'], 'linear'));
+    throws(static fn(): array => weightedCohenKappa([], [], ['low', 'high'], 'other'));
+});
+
+test('Fleiss kappa uses shared vectors', static function (): void {
+    $cases = json_decode(file_get_contents(__DIR__ . '/fleiss-kappa.json'), true, 512, JSON_THROW_ON_ERROR);
+    foreach ($cases as $case) {
+        $result = fleissKappa($case['counts']);
+        same($result['kind'], $case['kind']);
+        same($result['ratingsPerItem'], $case['ratings']);
+        foreach (['itemAgreements', 'categoryProportions'] as $key) {
+            same(count($result[$key]), count($case[$key]));
+            foreach ($case[$key] as $i => $expected) {
+                if (abs($result[$key][$i] - $expected) > 1e-14) { throw new RuntimeException('Fleiss evidence mismatch'); }
+            }
+        }
+
+        foreach (['value' => 'value', 'observedAgreement' => 'observed', 'expectedAgreement' => 'expected'] as $field => $key) {
+            if ($case[$key] === null) { same($result[$field], null); } elseif (abs($result[$field] - $case[$key]) > 1e-14) { throw new RuntimeException('Fleiss fixture mismatch'); }
+        }
+    }
+});
+
+test('Fleiss rejects invalid counts', static function (): void {
+    foreach ([[[]], [[2], [1]], [[1, -1]], [[true, 1]], [[1.5, 1]], [[9007199254740991, 1]]] as $counts) {
+        throws(static fn(): array => fleissKappa($counts));
+    }
+});
+
+test('Spearman rho uses shared vectors', static function (): void {
+    $cases = json_decode(file_get_contents(__DIR__ . '/spearman-rho.json'), true, 512, JSON_THROW_ON_ERROR);
+    foreach ($cases as $case) {
+        $result = spearmanRho($case['x'], $case['y']);
+        foreach (['ranksX', 'ranksY'] as $key) {
+            same($result[$key], array_map(static fn($x): float => (float) $x, $case[$key]));
+        }
+
+        same($result['excludedItems'], $case['excluded']);
+        if ($result['value'] !== null && ($result['value'] < -1 || $result['value'] > 1)) { throw new RuntimeException('Spearman result outside [-1, 1]'); }
+
+        if ($case['value'] === null) { same($result['value'], null); } elseif (abs($result['value'] - $case['value']) > 1e-14) { throw new RuntimeException('Spearman fixture mismatch'); }
+    }
+});
+
+test('Spearman rejects invalid observations', static function (): void {
+    foreach ([[[1], []], [[null], [true]], [[INF], [1]]] as [$x, $y]) {
+        throws(static fn(): array => spearmanRho($x, $y));
+    }
+});
+
+test('Kendall tau-b uses shared vectors', static function (): void {
+    $cases = json_decode(file_get_contents(__DIR__ . '/kendall-tau-b.json'), true, 512, JSON_THROW_ON_ERROR);
+    foreach ($cases as $case) {
+        $result = kendallTauB($case['x'], $case['y']);
+        same(array_map(static fn(string $key): int => $result[$key], ['concordant', 'discordant', 'tiesXOnly', 'tiesYOnly', 'tiesBoth']), $case['counts']);
+        same($result['excludedItems'], $case['excluded']);
+        if ($result['value'] !== null && ($result['value'] < -1 || $result['value'] > 1)) { throw new RuntimeException('Kendall result outside [-1, 1]'); }
+
+        if ($case['value'] === null) { same($result['value'], null); } elseif (abs($result['value'] - $case['value']) > 1e-14) { throw new RuntimeException('Kendall fixture mismatch'); }
+    }
+});
+
+test('Kendall rejects invalid observations', static function (): void {
+    foreach ([[[1], []], [[null], [true]], [[INF], [1]]] as [$x, $y]) {
+        throws(static fn(): array => kendallTauB($x, $y));
+    }
+});
+
+test('Bland–Altman uses shared vectors', static function (): void {
+    $cases = json_decode(file_get_contents(__DIR__ . '/bland-altman.json'), true, 512, JSON_THROW_ON_ERROR);
+    foreach ($cases as $case) {
+        $result = blandAltman($case['x'], $case['y']);
+        same($result['excludedItems'], $case['excluded']);
+        if ($case['points'] === null) { same($result['points'], null); } else {
+            same(count($result['points']), count($case['points']));
+            foreach ($case['points'] as $i => $point) {
+                foreach ($point as $field => $expected) {
+                    if (abs($result['points'][$i][$field] - $expected) > 1e-14) { throw new RuntimeException('Bland–Altman point mismatch'); }
+                }
+            }
+        }
+
+        if ($case['value'] === null) { same($result['value'], null); } else { foreach ($case['value'] as $field => $expected) {
+            if (abs($result['value'][$field] - $expected) > 1e-14) { throw new RuntimeException('Bland–Altman fixture mismatch'); }
+        } }
+    }
+});
+
+test('Bland–Altman rejects invalid observations', static function (): void {
+    foreach ([[[1], []], [[null], [true]], [[INF], [1]]] as [$x, $y]) {
+        throws(static fn(): array => blandAltman($x, $y));
+    }
+});
+
+test('exact integer ranks use shared vectors', static function (): void {
+    $exactRankCases = json_decode(file_get_contents(__DIR__.'/exact-ranks.json'), true, flags: JSON_THROW_ON_ERROR);
+    foreach ($exactRankCases as $case) {
+        foreach (['spearman' => 'Lipimala\\Validation\\spearmanExactIntegers', 'kendall' => 'Lipimala\\Validation\\kendallExactIntegers'] as $key => $function) {
+            $value = $function($case['x'], $case['y'])['value'];
+            if ($case[$key] === null ? $value !== null : abs($value - $case[$key]) >= 1e-14) {
+                throw new RuntimeException('Exact integer rank fixture failed: '.$case['name']);
+            }
+        }
+    }
+
+    foreach (['01', '-0', '+1', "1\n", '', 1] as $invalid) {
+        try {
+            spearmanExactIntegers([$invalid], ['1']);
+
+            throw new RuntimeException('Invalid exact integer was accepted');
+        } catch (InvalidArgumentException) {}
+    }
+
+});
+
+test('reference percentile clipping uses shared vectors', static function (): void {
+    $cases = json_decode(file_get_contents(__DIR__.'/reference-percentile.json'), true, 512, JSON_THROW_ON_ERROR);
+    foreach ($cases as $c) {
+        $r = referencePercentileClip($c['input'], $c['reference'], $c['lower'], $c['upper']);
+        if ($r['referenceMinimum'] != $c['bounds'][0] || $r['referenceMaximum'] != $c['bounds'][1] || ($c['value'] === null ? $r['value'] !== null : $r['value'] === null || abs($r['value'] - $c['value']) > 1e-14) || $r['clipped'] !== $c['clipped']) {
+            throw new RuntimeException('Reference percentile fixture mismatch: '.$c['name']);
+        }
+    }
+
+    foreach ([[1, [], .1, .9], [1, [1], .9, .1], [1, [true], .1, .9]] as $args) {
+        throws(static fn(): array => referencePercentileClip(...$args));
+    }
+});
+
+test('exact decimal ranks use shared vectors', static function (): void {
+    $cases = json_decode(file_get_contents(__DIR__.'/exact-decimal-ranks.json'), true, 512, JSON_THROW_ON_ERROR);
+    foreach ($cases as $case) {
+        foreach (['spearman' => 'Lipimala\\Validation\\spearmanExactDecimals', 'kendall' => 'Lipimala\\Validation\\kendallExactDecimals'] as $key => $function) {
+            $value = $function($case['x'], $case['y'])['value'];
+            if ($case[$key] === null ? $value !== null : $value === null || abs($value - $case[$key]) >= 1e-14) {
+                throw new RuntimeException('Exact decimal rank fixture failed: '.$case['name']);
+            }
+        }
+    }
+
+    foreach (['01', '+1', '.1', '1.', '1e2', "1\n", '', 1] as $invalid) {
+        throws(static fn(): array => spearmanExactDecimals([$invalid], ['1']));
+    }
+});
+
+test('weighted phone edit uses shared vectors', static function (): void {
+    $cases = json_decode(file_get_contents(__DIR__.'/weighted-phone-edit.json'), true, 512, JSON_THROW_ON_ERROR);
+    foreach ($cases as $c) {
+        $r = weightedPhoneEditDistance($c['source'], $c['target'], $c['ins'], $c['del'], $c['subs'], $c['threshold']);
+        if ($r['cost'] != $c['cost'] || $r['normalizedCost'] != $c['normalized'] || $r['withinThreshold'] !== $c['within'] || $r['trace'] != $c['trace']) {
+            throw new RuntimeException('Weighted phone edit fixture mismatch: '.$c['name']);
+        }
+
+        if (($r['cost'] === null) !== ($c['cost'] === null)) { throw new RuntimeException('Weighted phone edit unavailable mismatch'); }
+    }
+
+    foreach ([[[''], [], 1, 1, [], 0], [[], [], -1, 1, [], 0], [[], [], 1, 1, [['a', 'a', 0]], 0], [[], [], 1, 1, [['a', 'b', 1], ['a', 'b', 2]], 0]] as $args) {
+        throws(static fn(): array => weightedPhoneEditDistance(...$args));
+    }
+});
+
+test('candidate-template minima use shared cases', static function (): void {
+    $cases = json_decode(file_get_contents(__DIR__.'/phone-candidates.json'), true, 512, JSON_THROW_ON_ERROR);
+    foreach ($cases as $c) {
+        $r = comparePhoneCandidates($c['candidates'], $c['templates'], 1, 1, $c['subs'], 0);
+        same($c['kind'], $r['kind']);
+        same($c['decision'], $r['decision']['value'] ?? null);
+        same($c['indices'], array_column($r['candidates'], 'templateIndex'));
+        foreach ($r['candidates'] as $i => $v) { same((float) $c['costs'][$i], $v['result']['cost']); }
+    }
+});
+
+test('PMI shared cases and invalid tables', static function (): void {
+    $cases = json_decode(file_get_contents(__DIR__.'/pmi.json'), true, 512, JSON_THROW_ON_ERROR);
+    foreach ($cases as $c) {
+        $r = pointwiseMutualInformation($c['joint'], $c['x'], $c['y'], $c['total']);
+        if ($c['value'] === null) { same($r['value'], null); } else { truthy(abs($r['value'] - $c['value']) < 1e-12); }
+
+        same($r['jointCount'], $c['joint']);
+        same($r['smoothing'], 'none');
+    }
+
+    foreach ([[2, 1, 2, 3], [0, 8, 8, 10], [-1, 1, 1, 2], [0, 0, 0, 9007199254740992]] as $c) {
+        throws(static fn(): array => pointwiseMutualInformation(...$c));
+    }
+});
+
+test('G² shared tables and invalid counts', static function (): void {
+    $cases = json_decode(file_get_contents(__DIR__.'/g2.json'), true, 512, JSON_THROW_ON_ERROR);
+    foreach ($cases as $c) {
+        $r = likelihoodRatioG2(...$c['counts']);
+        if ($c['value'] === null) { same($r['value'], null); } else { truthy(abs($r['value'] - $c['value']) <= max(1e-20, abs($c['value']) * 1e-10), $c['name']); }
+
+        same($r['degenerate'], $c['degenerate']);
+        same($r['observed'], [array_slice($c['counts'],0,2), array_slice($c['counts'],2)]);
+    }
+
+    foreach ([[-1, 0, 0, 0], [9007199254740992, 0, 0, 0], [9007199254740991, 1, 0, 0], [1.5, 1, 1, 1], [true, 1, 1, 1]] as $c) {
+        throws(static fn(): array => likelihoodRatioG2(...$c));
+    }
+});
+
+test('shared undirected window cases', static function (): void {
+    $cases = json_decode(file_get_contents(__DIR__.'/cooccurrence.json'),true,512,JSON_THROW_ON_ERROR);
+    foreach ($cases as $c) {
+        $r = cooccurrenceGraph($c['units'],$c['window']);
+        same(array_map(static fn(array $n): array => [$n['unit'], $n['count']],$r['nodes']),$c['nodes']);
+        same(array_map(static fn(array $e): array => [$e['source'], $e['target'], $e['count']],$r['edges']),$c['edges']);
+        same($r['totalPairs'],$c['total']); same($r['directed'],false);
+        $d = cooccurrenceDegrees($c['units'], $c['window']);
+        same(array_map(static fn(array $n): array => [$n['degree'], $n['weightedDegree']], $d['nodes']), $c['degrees']);
+        same($d['graph'], $r); same($d['selfLoopContribution'], 2);
+    }
+
+    foreach ([0, -1, 1.5, true, 9007199254740992] as $w) { throws(static fn(): array => cooccurrenceGraph([],$w)); }
+
+    throws(static fn(): array => cooccurrenceGraph(['a', 1],1));
+    throws(static fn(): array => cooccurrenceGraph(["\xFF"],1));
+});
+
+test('unweighted clustering shared cases', static function (): void {
+    $cases = json_decode(file_get_contents(__DIR__.'/cooccurrence-clustering.json'),true,512,JSON_THROW_ON_ERROR);
+    foreach ($cases as $c) {
+        $r = cooccurrenceClustering($c['units'],$c['window']);
+        same(array_column($r['nodes'],'neighborCount'),$c['neighbors']);
+        same(array_column($r['nodes'],'closedPairs'),$c['closed']);
+        same(array_column($r['nodes'],'possiblePairs'),$c['possible']);
+        foreach ($r['nodes'] as $i => $node) {
+            if ($c['values'][$i] === null) { same($node['value'],null); } else { truthy(abs($node['value'] - $c['values'][$i]) < 1e-15); }
+        }
+
+        same($r['weighting'],'unweighted'); same($r['selfLoops'],'excluded');
+    }
+});
+
+test('symmetric oriented graph PMI shared cases', static function (): void {
+    $cases = json_decode(file_get_contents(__DIR__.'/cooccurrence-pmi.json'),true,512,JSON_THROW_ON_ERROR);
+    foreach ($cases as $c) {
+        $r = cooccurrencePmi($c['units'],$c['window']);
+        same($r['sampleCount'],$c['sample']); same($r['kind'],$c['sample'] ? 'observed' : 'unavailable');
+        same(count($r['edges']),count($c['edges']));
+        foreach ($c['edges'] as $i => $v) {
+            $e = $r['edges'][$i];$p = $e['pmi'];
+            same([$e['source'], $e['target'], $e['pairCount']],array_slice($v,0,3));
+            same([$p['jointCount'], $p['xCount'], $p['yCount'], $p['totalCount']],[$v[3], $v[4], $v[5], $c['sample']]);
+            truthy(abs($p['value'] - $v[6]) < 1e-12);
+        }
+    }
+});
+
+test('weighted modularity shared cases and invalid labels', static function (): void {
+    $cases = json_decode(file_get_contents(__DIR__.'/cooccurrence-modularity.json'),true,512,JSON_THROW_ON_ERROR);
+    foreach ($cases as $c) {
+        $r = cooccurrenceModularity($c['units'],$c['window'],$c['labels']);
+        if ($c['value'] === null) { same($r['value'],null); } else { truthy(abs($r['value'] - $c['value']) < 1e-12); }
+
+        same(count($r['communities']),count($c['groups']));
+        foreach ($c['groups'] as $i => $v) { $g = $r['communities'][$i];
+            same([$g['label'], $g['nodeCount'], $g['internalWeight'], $g['weightedDegree']],array_slice($v,0,4));
+            if ($v[4] === null) { same($g['contribution'],null); } else { truthy(abs($g['contribution'] - $v[4]) < 1e-12); }
+        }
+    }
+
+    foreach ([[], [-1, 0], [0, true], [0, 9007199254740992]] as $labels) { throws(static fn(): array => cooccurrenceModularity(['a', 'b'],1,$labels)); }
+});
+
+test('deterministic local move shared cases and invalid limits', static function (): void {
+    $cases = json_decode(file_get_contents(__DIR__.'/cooccurrence-local-move.json'),true,512,JSON_THROW_ON_ERROR);
+    foreach ($cases as $c) {
+        $r = cooccurrenceLocalMove($c['units'],$c['window'],$c['maxPasses']);
+        same($r['partition'],$c['partition']);same([$r['passes'], $r['moveCount'], $r['converged']],[$c['passes'], $c['moves'], $c['converged']]);
+        foreach (['initialModularity', 'finalModularity'] as $key) {
+            if ($c[$key] === null) { same($r[$key],null); } else { truthy(abs($r[$key] - $c[$key]) < 1e-12); }
+        }
+
+        same($r['phase'],'local move only');
+    }
+
+    foreach ([0, -1, true, 1.5, 9007199254740992] as $limit) { throws(static fn(): array => cooccurrenceLocalMove([],1,$limit)); }
+});
+
+test('partition contraction shared cases', static function (): void {
+    $cases = json_decode(file_get_contents(__DIR__.'/cooccurrence-aggregate.json'),true,512,JSON_THROW_ON_ERROR);
+    foreach ($cases as $c) {
+        $r = cooccurrenceAggregate($c['units'],$c['window'],$c['labels']);
+        same(array_map(static fn(array $n): array => [$n['label'], $n['memberNodeIds'], $n['tokenCount']],$r['nodes']),$c['nodes']);
+        same(array_map(static fn(array $e): array => [$e['source'], $e['target'], $e['count']],$r['edges']),$c['edges']);
+        same($r['nodeToAggregate'],$c['mapping']);same($r['totalPairs'],$c['total']);
+        if ($c['modularity'] === null) { same($r['partitionModularity'],null); } else { truthy(abs($r['partitionModularity'] - $c['modularity']) < 1e-12); }
+    }
+
+    throws(static fn(): array => cooccurrenceAggregate(['a', 'b'],1,[0]));
+});
+
+test('multilevel local moves and contraction shared cases', static function (): void {
+    $cases = json_decode(file_get_contents(__DIR__.'/cooccurrence-louvain.json'), true, 512, JSON_THROW_ON_ERROR);
+    foreach ($cases as $c) {
+        $r = cooccurrenceLouvain($c['units'], $c['window'], $c['maxPasses'], $c['maxLevels']);
+        same($r['partition'], $c['partition']); same($r['levels'], $c['levels']); same($r['converged'], $c['converged']);
+        same($r['finalModularity'], cooccurrenceModularity($c['units'], $c['window'], $c['partition'])['value']);
+        if ($r['initialModularity'] !== null) { truthy($r['finalModularity'] + 1e-12 >= $r['initialModularity']); }
+    }
+
+    throws(static fn(): array => cooccurrenceLouvain(['a'], 1, 0, 1));
+    throws(static fn(): array => cooccurrenceLouvain(['a'], 1, 1, 0));
+});
+
+test('weighted vector means shared cases', static function (): void {
+    $cases = json_decode(file_get_contents(__DIR__.'/weighted-mean-vector.json'), true, 512, JSON_THROW_ON_ERROR);
+    foreach ($cases as $c) {
+        $r = weightedMeanVector($c['vectors'], $c['weights']);
+        same($r['reason'], $c['reason']);
+        if ($c['value'] === null) { same($r['value'], null); } else { foreach ($c['value'] as $i => $x) { truthy($x == 0 ? $r['value'][$i] == 0 : abs($r['value'][$i] / $x - 1) < 1e-12); } }
+    }
+
+    foreach ([[[[1]], []], [[[1], [1, 2]], [1, 1]], [[[true]], [1]], [[[1]], [-1]], [[[NAN]], [1]]] as [$v, $w]) { throws(static fn(): array => weightedMeanVector($v, $w)); }
+});
+
+test('conditional entropy shared cases', static function (): void {
+    $cases = json_decode(file_get_contents(__DIR__.'/conditional-entropy.json'),true,512,JSON_THROW_ON_ERROR);
+    foreach ($cases as $c) {
+        $r = conditionalEntropy($c['counts']); same($r['rowTotals'],$c['rows']);
+        if ($c['value'] === null) { same($r['value'],null); } else { truthy(abs($r['value'] - $c['value']) < 1e-12); }
+    }
+
+    foreach ([[[1], [1, 2]], [[-1]], [[true]], [[9007199254740991, 1]]] as $x) { throws(static fn(): array => conditionalEntropy($x)); }
+});
+
+test('mutual information shared cases', static function (): void {
+    $cases = json_decode(file_get_contents(__DIR__.'/mutual-information.json'), true, 512, JSON_THROW_ON_ERROR);
+    foreach ($cases as $c) {
+        $r = mutualInformation($c['counts']);
+        same($r['rowTotals'], $c['rows']); same($r['columnTotals'], $c['columns']);
+        same($r['kind'], $c['value'] === null ? 'unavailable' : 'observed');
+        if ($c['value'] === null) { same($r['value'], null); } else { truthy(abs($r['value'] - $c['value']) < 1e-12); }
+    }
+
+    foreach ([[[1], [1, 2]], [[-1]], [[true]], [[9007199254740991, 1]]] as $x) { throws(static fn(): array => mutualInformation($x)); }
+});
+
+test('Jensen–Shannon divergence shared cases', static function (): void {
+    $cases = json_decode(file_get_contents(__DIR__.'/jensen-shannon.json'), true, 512, JSON_THROW_ON_ERROR);
+    foreach ($cases as $c) {
+        $r = jensenShannonDivergence($c['p'], $c['q']);
+        same($r['kind'], $c['value'] === null ? 'unavailable' : 'observed');
+        if ($c['value'] === null) { same($r['value'], null); } else { truthy(abs($r['value'] - $c['value']) < 1e-12); }
+    }
+
+    foreach ([[[1], [1, 2]], [[-1], [1]], [[true], [1]], [[9007199254740991], [1]]] as [$p, $q]) { throws(static fn(): array => jensenShannonDivergence($p, $q)); }
+});
+
+test('surprisal and perplexity shared cases', static function (): void {
+    $cases = json_decode(file_get_contents(__DIR__.'/surprisal-perplexity.json'),true,512,JSON_THROW_ON_ERROR);
+    foreach ($cases as $c) {
+        $r = surprisalPerplexity($c['p']);
+        foreach ($c['s'] as $i => $value) { if ($value === null) { same($r['surprisalBits'][$i],null); } else { truthy(abs($r['surprisalBits'][$i] - $value) < 1e-12); } }
+
+        if ($c['value'] === null) { same($r['value'],null); same($r['reason'],$c['reason']); } else { truthy(abs($r['value'] / $c['value'] - 1) < 1e-12); }
+    }
+
+    foreach ([[-1], [1.1], [true], [NAN], [INF]] as $x) { throws(static fn(): array => surprisalPerplexity($x)); }
+});
+
+test('first-order transition entropy shared cases', static function (): void {
+    $cases = json_decode(file_get_contents(__DIR__.'/transition-entropy.json'),true,512,JSON_THROW_ON_ERROR);
+    foreach ($cases as $c) {
+        $r = transitionEntropy($c['counts']); same($r['rowTotals'],$c['rows']);
+        foreach ($c['starts'] as $i => $v) { if ($v === null) { same($r['startProportions'][$i],null); } else { truthy(abs($r['startProportions'][$i] - $v) < 1e-12); } }
+
+        foreach ($c['prob'] as $i => $row) { foreach ($row as $j => $v) { if ($v === null) { same($r['transitionProbabilities'][$i][$j],null); } else { truthy(abs($r['transitionProbabilities'][$i][$j] - $v) < 1e-12); } } }
+
+        if ($c['value'] === null) { same($r['value'],null); } else { truthy(abs($r['value'] - $c['value']) < 1e-12); }
+    }
+
+    foreach ([[[1, 2]], [[-1]], [[true]]] as $x) { throws(static fn(): array => transitionEntropy($x)); }
+});
+
+test('constraint information shared cases', static function (): void {
+    $cases = json_decode(file_get_contents(__DIR__.'/constraint-information.json'),true,512,JSON_THROW_ON_ERROR);
+    foreach ($cases as $c) {
+        $r = constraintInformation($c['valid'],$c['total']); same($r['feasibility'],$c['feasibility']);
+        if ($c['value'] === null) { same($r['value'],null); } elseif ($c['value'] == 0) { truthy($r['value'] == 0); } else { truthy(abs($r['value'] / $c['value'] - 1) < 1e-12); }
+    }
+
+    foreach ([[1, 0], [-1, 1], [true, 1], [1, 9007199254740992]] as $x) { throws(static fn(): array => constraintInformation(...$x)); }
+});
+
+test('Burrows delta shared cases', static function (): void {
+    $cases = json_decode(file_get_contents(__DIR__.'/burrows-delta.json'),true,512,JSON_THROW_ON_ERROR);
+    foreach ($cases as $c){ $r = burrowsDelta($c['left'],$c['right']); if ($c['value'] === null){same($r['value'],null);same($r['reason'],$c['reason']);} elseif ($c['value'] == 0 || $c['value'] < 1e-300){truthy($r['value'] == $c['value']);} else {truthy(abs($r['value'] / $c['value'] - 1) < 1e-12);} }
+
+    foreach ([[[1], []], [[true], [1]], [[INF], [1]]] as [$a,$b]) { throws(static fn(): array => burrowsDelta($a,$b)); }
+});
+
+test('state transition entropy shared cases', static function (): void {
+    $cases = json_decode(file_get_contents(__DIR__.'/state-transition-entropy.json'),true,512,JSON_THROW_ON_ERROR);
+    foreach ($cases as $c){ $r = transitionEntropyFromStates($c['units']); same($r['states'],$c['states']); same($r['edges'],$c['edges']); if ($c['value'] === null){same($r['value'],null);} else {truthy(abs($r['value'] - $c['value']) < 1e-12);} }
+
+    foreach ([[1], ["\xff"]] as $bad) { throws(static fn(): array => transitionEntropyFromStates($bad)); }
+});
+
+test('multiclass confusion shared cases', static function (): void {
+    $cases = json_decode(file_get_contents(__DIR__.'/multiclass-confusion.json'),true,512,JSON_THROW_ON_ERROR);
+    foreach ($cases as $c){ $r = multiclassConfusionMetrics($c['matrix']); same($r['totalCount'],$c['total']);same($r['correctCount'],$c['correct']);same(count($r['classes']),count($c['classes']));
+        foreach ($c['classes'] as $i => $expected){foreach ($expected as $key => $v){if ($v === null){same($r['classes'][$i][$key],null);} else {truthy(abs($r['classes'][$i][$key] - $v) < 1e-12);}}}
+
+        foreach (['micro', 'macro'] as $key){$v = $c[$key];if ($v === null){same($r[$key.'F1']['value'],null);} else {truthy(abs($r[$key.'F1']['value'] - $v) < 1e-12);}}
+    }
+
+    foreach ([[[1, 2]], [[-1]], [[true]], [[9007199254740992]]] as $bad){throws(static fn(): array => multiclassConfusionMetrics($bad));}
+});
+
+test('smoothed distribution shared cases', static function (): void {
+    $cases = json_decode(file_get_contents(__DIR__.'/smoothed-distribution.json'),true,512,JSON_THROW_ON_ERROR);
+    foreach ($cases as $c){$r = smoothedDistribution($c['weights'],$c['alpha']);same($r['kind'],$c['kind']);same($r['reason'],$c['reason']);same($r['underflowIndices'],$c['underflow']);foreach ($c['prob'] as $i => $v){if ($v === null){same($r['probabilities'][$i],null);} elseif ($v < 1e-300){truthy($r['probabilities'][$i] == $v);} else {truthy(abs($r['probabilities'][$i] - $v) < 1e-12);}}}
+
+    foreach ([[[-1], 0], [[true], 0], [[1], -1], [[NAN], 0], [[1], INF]] as [$w,$a]){throws(static fn(): array => smoothedDistribution($w,$a));}
+});
+
+test('corpus BLEU shared vectors', static function (): void {
+    $cases = json_decode(file_get_contents(__DIR__ . '/corpus-bleu.json'), true, 512, JSON_THROW_ON_ERROR);
+    foreach ($cases as $case) {
+        $r = corpusBleu($case['candidates'], $case['references'], $case['maxOrder']);
+        foreach (['kind', 'candidateLength', 'referenceLength'] as $key) { same($r[$key], $case[$key]); }
+
+        foreach (['value', 'brevityPenalty'] as $key) {
+            if ($case[$key] === null) { same($r[$key], null); } elseif (abs($r[$key] - $case[$key]) > 1e-14) { throw new RuntimeException('BLEU mismatch: ' . $case['name']); }
+        }
+
+        same($r['orders'] === null ? null : array_column($r['orders'], 'numerator'), $case['numerators']);
+        same($r['orders'] === null ? null : array_column($r['orders'], 'denominator'), $case['denominators']);
+    }
+
+    throws(static fn(): array => corpusBleu([['a']], [[]], 1));
+    throws(static fn(): array => corpusBleu([], [], 0));
+});
+
+test('single-reference chrF shared cases', static function (): void {
+    $cases = json_decode(file_get_contents(__DIR__ . '/chrf.json'), true, 512, JSON_THROW_ON_ERROR);
+    foreach ($cases as $case) {
+        $r = chrf($case['candidate'], $case['reference'], $case['maxOrder'], $case['beta']);
+        same($r['kind'], $case['kind']);
+        foreach (['value', 'meanPrecision', 'meanRecall'] as $key) {
+            if ($case[$key] === null) { same($r[$key], null); } elseif (abs($r[$key] - $case[$key]) > 1e-14) { throw new RuntimeException('chrF mismatch: ' . $case['name']); }
+        }
+
+        same($r['orders'] === null ? null : array_column($r['orders'], 'overlap'), $case['overlaps']);
+    }
+
+    foreach ([0, -1, true, INF, NAN] as $beta) { throws(static fn(): array => chrf([], [], 1, $beta)); }
+
+    throws(static fn(): array => chrf([], [], 0));
+    throws(static fn(): array => chrf([1], [], 1));
+});
+
+test('Self-BLEU shared cases', static function (): void {
+    $cases = json_decode(file_get_contents(__DIR__ . '/self-bleu.json'), true, 512, JSON_THROW_ON_ERROR);
+    foreach ($cases as $case) {
+        $r = selfBleu($case['segments'], $case['maxOrder']);
+        same($r['kind'], $case['kind']);
+        same($r['evaluatedCount'], $case['evaluatedCount']);
+        if ($case['value'] === null) { same($r['value'], null); } elseif (abs($r['value'] - $case['value']) > 1e-14) { throw new RuntimeException('Self-BLEU mismatch: ' . $case['name']); }
+
+        same(count($r['scores']), count($case['individual']));
+        foreach ($r['scores'] as $i => $score) {
+            $value = $case['individual'][$i];
+            if ($value === null) { same($score['value'], null); } elseif (abs($score['value'] - $value) > 1e-14) { throw new RuntimeException('Self-BLEU individual mismatch'); }
+        }
+    }
+
+    throws(static fn(): array => selfBleu([], 0));
+    throws(static fn(): array => selfBleu([[1]], 1));
+});
+
+test('exact paired sign flips use shared cases', static function (): void {
+    $cases = json_decode(file_get_contents(__DIR__ . '/paired-sign-flip.json'), true, 512, JSON_THROW_ON_ERROR);
+    foreach ($cases as $case) {
+        $r = exactPairedSignFlip($case['differences']);
+        foreach (['kind', 'observedSum', 'extremeCount', 'assignmentCount'] as $key) { same($r[$key], $case[$key]); }
+
+        if ($case['value'] === null) { same($r['value'], null); } else { same($r['value'], (float) $case['value']); }
+    }
+
+    foreach ([[true], [1.5], [9007199254740992], [9007199254740991, 1], array_fill(0, 21, 0)] as $bad) {
+        throws(static fn(): array => exactPairedSignFlip($bad));
+    }
+});
+
+test('paired rank-biserial shared cases', static function (): void {
+    $cases = json_decode(file_get_contents(__DIR__ . '/paired-rank-biserial.json'), true, 512, JSON_THROW_ON_ERROR);
+    foreach ($cases as $case) {
+        $r = pairedRankBiserial($case['differences']);
+        foreach ($case as $key => $value) {
+            if ($key === 'differences') { continue; }
+
+            if ($key === 'value' && $value !== null) { same($r[$key], (float) $value); } else { same($r[$key], $value); }
+        }
+    }
+
+    foreach ([[true], [1.5], [9007199254740992]] as $bad) { throws(static fn(): array => pairedRankBiserial($bad)); }
+});
+
+test('directional exact sign flips use shared cases', static function (): void {
+    $cases = json_decode(file_get_contents(__DIR__ . '/paired-sign-flip-alternatives.json'), true, 512, JSON_THROW_ON_ERROR);
+    foreach ($cases as $case) {
+        $r = exactPairedSignFlip($case['differences'], $case['inputAlternative']);
+        foreach (['kind', 'alternative', 'observedSum', 'extremeCount', 'assignmentCount'] as $key) { same($r[$key], $case[$key]); }
+
+        if ($case['value'] === null) { same($r['value'], null); } else { same($r['value'], (float) $case['value']); }
+    }
+
+    throws(static fn(): array => exactPairedSignFlip([], 'invalid'));
+});
+
+test('Cliff delta shared cases', static function (): void {
+    $cases = json_decode(file_get_contents(__DIR__ . '/cliffs-delta.json'), true, 512, JSON_THROW_ON_ERROR);
+    foreach ($cases as $case) {
+        $r = cliffsDelta($case['first'], $case['second']);
+        foreach ($case as $key => $value) {
+            if ($key === 'first' || $key === 'second') { continue; }
+
+            if ($key === 'value' && $value !== null) { same($r[$key], (float) $value); } else { same($r[$key], $value); }
+        }
+    }
+
+    foreach ([[true], [1.5], [9007199254740992]] as $bad) { throws(static fn(): array => cliffsDelta($bad, [])); }
+});
+
+test('scalar span partitions use shared cases', static function (): void {
+    $cases = json_decode(file_get_contents(__DIR__ . '/scalar-span-partition.json'), true, 512, JSON_THROW_ON_ERROR);
+    foreach ($cases as $case) {
+        $r = validateScalarSpanPartition($case['source'], $case['target'], $case['spans']);
+        foreach (['kind', 'valid', 'sourceScalarCount', 'targetScalarCount', 'issue'] as $key) { same($r[$key], $case[$key]); }
+
+        same($r['source'],$case['source']); same($r['target'],$case['target']);
+    }
+
+    foreach ([[[0, 1, 0]], [[0, -1, 0, 1]], [[0, true, 0, 1]], [[0, 9007199254740992, 0, 1]]] as $bad) {
+        throws(static fn(): array => validateScalarSpanPartition('', '', $bad));
+    }
+
+    $r = validateScalarSpanPartition("\xff", 'a', []); same($r['kind'],'unavailable'); same($r['valid'],null);
+});
+
+test('scalar span projection uses shared cases', static function (): void {
+    $cases = json_decode(file_get_contents(__DIR__ . '/scalar-span-projection.json'), true, 512, JSON_THROW_ON_ERROR);
+    foreach ($cases as $case) {
+        $r = projectScalarSpan($case['source'], $case['target'], $case['spans'], $case['start'], $case['end'], $case['direction']);
+        foreach (['kind', 'outputInterval', 'spanIndices', 'issue'] as $key) { same($r[$key], $case[$key]); }
+    }
+
+    foreach ([[0, 0], [-1, 1], [0, 2]] as [$a,$b]) { throws(static fn(): array => projectScalarSpan('a','x',[[0, 1, 0, 1]],$a,$b)); }
+
+    throws(static fn(): array => projectScalarSpan('a','x',[[0, 1, 0, 1]],0,1,'bad'));
+    $r = projectScalarSpan("\xff",'x',[],0,1); same($r['kind'],'unavailable'); same($r['issue']['code'],'invalid-scalar-input');
 });
 
 echo PHP_EOL, "Result: $tests tests passed; $assertions assertions passed.", PHP_EOL;

@@ -1,0 +1,66 @@
+[
+    {
+        "text": "",
+        "frequencies": []
+    },
+    {
+        "text": "a\u0101a\u0304",
+        "frequencies": [
+            {
+                "scalar": 97,
+                "count": 2
+            },
+            {
+                "scalar": 257,
+                "count": 1
+            },
+            {
+                "scalar": 772,
+                "count": 1
+            }
+        ]
+    },
+    {
+        "text": "\u0915\u093c\u0915\u0951",
+        "frequencies": [
+            {
+                "scalar": 2325,
+                "count": 2
+            },
+            {
+                "scalar": 2364,
+                "count": 1
+            },
+            {
+                "scalar": 2385,
+                "count": 1
+            }
+        ]
+    },
+    {
+        "text": "\u0abe\u0afa\u0abe",
+        "frequencies": [
+            {
+                "scalar": 2750,
+                "count": 2
+            },
+            {
+                "scalar": 2810,
+                "count": 1
+            }
+        ]
+    },
+    {
+        "text": "\ud83d\ude00\ud83d\ude00\udb40\udc01",
+        "frequencies": [
+            {
+                "scalar": 128512,
+                "count": 2
+            },
+            {
+                "scalar": 917505,
+                "count": 1
+            }
+        ]
+    }
+]
