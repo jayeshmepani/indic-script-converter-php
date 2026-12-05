@@ -65,8 +65,11 @@ function adjust_p_values(array $values, string $method): array
  *
  * @return array<string, mixed>
  */
-function exactPairedSignFlip(array $differences): array
+function exactPairedSignFlip(array $differences, string $alternative = 'two-sided'): array
 {
+    if (! in_array($alternative, ['two-sided', 'greater', 'less'], true)) { throw new InvalidArgumentException('Unknown alternative'); }
+
+    $label = $alternative === 'two-sided' ? 'two-sided absolute sum' : ($alternative === 'greater' ? 'greater signed sum' : 'less signed sum');
     if (! array_is_list($differences)) {
         throw new InvalidArgumentException('Expected a list of integer paired differences');
     }
@@ -90,7 +93,7 @@ function exactPairedSignFlip(array $differences): array
     }
 
     $n = count($differences);
-    $base = ['pairCount' => $n, 'alternative' => 'two-sided absolute sum', 'method' => 'exact sign flips'];
+    $base = ['pairCount' => $n, 'alternative' => $label, 'method' => 'exact sign flips'];
     if ($n === 0) {
         return $base + ['kind' => 'unavailable', 'value' => null, 'reason' => 'No paired differences', 'observedSum' => null, 'extremeCount' => 0, 'assignmentCount' => 0];
     }
@@ -102,7 +105,7 @@ function exactPairedSignFlip(array $differences): array
         $total = 0;
         foreach ($differences as $i => $d) { $total += (($mask >> $i) & 1) === 1 ? $d : -$d; }
 
-        if (abs($total) >= abs($observed)) {
+        if ($alternative === 'two-sided' ? abs($total) >= abs($observed) : ($alternative === 'greater' ? $total >= $observed : $total <= $observed)) {
             $extreme++;
         }
     }
@@ -114,7 +117,7 @@ function exactPairedSignFlip(array $differences): array
 /**
  * @param list<int> $differences @return array<string, mixed>
  */
-function exact_paired_sign_flip(array $differences): array
+function exact_paired_sign_flip(array $differences, string $alternative = 'two-sided'): array
 {
-    return exactPairedSignFlip($differences);
+    return exactPairedSignFlip($differences, $alternative);
 }

@@ -2344,4 +2344,16 @@ test('paired rank-biserial shared cases', static function (): void {
     foreach ([[true], [1.5], [9007199254740992]] as $bad) { throws(static fn(): array => pairedRankBiserial($bad)); }
 });
 
+test('directional exact sign flips use shared cases', static function (): void {
+    $cases = json_decode(file_get_contents(__DIR__ . '/paired-sign-flip-alternatives.json'), true, 512, JSON_THROW_ON_ERROR);
+    foreach ($cases as $case) {
+        $r = exactPairedSignFlip($case['differences'], $case['inputAlternative']);
+        foreach (['kind', 'alternative', 'observedSum', 'extremeCount', 'assignmentCount'] as $key) { same($r[$key], $case[$key]); }
+
+        if ($case['value'] === null) { same($r['value'], null); } else { same($r['value'], (float) $case['value']); }
+    }
+
+    throws(static fn(): array => exactPairedSignFlip([], 'invalid'));
+});
+
 echo PHP_EOL, "Result: $tests tests passed; $assertions assertions passed.", PHP_EOL;
