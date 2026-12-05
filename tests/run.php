@@ -17,6 +17,7 @@ use function Lipimala\Metrics\jensenShannonDivergence;
 use function Lipimala\Metrics\likelihoodRatioG2;
 use function Lipimala\Metrics\mutualInformation;
 use function Lipimala\Metrics\pointwiseMutualInformation;
+use function Lipimala\Metrics\selfBleu;
 use function Lipimala\Metrics\smoothedDistribution;
 use function Lipimala\Metrics\surprisalPerplexity;
 use function Lipimala\Metrics\transitionEntropy;
@@ -2292,6 +2293,25 @@ test('single-reference chrF shared cases', static function (): void {
 
     throws(static fn(): array => chrf([], [], 0));
     throws(static fn(): array => chrf([1], [], 1));
+});
+
+test('Self-BLEU shared cases', static function (): void {
+    $cases = json_decode(file_get_contents(__DIR__ . '/self-bleu.json'), true, 512, JSON_THROW_ON_ERROR);
+    foreach ($cases as $case) {
+        $r = selfBleu($case['segments'], $case['maxOrder']);
+        same($r['kind'], $case['kind']);
+        same($r['evaluatedCount'], $case['evaluatedCount']);
+        if ($case['value'] === null) { same($r['value'], null); } elseif (abs($r['value'] - $case['value']) > 1e-14) { throw new RuntimeException('Self-BLEU mismatch: ' . $case['name']); }
+
+        same(count($r['scores']), count($case['individual']));
+        foreach ($r['scores'] as $i => $score) {
+            $value = $case['individual'][$i];
+            if ($value === null) { same($score['value'], null); } elseif (abs($score['value'] - $value) > 1e-14) { throw new RuntimeException('Self-BLEU individual mismatch'); }
+        }
+    }
+
+    throws(static fn(): array => selfBleu([], 0));
+    throws(static fn(): array => selfBleu([[1]], 1));
 });
 
 echo PHP_EOL, "Result: $tests tests passed; $assertions assertions passed.", PHP_EOL;

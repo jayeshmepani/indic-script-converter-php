@@ -469,3 +469,56 @@ function chrf(array $candidate, array $reference, int $maxOrder = 6, mixed $beta
 
     return $base + ['kind' => 'observed', 'value' => $value, 'reason' => null, 'orders' => $orders, 'meanPrecision' => $p, 'meanRecall' => $r];
 }
+
+/**
+ * Mean unsmoothed leave-one-out segment BLEU on supplied token sequences.
+ *
+ * @param list<list<string>> $segments
+ *
+ * @return array<string, mixed>
+ */
+function selfBleu(array $segments, int $maxOrder = 4): array
+{
+    corpusBleu([], [], $maxOrder);
+    if (! array_is_list($segments)) {
+        throw new InvalidArgumentException('Expected a list of token lists');
+    }
+
+    foreach ($segments as $segment) {
+        if (! is_array($segment) || ! array_is_list($segment)) {
+            throw new InvalidArgumentException('Expected a list of token lists');
+        }
+
+        foreach ($segment as $unit) { if (! is_string($unit)) {
+            throw new InvalidArgumentException('Expected a list of token lists');
+        } }
+    }
+
+    $base = ['maxOrder' => $maxOrder, 'unit' => 'caller-supplied string', 'smoothing' => 'none', 'segmentCount' => count($segments), 'referencePolicy' => 'leave-one-out'];
+    if (count($segments) < 2) {
+        return $base + ['kind' => 'unavailable', 'value' => null, 'reason' => 'At least two segments required', 'scores' => [], 'evaluatedCount' => 0];
+    }
+
+    $scores = [];
+    $sum = 0.0;
+    $evaluated = 0;
+    foreach ($segments as $i => $segment) {
+        $refs = array_merge(array_slice($segments, 0, $i), array_slice($segments, $i + 1));
+        $score = corpusBleu([$segment], [$refs], $maxOrder);
+        $scores[] = $score;
+        if ($score['kind'] === 'observed') { $evaluated++; $sum += $score['value']; }
+    }
+
+    $complete = $evaluated === count($segments);
+
+    return $base + ['kind' => $complete ? 'observed' : 'unavailable', 'value' => $complete ? $sum / count($segments) : null,
+        'reason' => $complete ? null : 'At least one segment score is unavailable', 'scores' => $scores, 'evaluatedCount' => $evaluated];
+}
+
+/**
+ * @param list<list<string>> $segments @return array<string, mixed>
+ */
+function self_bleu(array $segments, int $maxOrder = 4): array
+{
+    return selfBleu($segments, $maxOrder);
+}
