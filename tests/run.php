@@ -25,6 +25,7 @@ use function Lipimala\Metrics\transitionEntropyFromStates;
 use function Lipimala\Metrics\weightedMeanVector;
 use function Lipimala\Phonology\comparePhoneCandidates;
 use function Lipimala\Phonology\weightedPhoneEditDistance;
+use function Lipimala\validateScalarSpanPartition;
 use function Lipimala\Validation\cliffsDelta;
 use function Lipimala\Validation\exactPairedSignFlip;
 use function Lipimala\Validation\multiclassConfusionMetrics;
@@ -2369,6 +2370,22 @@ test('Cliff delta shared cases', static function (): void {
     }
 
     foreach ([[true], [1.5], [9007199254740992]] as $bad) { throws(static fn(): array => cliffsDelta($bad, [])); }
+});
+
+test('scalar span partitions use shared cases', static function (): void {
+    $cases = json_decode(file_get_contents(__DIR__ . '/scalar-span-partition.json'), true, 512, JSON_THROW_ON_ERROR);
+    foreach ($cases as $case) {
+        $r = validateScalarSpanPartition($case['source'], $case['target'], $case['spans']);
+        foreach (['kind', 'valid', 'sourceScalarCount', 'targetScalarCount', 'issue'] as $key) { same($r[$key], $case[$key]); }
+
+        same($r['source'],$case['source']); same($r['target'],$case['target']);
+    }
+
+    foreach ([[[0, 1, 0]], [[0, -1, 0, 1]], [[0, true, 0, 1]], [[0, 9007199254740992, 0, 1]]] as $bad) {
+        throws(static fn(): array => validateScalarSpanPartition('', '', $bad));
+    }
+
+    $r = validateScalarSpanPartition("\xff", 'a', []); same($r['kind'],'unavailable'); same($r['valid'],null);
 });
 
 echo PHP_EOL, "Result: $tests tests passed; $assertions assertions passed.", PHP_EOL;

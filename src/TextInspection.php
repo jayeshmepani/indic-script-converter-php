@@ -349,3 +349,60 @@ function inspect_moving_average_ttr(array $tokens, int $windowSize): array
 {
     return inspectMovingAverageTtr($tokens, $windowSize);
 }
+
+/**
+ * Validate a caller-supplied visible monotonic scalar-interval partition.
+ *
+ * @param list<list<int>> $spans
+ *
+ * @return array<string, mixed>
+ */
+function validateScalarSpanPartition(string $source, string $target, array $spans): array
+{
+    if (! array_is_list($spans)) {
+        throw new InvalidArgumentException('Expected a list of four-offset spans');
+    }
+
+    foreach ($spans as $span) {
+        if (! is_array($span) || ! array_is_list($span) || count($span) !== 4) {
+            throw new InvalidArgumentException('Each span must contain four offsets');
+        }
+
+        foreach ($span as $offset) { if (! is_int($offset) || $offset < 0 || $offset > 9007199254740991) {
+            throw new InvalidArgumentException('Offsets must be nonnegative safe integers');
+        } }
+    }
+
+    $s = inspectUnicodeScalars($source)['scalarCount'];
+    $t = inspectUnicodeScalars($target)['scalarCount'];
+    $base = ['source' => $source, 'target' => $target, 'sourceScalarCount' => $s, 'targetScalarCount' => $t, 'spanCount' => count($spans),
+        'coordinateUnit' => 'Unicode scalar', 'interval' => 'half-open'];
+    if ($s === null || $t === null) {
+        return $base + ['kind' => 'unavailable', 'valid' => null, 'issue' => ['code' => 'invalid-scalar-input', 'index' => null]];
+    }
+
+    $sourcePos = 0;
+    $targetPos = 0;
+    $issue = null;
+    foreach ($spans as $i => [$ss,$se,$ts,$te]) {
+        $code = $ss !== $sourcePos || $ts !== $targetPos ? 'noncontiguous' : ($se < $ss || $te < $ts ? 'reversed' : ($se > $s || $te > $t ? 'out-of-bounds' : ($ss === $se && $ts === $te ? 'empty-span' : null)));
+        if ($code !== null) { $issue = ['code' => $code, 'index' => $i]; break; }
+
+        $sourcePos = $se;
+        $targetPos = $te;
+    }
+
+    if ($issue === null && ($sourcePos !== $s || $targetPos !== $t)) {
+        $issue = ['code' => 'incomplete', 'index' => null];
+    }
+
+    return $base + ['kind' => 'observed', 'valid' => $issue === null, 'issue' => $issue];
+}
+
+/**
+ * @param list<list<int>> $spans @return array<string, mixed>
+ */
+function validate_scalar_span_partition(string $source, string $target, array $spans): array
+{
+    return validateScalarSpanPartition($source,$target,$spans);
+}
