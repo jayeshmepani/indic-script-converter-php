@@ -406,3 +406,55 @@ function validate_scalar_span_partition(string $source, string $target, array $s
 {
     return validateScalarSpanPartition($source,$target,$spans);
 }
+
+/**
+ * Conservatively project a nonempty scalar interval through supplied groups.
+ *
+ * @param list<list<int>> $spans
+ *
+ * @return array<string, mixed>
+ */
+function projectScalarSpan(string $source,string $target,array $spans,int $start,int $end,string $direction = 'forward'): array
+{
+    if (! in_array($direction,['forward', 'reverse'],true)) {
+        throw new InvalidArgumentException('Unknown projection direction');
+    }
+
+    if ($start < 0 || $end <= $start || $end > 9007199254740991) {
+        throw new InvalidArgumentException('Expected a nonempty nonnegative safe-integer interval');
+    }
+
+    $partition = validateScalarSpanPartition($source,$target,$spans);
+    $base = ['direction' => $direction, 'inputInterval' => [$start, $end], 'coordinateUnit' => 'Unicode scalar',
+        'interval' => 'half-open', 'boundaryPolicy' => 'exclude boundary insertions'];
+    if ($partition['kind'] !== 'observed' || ! $partition['valid']) {
+        return $base + ['kind' => 'unavailable', 'reason' => 'Partition is unavailable or invalid',
+            'issue' => $partition['issue'], 'outputInterval' => null, 'spanIndices' => null];
+    }
+
+    $count = $direction === 'forward' ? $partition['sourceScalarCount'] : $partition['targetScalarCount'];
+    if ($end > $count) {
+        throw new InvalidArgumentException('Interval exceeds input scalar count');
+    }
+
+    $groups = $direction === 'forward' ? $spans : array_map(static fn(array $x): array => [$x[2], $x[3], $x[0], $x[1]],$spans);
+    $selected = [];
+    foreach ($groups as $i => $g) { if ($g[0] < $end && $g[1] > $start && $g[0] < $g[1]) {
+        $selected[] = $i;
+    } }
+
+    $first = $selected[0];
+    $last = $selected[count($selected) - 1];
+    $partial = $start > $groups[$first][0] || $end < $groups[$last][1];
+
+    return $base + ['kind' => $partial ? 'uncertain' : 'observed', 'reason' => $partial ? 'Input interval cuts through a supplied span' : null,
+        'issue' => null, 'outputInterval' => [$groups[$first][2], $groups[$last][3]], 'spanIndices' => range($first,$last)];
+}
+
+/**
+ * @param list<list<int>> $spans @return array<string, mixed>
+ */
+function project_scalar_span(string $source,string $target,array $spans,int $start,int $end,string $direction = 'forward'): array
+{
+    return projectScalarSpan($source,$target,$spans,$start,$end,$direction);
+}

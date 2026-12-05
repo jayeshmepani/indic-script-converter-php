@@ -25,6 +25,7 @@ use function Lipimala\Metrics\transitionEntropyFromStates;
 use function Lipimala\Metrics\weightedMeanVector;
 use function Lipimala\Phonology\comparePhoneCandidates;
 use function Lipimala\Phonology\weightedPhoneEditDistance;
+use function Lipimala\projectScalarSpan;
 use function Lipimala\validateScalarSpanPartition;
 use function Lipimala\Validation\cliffsDelta;
 use function Lipimala\Validation\exactPairedSignFlip;
@@ -2386,6 +2387,19 @@ test('scalar span partitions use shared cases', static function (): void {
     }
 
     $r = validateScalarSpanPartition("\xff", 'a', []); same($r['kind'],'unavailable'); same($r['valid'],null);
+});
+
+test('scalar span projection uses shared cases', static function (): void {
+    $cases = json_decode(file_get_contents(__DIR__ . '/scalar-span-projection.json'), true, 512, JSON_THROW_ON_ERROR);
+    foreach ($cases as $case) {
+        $r = projectScalarSpan($case['source'], $case['target'], $case['spans'], $case['start'], $case['end'], $case['direction']);
+        foreach (['kind', 'outputInterval', 'spanIndices', 'issue'] as $key) { same($r[$key], $case[$key]); }
+    }
+
+    foreach ([[0, 0], [-1, 1], [0, 2]] as [$a,$b]) { throws(static fn(): array => projectScalarSpan('a','x',[[0, 1, 0, 1]],$a,$b)); }
+
+    throws(static fn(): array => projectScalarSpan('a','x',[[0, 1, 0, 1]],0,1,'bad'));
+    $r = projectScalarSpan("\xff",'x',[],0,1); same($r['kind'],'unavailable'); same($r['issue']['code'],'invalid-scalar-input');
 });
 
 echo PHP_EOL, "Result: $tests tests passed; $assertions assertions passed.", PHP_EOL;
